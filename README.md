@@ -6,7 +6,7 @@ A self-contained Korean travel game. Explore a travel region, open its cities/co
 
 [게임 열기](https://bigeyeko.github.io/Uniqnote_Tour/) · [식당 바로가기](https://bigeyeko.github.io/Uniqnote_Tour/#food) · [개발 안내](START_HERE.md) · [배포와 선택 기능](WIX_GITHUB_SETUP.md)
 
-**기록은 현재 브라우저에 저장합니다.** 이 버전의 `sync-config.json`은 `sharedPassport`와 `naverSearch`를 모두 `false`로 설정합니다. GitHub Pages에서는 Wix 공동 여권을 읽거나 수정하지 않습니다. 다른 기기로 옮기기 전 **기록 관리 → 기록 백업 · JSON**으로 사본을 내려받으세요.
+**기본 저장소는 Wix 공동 여권입니다.** 링크를 아는 누구나 로그인 없이 방문 기록과 찜, 식당, 저장 목록을 함께 편집할 수 있어요. 음악 선택과 직접 올린 도장 이미지는 기기별로 유지해요. 예전 기기 기록은 자동으로 공유하지 않아요.
 
 - **식당 → 지도 검색 → 핀 꽂기**로 식당 이름, 위치와 검색 결과에 있는 주소를 저장합니다. 외부 계정이나 지도 링크 없이 사용할 수 있습니다. 결과가 없으면 **지도에 직접 찍기**를 선택하세요.
 - **식당 정보 수정**에 음식 종류와 대표 메뉴를 적습니다. **도장 찍기**에서는 방문할 때마다 **우리가 먹은 메뉴**를 별도로 기록합니다.
@@ -57,7 +57,7 @@ Original illustrations and creation notes live in art/ and art-direction.md. The
 
 The original 3,546 place IDs and all 25 original loot IDs are retained. Existing local records and JSON backups remain compatible. City IDs were reused while official administrative codes and parent relationships were added. Legacy whole-metropolis visits remain at travel-region level; Jeju island remains above its two administrative cities. New additions do not invent past visit dates or rewards.
 
-Visits are stored in this browser only. JSON, HTML, and CSV exports remain available. Canceling before performance completion adds no visit or reward. Replaying uses the reward saved with that visit and does not add another one. A new visit cycles through the locality's sourced rewards when there are several.
+On the published site, visits are shared through Wix by default. Local files and exported snapshots stay separate. JSON, HTML, and CSV exports remain available. Canceling before performance completion adds no visit or reward. Replaying uses the reward saved with that visit and does not add another one. A new visit cycles through the locality's sourced rewards when there are several.
 
 ## Sources and scope
 
@@ -84,4 +84,4 @@ node verify-passport.mjs
 node wix-backend/verify-wix.mjs
 ```
 
-`main`에 push하면 GitHub Actions가 빌드와 검사를 마친 뒤 `dist`를 공개합니다. 새 Wix HTTP 백엔드는 별도로 게시하고 검증한 뒤에만 해당 설정을 켭니다. 기존 저장 키와 장소 ID는 이전 기록을 열 때 필요합니다.
+`main`에 push하면 GitHub Actions가 빌드와 검사를 마친 뒤 `dist`를 공개합니다. Wix 백엔드 코드 변경은 Wix에서 별도로 게시합니다. 기존 저장 키와 장소 ID는 이전 기록을 열 때 필요합니다.

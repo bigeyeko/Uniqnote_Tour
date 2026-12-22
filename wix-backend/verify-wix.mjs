@@ -55,7 +55,9 @@ const mocks = {
 };
 
 // Replace only the Velo imports in memory and load the remaining backend as an ES module.
-const source = await readFile(new URL('./http-functions.js', import.meta.url), 'utf8');
+const liveSource = await readFile(new URL('./http-functions.js', import.meta.url), 'utf8');
+assert.ok(!liveSource.includes('naverLocal') && !liveSource.includes('wix-secrets'));
+const source = liveSource + '\n' + await readFile(new URL('./naver-local.optional.inc.js', import.meta.url), 'utf8');
 const moduleSource = source.replace(/^import (\{[^}]+\}) from '([^']+)';$/gm, (line, names, path) =>
   Object.hasOwn(mocks, path) ? 'const ' + names + ' = globalThis.__wixTest[' + JSON.stringify(path) + '];' : line
 );

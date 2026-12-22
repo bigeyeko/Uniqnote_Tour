@@ -12,10 +12,14 @@
     content:"";padding:0;-webkit-background-clip:border-box;background-clip:border-box;
   }
   #journey .tour-word h1 b{
-    display:block;width:7.18em;height:1.24em;color:transparent;background-color:var(--cream);text-shadow:none;
-    -webkit-mask:var(--uq-logo) center/contain no-repeat;
-    mask:var(--uq-logo) center/contain no-repeat;
+    display:block;width:7.28em;height:1.24em;color:transparent;background-color:var(--cream);text-shadow:none;
+    -webkit-mask:var(--uq-map-logo) center/100% 100% no-repeat;
+    mask:var(--uq-map-logo) center/100% 100% no-repeat;
   }
+}
+#journey .tour-word h1 span{font-weight:550;color:#ffe8ad}
+@media(min-width:901px) and (min-height:631px) and (min-aspect-ratio:87/100){
+  #journey .tour-word h1 span{font-size:11px}
 }
 :root {
   --font: "Tour Body","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;

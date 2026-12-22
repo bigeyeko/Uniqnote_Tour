@@ -18,11 +18,12 @@ const run = new Function('window','document','localStorage','sessionStorage','lo
   function refreshAll() {}
   function populateRegions() {}
   function closeDetail() {}
-  function openDialog() {}
+  function openDialog(html) { document.showFood?.(html); }
+  function wicon() { return ''; }
   return ${startup}
     return { get state() { return state; }, get dirty() { return syncDirty; },
       get version() { return syncVersion; }, get settled() { return syncQueue; },
-      cloudEnabled, cloudPull, cloudPushNow, save, foodPlace, syncDialog, cloudSearchNaver, safe3wayMerge };
+      cloudEnabled, cloudPull, cloudPushNow, save, foodPlace, foodHome, syncDialog, cloudSearchNaver, safe3wayMerge };
   })();
 `);
 
@@ -81,7 +82,7 @@ function boot(host, {local=memory(), session=memory(), protocol='https:', snapsh
   const location = {protocol,reload(){events.reloaded=true;}};
   const api = run(win,doc,local,session,location,host.fetch.bind(host),webcrypto,
     timeout, ms=>delete events[ms], ()=>backups.push(structuredClone(api.state)));
-  return Object.assign(api, {local,session,ui,events,backups});
+  return Object.assign(api, {local,session,ui,events,backups,doc});
 }
 
 test('standalone Pages mode keeps records across reloads with no Wix or Naver calls',async()=>{
@@ -91,6 +92,7 @@ test('standalone Pages mode keeps records across reloads with no Wix or Naver ca
   assert.equal(app.cloudEnabled(),false);
   assert.equal(app.state.owner,personal.owner);
   assert.equal(app.events.poll,undefined);
+  assert.equal(app.events.pagehide,undefined);
   assert.equal((await app.cloudSearchNaver('국수')).ok,false);
   const restaurant=app.foodPlace({name:'테스트 국수',region:'서울'});
   app.state.customIslands.push(restaurant);
@@ -361,6 +363,7 @@ test('manual save preference defers writes, and an untrusted endpoint cannot rec
   app.state.owner='수동 저장';
   app.save();
   assert.equal(app.events[550],undefined);
+  app.events.pagehide();
   app.events.poll();
   await app.settled;
   assert.equal(host.shared.owner,'공동 여권');
@@ -370,6 +373,75 @@ test('manual save preference defers writes, and an untrusted endpoint cannot rec
   const denied=boot(host,{local});
   assert.equal(denied.cloudEnabled(),false);
   assert.equal((await denied.cloudPushNow()).unconfigured,true);
+});
+
+test('visibility and pagehide flush one small shared save without sending the private passport',async()=>{
+  for(const hide of ['visibilitychange','pagehide']){
+    const host=server(),raw=JSON.stringify(personal);
+    const app=boot(host,{local:memory({[privateKey]:raw})});
+    await app.cloudPull();
+    app.state.owner='저장 직후 이동';
+    app.save();
+    assert.ok(app.events[550]);
+    app.doc.hidden=true;
+    app.events[hide]();
+    app.events.pagehide();
+    await app.settled;
+    assert.equal(app.events[550],undefined);
+    assert.equal(host.shared.owner,'저장 직후 이동');
+    assert.equal(app.dirty,false);
+    const posts=host.requests.filter(r=>r.options.method==='POST');
+    assert.equal(posts.length,1);
+    assert.equal(posts[0].options.keepalive,true);
+    assert.equal(host.shared.records.p0,undefined);
+    assert.ok(!posts[0].options.body.includes(logo));
+    assert.equal(app.local.getItem(privateKey),raw);
+  }
+});
+
+test('oversized pagehide writes retain the outbox on failure for retry after refresh',async()=>{
+  const host=server(),app=boot(host);
+  await app.cloudPull();
+  app.state.records[places[2].id]={wishlist:false,visits:Array.from({length:12},(_,i)=>visit('close-'+i,'가'.repeat(2000)))};
+  app.save();
+  host.offline=true;
+  app.events.pagehide();
+  await app.settled;
+  const sent=host.requests.at(-1).options;
+  assert.ok(Buffer.byteLength(sent.body)>65536);
+  assert.equal(sent.keepalive,false);
+  assert.equal(app.dirty,true);
+  const restored=boot(host,app);
+  host.offline=false;
+  assert.equal((await restored.cloudPull()).ok,true);
+  assert.equal(host.shared.records.p2.visits.length,12);
+});
+
+test('a second device on the empty diary sees the first shared list and restaurant without reopening',async()=>{
+  const host=server(),app=boot(host);
+  await app.cloudPull();
+  const {ui}=app;
+  app.doc.showFood=html=>{
+    ui['#appDialog'].open=true;
+    delete ui['#dnEmptyHome'];
+    for(const [,id] of html.matchAll(/ id="([^"]+)"/g)){
+      ui['#'+id]={value:id==='dnFilter'?'all':'',addEventListener(){},querySelector(){return null;}};
+    }
+    ui.html=html;
+  };
+  app.foodHome();
+  assert.ok(ui['#dnEmptyHome']);
+  host.shared.foodLists=[{id:'list-first',name:'다음 공연',placeIds:[]}];
+  host.rev++;
+  app.events.poll();await app.settled;
+  assert.match(ui.html,/다음 공연/);
+  const food=app.foodPlace({name:'처음 찾은 식당',region:'경기'});
+  host.shared.customIslands.push(food);
+  host.shared.foodLists[0].placeIds.push(food.id);
+  host.rev++;
+  app.events.poll();await app.settled;
+  assert.match(ui['#dnCards'].innerHTML,/처음 찾은 식당/);
+  assert.match(ui['#dnCards'].innerHTML,/다음 공연/);
 });
 
 test('polling leaves a live Naver query and its results alone',async()=>{

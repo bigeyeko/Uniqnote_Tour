@@ -86,7 +86,7 @@
     }
   }
   function syncCanRefreshFood() {
-    return $('#appDialog')?.open && $('#dnCards') && !$('#dnNaverQuery')?.value;
+    return $('#appDialog')?.open && ($('#dnCards') || $('#dnEmptyHome')) && !$('#dnNaverQuery')?.value;
   }
   function syncEditing() {
     return stageOpen || pickLocation || ($('#appDialog')?.open && !$('#syncForm') && !syncCanRefreshFood());
@@ -99,7 +99,16 @@
     };
     window.setInterval(poll, 15000);
     window.addEventListener('online', poll);
-    document.addEventListener('visibilitychange', poll);
+    // Don't leave a debounced save behind when a tab is backgrounded or closed.
+    // Writes already in flight use the same queue and check for further edits.
+    let flushing=false;
+    const flush = () => {
+      if (flushing || syncSending || syncBlocked || !syncDirty || !syncCfg.autoSync) return;
+      flushing=true;
+      cloudPushNow().finally(()=>{flushing=false;});
+    };
+    document.addEventListener('visibilitychange', () => document.hidden ? flush() : poll());
+    window.addEventListener('pagehide', flush);
   }
 
   const syncErrors = {
@@ -169,6 +178,7 @@
     populateRegions();
     refreshAll();
     if (syncCanRefreshFood()) {
+      if ($('#dnEmptyHome')) return foodHome();
       const query = $('#dnSearch').value, filter = $('#dnFilter').value;
       foodHome(true);
       $('#dnSearch').value = query;
@@ -190,8 +200,11 @@
     for (let retry=0; syncDirty && retry<4; retry++) {
       const sent = sharedPart(state), version = syncVersion;
       const body = await syncPayload(version, sent);
+      // Keep small writes alive across navigation. Larger bodies use the regular
+      // transport, never discarding the outbox until the server acknowledges.
+      const keepalive = new TextEncoder().encode(body).length <= 60*1024;
       const packet = await syncRequest('/tourState', {method:'POST',
-        headers:{'Content-Type':'application/json'}, body});
+        headers:{'Content-Type':'application/json'}, body, keepalive});
       if (packet.key === 'busy') {
         await new Promise(resolve => setTimeout(resolve, 1100));
       } else if (packet.key === 'race') {

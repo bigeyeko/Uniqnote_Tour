@@ -493,7 +493,7 @@
       <details id="uqNotice"><summary>이용 안내</summary>
         <p>${cloudEnabled()?'방문 기록과 식당은 로그인 없이 함께 보고 수정할 수 있어요. 등록한 도장 로고는 이 기기에만 보여요.':'현재 기록은 이 기기에만 저장돼요.'}</p>
         <p>그림 지도의 거리와 섬 크기는 실제와 다를 수 있어요. 백업에는 메모도 포함돼요.</p>
-        <p>로고는 Futura Medium을 사용했어요. 한글은 본명조, 넥슨 Lv.2 고딕, 본고딕으로 구성했어요.</p>
+        <p>시작 화면 로고에는 Futura Medium을, 지도 로고에는 Futura Bold를 사용했어요. 한글은 본명조, 넥슨 Lv.2 고딕, 본고딕으로 구성했어요.</p>
         <button type="button" class="text-button" data-action="sources">자료와 수록 범위 ›</button>
       </details>`);
   }

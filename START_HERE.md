@@ -4,7 +4,7 @@
 
 ## 현재 프로젝트
 
-[GitHub Pages](https://bigeyeko.github.io/Uniqnote_Tour/)의 여권과 식당 목록은 해당 주소를 연 브라우저에 저장돼요. `sync-config.json`의 `sharedPassport`와 `naverSearch`는 모두 `false`예요. 새 Wix HTTP 함수는 아직 게시되지 않았어요. 추후 [배포 절차](WIX_GITHUB_SETUP.md)에 따라 각 기능을 검증한 뒤 개별적으로 켤 수 있어요. 백업 JSON은 Git 밖에 보관하세요.
+[GitHub Pages](https://bigeyeko.github.io/Uniqnote_Tour/)에서 Wix 공동 여권을 기본으로 열어요. 로그인 없이 같은 여권에 기록합니다. 다른 사람의 변경은 지도에서 약 15초마다 확인하고, 입력 중인 창은 편집을 마칠 때까지 유지해요. 예전 기기 기록은 자동으로 올리지 않아요. [공동 저장 안내](WIX_GITHUB_SETUP.md)를 참고하세요.
 
 ## 식당 기록
 
@@ -21,7 +21,7 @@
 
 ## 서체
 
-UNIQNOTE 글자는 Futura Medium을 자간 0.16em으로 조판한 완성 로고 이미지예요. 본명조와 본고딕은 웹용으로 한글과 기호를 추리고 이름을 변경했어요. 넥슨 Lv.2 고딕은 원본 파일 그대로 사용해요. 서체 사용 안내는 `fonts/OFL.txt`와 `fonts/NEXON.txt`에 있고 빌드한 HTML에도 포함돼요.
+시작 화면의 UNIQNOTE 로고는 Futura Medium을 자간 0.16em으로, 지도 왼쪽 위 로고는 Futura Bold를 자간 0.08em으로 조판했어요. 둘 다 완성된 로고 이미지로 사용해요. 본명조와 본고딕은 웹용으로 한글과 기호를 추리고 이름을 변경했어요. 넥슨 Lv.2 고딕은 원본 파일 그대로 사용해요. 서체 사용 안내는 `fonts/OFL.txt`와 `fonts/NEXON.txt`에 있고 빌드한 HTML에도 포함돼요.
 
 ## 개발과 확인
 

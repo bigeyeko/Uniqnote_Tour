@@ -102,7 +102,7 @@
     const list=foodList();
     if(!list.length&&!showList){
       foodPage(foodHeader('나의 식당',foodButton('new','＋ 직접 추가','dn-light'))+`
-        <div class="dn-main">
+        <div class="dn-main" id="dnEmptyHome">
           ${message?`<p role="status" class="dn-banner">${h(message)}</p>`:''}
           ${restaurantSearchBox()}
           ${foodListBar()}
