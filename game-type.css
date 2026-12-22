@@ -12,9 +12,10 @@
     content:"";padding:0;-webkit-background-clip:border-box;background-clip:border-box;
   }
   #journey .tour-word h1 b{
-    display:block;width:7.28em;height:1.24em;color:transparent;background-color:var(--cream);text-shadow:none;
-    -webkit-mask:var(--uq-map-logo) center/100% 100% no-repeat;
-    mask:var(--uq-map-logo) center/100% 100% no-repeat;
+    /* Futura Medium at 108% of the original 6.7106em × 1.18em map lettering. */
+    display:block;width:7.2474em;height:1.2744em;color:transparent;background-color:var(--cream);text-shadow:none;
+    -webkit-mask:var(--uq-map-logo) center/contain no-repeat;
+    mask:var(--uq-map-logo) center/contain no-repeat;
   }
 }
 #journey .tour-word h1 span{font-weight:550;color:#ffe8ad}
