@@ -26,7 +26,7 @@
       if(x<-20||x>width+20||y<-15||y>height+35)continue;
       const offscreen=x<0||x>width||y<0||y>height;
       // Respect the result list's existing search ranking within each tier.
-      const tier=offscreen?9:seen?0:chosen?1:wish?2:place.kind==='custom'?3:gate?4:special?5:place.kind==='uninhabited'?8:6;
+      const tier=offscreen?9:chosen&&place.category==='restaurant'?-1:seen?0:chosen?1:wish?2:place.kind==='custom'?3:gate?4:special?5:place.kind==='uninhabited'?8:6;
       marks.push({place,x,y,gate,seen,wish,chosen,tier});
     }
     marks.sort((a,b)=>a.tier-b.tier);
@@ -55,7 +55,7 @@
     const note=many?'<path d="M16.5 22.7V12L30 9v12.2c0 4.3-8.5 5.6-8.5 1.1 0-2.1 3.4-4 6.2-3.3v-6.2l-9 2.1v9.6c0 4.5-8.5 5.6-8.5 1 0-2.1 3.2-3.7 6.3-2.8Z"/>':'<path d="M21 22V10c3.5 1.6 8 2.4 7.7 7.8-1.9-1.4-3.6-2-5.1-2.2v8.1c-.6 5.7-11 6.2-10.3 1 .5-2.9 4.2-4.1 7.7-2.7Z"/>';
     const star='<path d="m21 9 3 6.5 7.1 1-5.2 5 1.3 7-6.2-3.4-6.2 3.4 1.3-7-5.2-5 7.1-1Z"/>';
     const fork='<path stroke="currentColor" style="stroke:var(--note)" d="M14 11v5a3 3 0 0 0 6 0v-5M17 11v14M27 25V11c-2 0-4 4-4 8h4" fill="none" stroke-width="1.7"/>';
-    const face=lead.wish?star:!many&&isRestaurant(lead.place)?fork:note;
+    const face=lead.wish?star:(!many||lead.chosen)&&isRestaurant(lead.place)?fork:note;
     if(lead.seen)return stamp(lastVisit(lead.place.id),'tour-visit-seal')+(many?'<span class="tour-seal-stack" aria-hidden="true"><svg width="24" height="24" viewBox="4 4 34 30" fill="#ffdf8f">'+note+'</svg></span>':'');
     const main=lead.gate&&!many?
       '<path d="M9 38V6" stroke="#193147" stroke-width="4"/><path d="M9 37V6" stroke="#ffdd8f" stroke-width="1.6"/><path fill="var(--pin)" d="M10 6Q15 3.5 23 6T39 6l-5.5 9L39 23q-7 3-16 .5t-13 0Z" stroke="#193147" stroke-width="1.6"/><path fill="none" d="M11 7.5q5-2 12 0t13.7.5m-25.7 14q5-2 12 0t13 0" stroke="#ffecb6" stroke-width="1.1"/><g transform="translate(4 .3) scale(.78)" fill="var(--note)">'+face+'</g><circle cx="9" cy="5" r="2.7" stroke="#193147" stroke-width="1.2" fill="#ffdc72"/>':
@@ -95,7 +95,7 @@
     const b=L.latLngBounds(places.map(i=>[i.lat,i.lon]));
     if(zoom>=15||map.getBoundsZoom(b,false,L.point(126,168))<=zoom+.5||
        (b.getNorth()-b.getSouth()<.00012&&b.getEast()-b.getWest()<.00012)){
-      openDialog(`<div class="page-eyebrow">NEARBY STAGES</div><h2 id="dialogTitle">가까이 있는 무대</h2><p>가고 싶은 곳을 골라 보세요.</p>${places.map(i=>`<button class="island-row" data-island="${h(i.id)}"><span class="island-copy"><b>${h(i.administrativeName||i.name)}</b><br><span class="small">${h(placeLabel(i))} · ${h(kindLabel(i))}</span></span><span class="row-status">${visited(i.id)?'공연 완료':record(i.id).wishlist?'찜한 곳':''}</span></button>`).join('')}`);
+      openDialog(`<h2 id="dialogTitle">가까이 있는 무대</h2>${places.map(i=>`<button class="island-row" data-island="${h(i.id)}"><span class="island-copy"><b>${h(i.administrativeName||i.name)}</b><br><span class="small">${h(placeLabel(i))} · ${h(kindLabel(i))}</span></span><span class="row-status">${visited(i.id)?'공연 완료':record(i.id).wishlist?'찜한 곳':''}</span></button>`).join('')}`);
     }else{
       map.fitBounds(b,{padding:[63,84],maxZoom:Math.min(16,zoom+3),animate:!matchMedia('(prefers-reduced-motion: reduce)').matches});
     }

@@ -191984,4 +191984,4 @@
     "adminCode": "43800",
     "categoryLabel": "체험마을"
   }
-]
+,{"id":"dokdo-seodo","name":"독도 서도","lat":37.24183333,"lon":131.8651667,"areaM2":88740,"aliases":["서도","독도"],"kind":"poi","categoryLabel":"독도 · 섬","province":"경상북도","city":"울릉군","region":"경북","parentId":"admin-sig-47940","adminCode":"47940","address":"경상북도 울릉군 울릉읍 독도리","source":"외교부 독도","sourceUrl":"https://dokdo.mofa.go.kr/kor/introduce/location.jsp","coordinateSource":"국토지리정보원 대한민국 국가지도집","coordinateSourceUrl":"https://nationalatlas.ngii.go.kr/pages/page_415.php","description":"독도를 이루는 두 큰 섬 중 서쪽에 있는 서도예요."},{"id":"dokdo-dongdo","name":"독도 동도","lat":37.2407778,"lon":131.8695556,"areaM2":73297,"aliases":["동도","독도"],"kind":"poi","categoryLabel":"독도 · 섬","province":"경상북도","city":"울릉군","region":"경북","parentId":"admin-sig-47940","adminCode":"47940","address":"경상북도 울릉군 울릉읍 독도리","source":"외교부 독도","sourceUrl":"https://dokdo.mofa.go.kr/kor/introduce/location.jsp","coordinateSource":"국토지리정보원 대한민국 국가지도집","coordinateSourceUrl":"https://nationalatlas.ngii.go.kr/pages/page_415.php","description":"독도를 이루는 두 큰 섬 중 동쪽에 있는 동도예요."}]

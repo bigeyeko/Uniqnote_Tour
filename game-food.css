@@ -90,8 +90,7 @@
   #journey .tour-nav>button{font-size:10px}
 }
 
-#foodBook .dn-naver-box{margin:12px 0 6px;padding:12px;background:#f7f3ea;border:1px solid var(--line)}
-#foodBook .dn-naver-box>label{display:block;margin:0 0 6px;font-size:13px;font-weight:700;color:var(--ink)}
+#foodBook .dn-naver-box>label{display:block;margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
 #foodBook .dn-naver-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 #foodBook .dn-naver-results{display:grid;gap:6px;margin-top:8px}
 #foodBook .dn-naver-results:empty{display:none}
@@ -100,3 +99,42 @@
 #foodBook .dn-naver-item strong{font-size:14px;display:inline;margin-right:6px}
 #foodBook .dn-naver-cat{font-size:11px;color:#7a643d;font-weight:500}
 #foodBook .dn-naver-item small{display:block;font-size:12px;color:#5f676d;margin-top:2px}
+
+#foodBook .dn-naver-box{margin:0 0 20px;background:#f7f3e9;padding:15px 14px;border:1px solid #d7c5a0}
+#foodBook .dn-naver-bar>button{min-width:66px}
+#foodBook .dn-naver-box .dn-hint:empty{display:none}
+
+#foodBook .dn-match{display:flex;width:100%;min-width:0;padding:0;background:#fffdf7;align-items:center;border:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;text-align:left}
+#foodBook .dn-match:is(:hover,:focus-visible){border-color:#b29663;background:#f1e8d6}
+#foodBook .dn-match .dn-naver-item{background:transparent}
+#foodBook .dn-save-match{display:flex;align-items:center;justify-content:center}
+#foodBook #dnPinArea>summary,#foodBook #dnShareArea>summary{cursor:pointer}
+#foodBook #dnShareArea textarea{margin-top:8px}
+#foodBook .dn-card p.dn-memberships{color:#88632f;font-weight:600}
+#foodBook .dn-match .dn-naver-item{flex:1;min-width:0;border:0;padding:12px 10px}
+#foodBook .dn-naver-item strong{font-size:15px}
+#foodBook .dn-match .dn-save-match{flex:none;min-height:42px;margin:0 7px 0 2px;border:1px solid #b59a62;background:#ffefc5;color:#273e4a;font-size:13px;padding:6px 10px;font-weight:700}
+#foodBook .dn-match .dn-save-match:is(:hover,:focus-visible){background:#ffe19d;border-color:#91723a}
+#foodBook .dn-match .dn-btn{flex:none;margin-right:8px}
+#foodBook .dn-separator{margin:8px 0 7px;font-weight:650;font-size:14px}
+#foodBook .dn-naver-box+label{margin-top:0}
+@media(max-width:380px){
+  #foodBook .dn-match .dn-save-match{padding:5px 7px;font-size:12px}
+  #foodBook .dn-naver-box{padding:10px}
+}
+
+#foodBook .dn-live{font-size:13px;font-weight:650;color:#067249;margin-top:6px;padding:5px 0}
+#foodBook .dn-live-item{font-size:14px;background:#fffefa;padding:11px 13px;border:1px solid var(--line)}
+#foodBook .dn-live-item p,#foodBook .dn-live-item small{color:#535e63;font-size:12px;margin:2px 0}
+#foodBook .dn-live-item a{display:inline-flex;align-items:center;gap:2px;margin:5px 9px 0 0;color:#046d45;font-size:13px}
+#foodBook .dn-live-item a svg{width:13px;height:13px}
+#foodBook .dn-credit{display:block;font-size:11px;text-align:right;margin-top:9px;color:#52616b}
+#foodBook .dn-naver-bar .dn-dark{padding-inline:12px;white-space:nowrap}
+
+/* Keep the selected pin above the restaurant detail sheet on small screens. */
+@media (max-width: 760px) {
+  #mapView #detailPanel:has(.dine-info){max-height:41%;padding:18px 16px 22px}
+  #mapView #detailPanel:has(.dine-info) h2{font-size:23px;margin-block:5px}
+  #mapView #detailPanel:has(.dine-info) .detail-sub{margin-bottom:10px}
+  #mapView #detailPanel .dine-info{gap:5px;flex-wrap:wrap}
+}

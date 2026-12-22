@@ -1,203 +1,345 @@
-  // Wix backend sync (shared server storage + Naver Local Search proxy)
+  // Keep the original private save and an exported HTML snapshot separate from Wix.
   const SYNC_KEY = 'uniqnote-tour-sync-override-v1';
-  const defaultSyncCfg = (window.TOUR_SYNC_CONFIG && typeof window.TOUR_SYNC_CONFIG === 'object') ? window.TOUR_SYNC_CONFIG : {};
-  let syncPushTimer = null;
-  let syncInFlight = false;
-  let syncQueued = false;
-
-  function normalizeApiBase(raw) {
-    const s = String(raw || '').trim().replace(/\/+$/, '');
-    if (!s) return '';
-    if (!/^https?:\/\/[a-z0-9.-]+(?::\d+)?(?:\/.*)?$/i.test(s)) return '';
-    return s;
+  const syncDefaults = window.TOUR_SYNC_CONFIG || {};
+  const syncAddress = String(syncDefaults.apiBase || '').trim().replace(/\/+$/, '');
+  const webBuild = location.protocol !== 'file:' && snapshot?.schemaVersion !== 1 &&
+    /^https:\/\/[a-z0-9.-]+(?::\d+)?\/_functions$/i.test(syncAddress);
+  const canConnect = webBuild && syncDefaults.sharedPassport === true;
+  const canSearchNaver = webBuild && syncDefaults.naverSearch === true;
+  function readSyncPreference() {
+    let pref;
+    try { pref = JSON.parse(localStorage.getItem(SYNC_KEY)); } catch {}
+    // Only send records to the address in the build. Older overrides can opt out.
+    const allowed = pref?.apiBase === undefined || pref.apiBase === syncAddress;
+    return {
+      apiBase: canConnect && allowed ? syncAddress : '',
+      autoSync: pref?.autoSync ?? (syncDefaults.autoSync !== false),
+      naverDisplay: Math.min(5, Math.max(1, Math.trunc(+syncDefaults.naverDisplay || 5)))
+    };
+  }
+  const syncCfg = readSyncPreference();
+  function getSyncConfig() { return syncCfg; }
+  function cloudEnabled() { return !!syncCfg.apiBase; }
+  function sharedPart({owner, records, customIslands, foodLists}) {
+    return structuredClone({owner, records, customIslands, ...(foodLists?.length ? {foodLists} : {})});
+  }
+  function asPassport(raw) {
+    return sanitizeState({...EMPTY, ...sharedPart(raw), stampAssets:state.stampAssets,
+      updatedAt:new Date().toISOString()});
   }
 
-  function getSyncOverride() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}');
-      return (saved && typeof saved === 'object') ? saved : {};
-    } catch { return {}; }
-  }
-
-  function getSyncConfig() {
-    const ov = getSyncOverride();
-    const apiBase = normalizeApiBase(ov.apiBase !== undefined ? ov.apiBase : defaultSyncCfg.apiBase);
-    const autoSync = ov.autoSync !== undefined ? !!ov.autoSync : defaultSyncCfg.autoSync !== false;
-    const naverDisplay = Math.min(Math.max(Number(defaultSyncCfg.naverDisplay || 5), 1), 5);
-    return { apiBase, autoSync, naverDisplay, hasOverride: ov.apiBase !== undefined };
-  }
-
-  function setSaveBadge(text, warn = false) {
-    const el = $('#saveStatus');
-    if (!el) return;
-    el.textContent = text;
-    el.classList.toggle('save-warning', !!warn);
-  }
-
-  function syncHeaders() {
-    return { 'Content-Type': 'application/json' };
-  }
-
-  async function cloudPull(silent = false) {
-    const cfg = getSyncConfig();
-    if (!cfg.apiBase) {
-      if (!silent) toast('먼저 서버 연동 주소를 입력해 주세요.');
-      return { ok: false, unconfigured: true };
+  const syncPrefix = 'uniqnote-tour-shared-v1:' + syncAddress + ':';
+  const draftPrefix = syncPrefix + 'draft:';
+  let draftKey = draftPrefix + uid();
+  let syncBase = sharedPart(EMPTY), syncVersion = -1, syncDirty = false;
+  let syncQueue = Promise.resolve(), syncTimer, syncSending = false, syncBlocked = '';
+  let syncMessage = '이 기기에 저장됨', lastWarning = '';
+  function cloudStatus(message, warning=false) {
+    syncMessage = message;
+    const badge = $('#saveStatus'), label = $('#appDialog')?.open && $('#syncStatusText');
+    if (badge) {
+      badge.textContent = message;
+      badge.classList.toggle('save-warning', warning);
     }
+    if (label) label.textContent = message;
+    const manage = $('#appDialog')?.open && $('#uqManageState');
+    if (manage) manage.textContent = message;
+    if (warning && syncDirty && message !== lastWarning && !label) toast(message, 4800);
+    lastWarning = warning ? message : '';
+  }
+
+  // Each tab keeps an independent outbox and can recover it after a refresh.
+  // A closed tab's unsent edits remain available in the settings as a JSON backup.
+  function keepDraft() {
     try {
-      if (!silent) setSaveBadge('서버 확인 중…');
-      const res = await fetch(cfg.apiBase + '/tourState', { method: 'GET', cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (syncDirty) {
+        localStorage.setItem(draftKey, JSON.stringify({version:syncVersion, base:syncBase,
+          edits:sharedPart(state), updatedAt:state.updatedAt}));
+        try { sessionStorage.setItem(syncPrefix+'current', draftKey); } catch {}
+      } else {
+        localStorage.removeItem(draftKey);
+        try { sessionStorage.removeItem(syncPrefix+'current'); } catch {}
+      }
+      return true;
+    } catch { return false; }
+  }
+  function restoreShared() {
+    const stampAssets = state.stampAssets;
+    state = {...structuredClone(EMPTY), stampAssets};
+    try {
+      const logo = localStorage.getItem(syncPrefix+'logo');
+      if (logo !== null) state.stampAssets = {navy:cleanStampImage(logo)};
+    } catch {}
+    try {
+      const key = sessionStorage.getItem(syncPrefix+'current');
+      if (!key?.startsWith(draftPrefix)) return;
+      const draft = JSON.parse(localStorage.getItem(key));
+      if (!draft || !Number.isSafeInteger(draft.version) || draft.version < -1) return;
+      const base = sharedPart(asPassport(draft.base)), edits = asPassport(draft.edits);
+      syncBase = base;
+      syncVersion = draft.version;
+      state = edits;
+      syncDirty = true;
+      draftKey = key;
+    } catch {
+      // Leave incomplete drafts untouched for manual recovery.
+    }
+  }
+  function syncCanRefreshFood() {
+    return $('#appDialog')?.open && $('#dnCards') && !$('#dnNaverQuery')?.value;
+  }
+  function syncEditing() {
+    return stageOpen || pickLocation || ($('#appDialog')?.open && !$('#syncForm') && !syncCanRefreshFood());
+  }
+  if (cloudEnabled()) {
+    restoreShared();
+    cloudStatus('공동 여권 확인 중');
+    const poll = () => {
+      if (!document.hidden && !syncEditing() && !syncBlocked && !syncSending) cloudPull(true);
+    };
+    window.setInterval(poll, 15000);
+    window.addEventListener('online', poll);
+    document.addEventListener('visibilitychange', poll);
+  }
+
+  const syncErrors = {
+    invalid:'저장할 수 없는 기록이 있어요. 편집본을 백업해 주세요.',
+    bulk:'여러 기록은 한 번에 삭제할 수 없어요.',
+    size:'저장 용량을 초과했어요. 편집본을 백업해 주세요.',
+    busy:'다른 변경을 저장 중이에요. 잠시 후 다시 시도해 주세요.',
+    CONFLICT:'같은 기록이 수정됐어요. 기록 관리에서 편집본을 백업해 주세요.'
+  };
+  function syncError(code) {
+    return Object.assign(new Error(code), {code});
+  }
+  async function syncRequest(path, options={}) {
+    const control = new AbortController();
+    const timeout = setTimeout(() => control.abort(), 15000);
+    try {
+      const res = await fetch(syncAddress+path, {cache:'no-store', credentials:'omit',
+        signal:control.signal, ...options});
       const data = await res.json();
-      if (!data?.ok) throw new Error(data?.error || '응답 형식 오류');
-      if (data.empty || !data.state) {
-        if (!silent) toast('서버에 아직 저장된 기록이 없어요. 현재 기록을 올릴 수 있어요.');
-        setSaveBadge('이 기기에 저장됨');
-        return { ok: true, empty: true };
-      }
-      const remote = sanitizeState(data.state);
-      const localHasData = Object.keys(state.records).length > 0 || state.customIslands.length > 0;
-      const remoteTime = remote.updatedAt || data.updatedAt || '';
-      const localTime = state.updatedAt || '';
-      if (!silent || !localHasData || remoteTime > localTime) {
-        state = remote;
-        rebuild();
-        try { localStorage.setItem('uniqnote-island-passport-v1:' + state.passportId, JSON.stringify(state)); } catch {}
-        populateRegions();
-        refreshAll();
-        setSaveBadge('서버에서 불러옴');
-        if (!silent) toast('서버에 저장된 기록을 불러왔어요.');
-        return { ok: true, updated: true, updatedAt: remoteTime };
-      }
-      setSaveBadge('서버와 동기화됨');
-      return { ok: true, updated: false, updatedAt: localTime };
-    } catch (err) {
-      setSaveBadge('서버 연결 안 됨 · 기기에 저장됨', true);
-      if (!silent) toast('서버 기록을 불러오지 못했어요: ' + (err.message || err), 4500);
-      return { ok: false, error: err.message || String(err) };
+      if (!data || typeof data !== 'object') throw syncError('retry');
+      if (!res.ok && !['race','busy'].includes(data.key)) throw syncError(data.key || 'retry');
+      return data;
+    } finally { clearTimeout(timeout); }
+  }
+  async function syncPayload(version, raw) {
+    let encoded;
+    try { encoded = encodeShared(raw); } catch { throw syncError('invalid'); }
+    const json = JSON.stringify({version, state:encoded});
+    const utf8 = new TextEncoder();
+    if (utf8.encode(json).length <= 500000) return json;
+    const bytes = utf8.encode(JSON.stringify(encoded));
+    if (bytes.length > 820000 || typeof CompressionStream === 'undefined') throw syncError('size');
+    const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'));
+    const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
+    let binary = '';
+    for (let i=0; i<compressed.length; i+=16384) {
+      binary += String.fromCharCode(...compressed.subarray(i,i+16384));
+    }
+    const compressedState = btoa(binary);
+    if (compressedState.length > 430000) throw syncError('size');
+    return JSON.stringify({version, compressedState});
+  }
+  function requireRevision(packet) {
+    if (!Number.isSafeInteger(packet.version) || packet.version < 0 || packet.version < syncVersion) {
+      throw syncError('retry');
     }
   }
-
-  async function cloudPushNow(silent = false) {
-    const cfg = getSyncConfig();
-    if (!cfg.apiBase) {
-      if (!silent) toast('먼저 서버 연동 주소를 입력해 주세요.');
-      return { ok: false, unconfigured: true };
+  function reconcile(packet, backupFirst=false) {
+    requireRevision(packet);
+    const latest = sharedPart(asPassport(decodeShared(packet.state)));
+    const combined = syncDirty && !backupFirst
+      ? safe3wayMerge(syncBase, sharedPart(state), latest) : latest;
+    const next = asPassport(combined);
+    if (backupFirst && syncDirty) {
+      exportJSON();
+      // Retain the previous outbox even if the browser blocks the download.
+      draftKey = draftPrefix + uid();
     }
-    if (syncInFlight) { syncQueued = true; return { ok: true, queued: true }; }
-    syncInFlight = true;
-    try {
-      setSaveBadge('서버 저장 중…');
-      const res = await fetch(cfg.apiBase + '/tourState', {
-        method: 'POST',
-        headers: syncHeaders(),
-        body: JSON.stringify({ state })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data?.ok) throw new Error(data?.error || ('HTTP ' + res.status));
-      setSaveBadge('서버에 저장됨');
-      if (!silent) toast('서버에 기록을 저장했어요. 링크 있는 사람도 볼 수 있어요.');
-      return { ok: true, updatedAt: data.updatedAt || state.updatedAt };
-    } catch (err) {
-      setSaveBadge('서버 저장 실패 · 기기에 저장됨', true);
-      if (!silent) toast('서버에 저장하지 못했어요: ' + (err.message || err), 4500);
-      return { ok: false, error: err.message || String(err) };
-    } finally {
-      syncInFlight = false;
-      if (syncQueued) { syncQueued = false; cloudSchedulePush(); }
+    syncBase = latest;
+    syncVersion = packet.version;
+    state = next;
+    syncDirty = JSON.stringify(sharedPart(state)) !== JSON.stringify(syncBase);
+    syncBlocked = '';
+    keepDraft();
+    rebuild();
+    if (selected && !byId.has(selected)) closeDetail();
+    populateRegions();
+    refreshAll();
+    if (syncCanRefreshFood()) {
+      const query = $('#dnSearch').value, filter = $('#dnFilter').value;
+      foodHome(true);
+      $('#dnSearch').value = query;
+      $('#dnFilter').value = filter;
+      $('#dnSearch').oninput();
     }
   }
-
+  async function syncRead(backupFirst=false, silent=false) {
+    const version = backupFirst ? -1 : syncVersion;
+    const packet = await syncRequest('/tourState?version='+version);
+    if (packet.key === 'same' && packet.version === version && version >= 0) return;
+    if (packet.key !== 'ok') throw syncError(packet.key);
+    // A form may have opened while this poll was on the network.
+    if (silent && !syncDirty && syncVersion >= 0 && syncEditing()) return;
+    reconcile(packet, backupFirst);
+  }
+  async function syncWrite() {
+    if (syncVersion < 0) await syncRead();
+    for (let retry=0; syncDirty && retry<4; retry++) {
+      const sent = sharedPart(state), version = syncVersion;
+      const body = await syncPayload(version, sent);
+      const packet = await syncRequest('/tourState', {method:'POST',
+        headers:{'Content-Type':'application/json'}, body});
+      if (packet.key === 'busy') {
+        await new Promise(resolve => setTimeout(resolve, 1100));
+      } else if (packet.key === 'race') {
+        reconcile(packet);
+      } else if (packet.key === 'saved') {
+        requireRevision(packet);
+        syncBase = sent;
+        syncVersion = packet.version;
+        // Edits made between request and acknowledgement still need sending.
+        syncDirty = JSON.stringify(sharedPart(state)) !== JSON.stringify(sent);
+        keepDraft();
+        if (syncDirty) await new Promise(resolve => setTimeout(resolve, 1000));
+      } else {
+        throw syncError(packet.key);
+      }
+    }
+    if (syncDirty) throw syncError('busy');
+  }
+  function syncOperation(task) {
+    if (!cloudEnabled()) return Promise.resolve({ok:false, unconfigured:true});
+    syncQueue = syncQueue.then(async () => {
+      syncSending = true;
+      try {
+        await task();
+        syncBlocked = '';
+        cloudStatus(syncDirty ? '전송 대기 중' : '공동 여권');
+        return {ok:true, version:syncVersion};
+      } catch (err) {
+        const code = err?.code || 'retry';
+        syncBlocked = Object.hasOwn(syncErrors, code) && code !== 'busy' ? code : '';
+        const message = (syncBlocked || code === 'busy') ? syncErrors[code] : (syncDirty ? '저장 대기 중 · 연결되면 다시 시도해요.' : '공동 여권에 연결하지 못했어요.');
+        cloudStatus(message, true);
+        return {ok:false, error:message};
+      } finally { syncSending = false; }
+    });
+    return syncQueue;
+  }
+  function cloudPull(silent=false, backupFirst=false) {
+    return syncOperation(async () => {
+      await syncRead(backupFirst, silent);
+      if (syncDirty && syncCfg.autoSync) await syncWrite();
+    });
+  }
+  function cloudPushNow() {
+    clearTimeout(syncTimer);
+    return syncOperation(syncWrite);
+  }
   function cloudSchedulePush() {
-    const cfg = getSyncConfig();
-    if (!cfg.apiBase || !cfg.autoSync) return;
-    clearTimeout(syncPushTimer);
-    setSaveBadge('서버 저장 대기…');
-    syncPushTimer = setTimeout(() => { cloudPushNow(true); }, 1000);
+    if (!cloudEnabled()) return false;
+    let stored = true;
+    try { localStorage.setItem(syncPrefix+'logo', state.stampAssets.navy); }
+    catch { stored = false; }
+    syncDirty = syncSending || JSON.stringify(sharedPart(state)) !== JSON.stringify(syncBase);
+    if (!keepDraft()) stored = false;
+    clearTimeout(syncTimer);
+    if (syncDirty && syncCfg.autoSync) syncTimer = setTimeout(cloudPushNow, 550);
+    cloudStatus(stored ? (syncDirty ? '전송 대기 중' : '공동 여권') : '기기 저장 실패 · 백업이 필요해요.', !stored);
+    return stored;
   }
 
   async function cloudSearchNaver(query) {
-    const cfg = getSyncConfig();
-    if (!cfg.apiBase) return { ok: false, unconfigured: true, error: '네이버 검색을 쓰려면 먼저 기록 관리 → 서버 연동에서 Wix 주소를 연결해 주세요.' };
+    if (!canSearchNaver) return {ok:false, error:'네이버 검색이 연결되지 않았어요.'};
     const q = String(query || '').trim();
-    if (!q) return { ok: false, error: '검색할 식당 이름이나 지역을 입력해 주세요.' };
+    if (!q) return {ok:false, error:'상호나 지역을 입력해 주세요.'};
+    if (q.length > 180) return {ok:false, error:'검색어를 180자 이내로 입력해 주세요.'};
     try {
-      const url = `${cfg.apiBase}/naverLocal?query=${encodeURIComponent(q)}&display=${cfg.naverDisplay}`;
-      const res = await fetch(url, { method: 'GET', cache: 'no-store' });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data?.ok) throw new Error(data?.error || ('HTTP ' + res.status));
-      return { ok: true, items: Array.isArray(data.items) ? data.items : [], total: data.total || 0 };
+      const data = await syncRequest('/naverLocal?query='+encodeURIComponent(q)+'&display='+syncCfg.naverDisplay);
+      if (data.ok && Array.isArray(data.items)) return {ok:true, items:data.items, total:data.total};
     } catch (err) {
-      return { ok: false, error: '네이버 검색 오류: ' + (err.message || err) };
+      if (err?.code === 'unconfigured') return {ok:false, error:'네이버 검색이 아직 연결되지 않았어요.'};
+      if (err?.code === 'limit') return {ok:false, error:'네이버 검색 한도에 도달했어요.'};
     }
+    return {ok:false, error:'네이버 검색에 연결하지 못했어요.'};
   }
 
   function syncDialog() {
-    const cfg = getSyncConfig();
-    openDialog(`<div class="page-eyebrow">SERVER SYNC &amp; NAVER SEARCH</div>
-      <h2 id="dialogTitle">서버 연동 · 네이버 검색</h2>
-      <p>Wix 홈페이지의 백엔드 주소(<code>/_functions</code>)를 연결하면 저장한 기록이 서버에 올라가 링크가 있는 사람도 볼 수 있고, 네이버 지역 검색도 바로 쓸 수 있어요.</p>
-      <form id="syncForm" class="dn-main" style="padding:10px 0 0" autocomplete="off">
-        <label for="syncApiBase">Wix 백엔드 주소</label>
-        <input id="syncApiBase" type="url" placeholder="https://내도메인.com/_functions" value="${h(cfg.apiBase)}" style="width:100%;min-height:42px;padding:8px 10px;border:1px solid #d8cebb">
-        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:500">
-          <input id="syncAuto" type="checkbox" ${cfg.autoSync ? 'checked' : ''} style="width:auto;min-height:0"> 저장할 때마다 자동으로 서버에 올리기
-        </label>
-        <p id="syncStatusText" class="note-callout" style="margin:12px 0">
-          ${cfg.apiBase ? '연결 주소가 설정돼 있어요. 아래 버튼으로 연결을 확인하거나 지금 동기화할 수 있어요.' : '아직 서버 주소가 비어 있어요. 지금은 이 브라우저에만 저장돼요.'}
-        </p>
+    const shared = cloudEnabled();
+    const backups = [];
+    try {
+      for (let i=0; i<localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key.startsWith(draftPrefix) || key === draftKey) continue;
+        const draft = JSON.parse(localStorage.getItem(key));
+        if (draft?.edits) backups.push(draft);
+      }
+    } catch {}
+    openDialog(`<div class="page-eyebrow">UNIQNOTE · WORLD TOUR</div>
+      <h2 id="dialogTitle">공동 여권 설정</h2>
+      <form id="syncForm" class="dn-main" style="padding:10px 0 0">
+        <p role="status" id="syncStatusText">${h(syncMessage)}</p>
+        ${shared ? `<label style="display:flex;align-items:center;gap:8px">
+          <input id="syncAuto" type="checkbox" ${syncCfg.autoSync ? 'checked' : ''} style="width:auto;min-height:0"> 자동 저장
+        </label>` : ''}
         <div class="manage-grid">
-          <button type="submit" class="primary">주소 저장</button>
-          <button type="button" class="secondary" id="syncTestBtn">연결 확인</button>
-          <button type="button" class="secondary" id="syncPullBtn">서버에서 불러오기</button>
-          <button type="button" class="secondary" id="syncPushBtn">지금 서버로 올리기</button>
+          ${shared ? `<button type="button" class="primary" id="syncPushBtn">지금 저장</button>
+            <button type="button" class="secondary" id="syncPullBtn">새로고침</button>
+            ${syncDirty ? '<button type="button" class="secondary" id="syncResetBtn">편집본 백업 후 서버 기록 열기</button>' : ''}` : ''}
+          ${canConnect ? `<button type="button" class="secondary" id="syncTestBtn">연결 확인</button>
+            <button type="button" class="secondary" id="syncMode">${shared ? '이 기기 여권 열기' : '공동 여권 열기'}</button>` : ''}
         </div>
-        <div class="form-actions" style="margin-top:14px">
-          <button type="button" class="text-button" id="syncClearBtn">연동 해제 (이 기기만 사용)</button>
-          <button type="button" class="secondary" data-action="manage">기록 관리로</button>
-        </div>
+        ${backups.length ? `<details><summary>미전송 편집본</summary>${backups.map((d,i)=>
+          `<button type="button" class="text-button" data-draft="${i}">${h((d.updatedAt||'').slice(0,16).replace('T',' '))} · JSON</button>`
+        ).join('')}</details>` : ''}
+        <div class="form-actions"><button type="button" class="secondary" data-action="manage">기록 관리로</button></div>
       </form>`);
-    const statusEl = $('#syncStatusText');
-    const saveLocalOverride = (apiBase, autoSync) => {
-      try { localStorage.setItem(SYNC_KEY, JSON.stringify({ apiBase, autoSync })); } catch {}
-    };
-    $('#syncForm').onsubmit = (e) => {
-      e.preventDefault();
-      const raw = $('#syncApiBase').value.trim();
-      const apiBase = normalizeApiBase(raw);
-      if (raw && !apiBase) { statusEl.textContent = 'https:// 로 시작하는 올바른 주소를 입력해 주세요.'; return; }
-      saveLocalOverride(apiBase, $('#syncAuto').checked);
-      statusEl.textContent = apiBase ? '주소를 저장했어요. 이제 저장과 네이버 검색이 이 서버와 연동돼요.' : '연동을 해제했어요. 이제 이 브라우저에만 저장돼요.';
-      setSaveBadge(apiBase ? '서버 연동 설정됨' : '이 기기에 저장됨');
-    };
-    $('#syncTestBtn').onclick = async () => {
-      const apiBase = normalizeApiBase($('#syncApiBase').value);
-      if (!apiBase) { statusEl.textContent = '먼저 Wix 백엔드 주소를 입력해 주세요.'; return; }
-      statusEl.textContent = '연결 확인 중…';
+    const status = $('#syncStatusText');
+    const preference = (enabled, autoSync) => {
       try {
-        const res = await fetch(apiBase + '/health', { cache: 'no-store' });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data?.ok) throw new Error('HTTP ' + res.status);
-        saveLocalOverride(apiBase, $('#syncAuto').checked);
-        statusEl.textContent = '연결 성공! Wix 백엔드가 정상 응답하고 있어요.';
-      } catch (err) {
-        statusEl.textContent = '연결 실패: ' + (err.message || err) + ' (Wix 배포 상태와 /_functions 주소를 확인해 주세요.)';
+        localStorage.setItem(SYNC_KEY, JSON.stringify({apiBase:enabled ? syncAddress : '', autoSync}));
+        return true;
+      } catch {
+        status.textContent = '기기 설정을 저장할 수 없어요.';
+        return false;
       }
     };
-    $('#syncPullBtn').onclick = async () => {
-      saveLocalOverride(normalizeApiBase($('#syncApiBase').value), $('#syncAuto').checked);
-      const r = await cloudPull(false);
-      if (r.ok) statusEl.textContent = r.empty ? '서버가 비어 있어요. 현재 기록을 올려 주세요.' : '서버 기록을 불러와 반영했어요.';
+    for (const button of $$('#syncForm [data-draft]')) {
+      button.onclick = () => {
+        const draft = backups[Number(button.dataset.draft)];
+        const saved = {...EMPTY, ...sharedPart(draft.edits), updatedAt:draft.updatedAt};
+        download(new Blob([JSON.stringify(saved)], {type:'application/json'}), 'Uniqnote_Draft_'+today()+'.json');
+      };
+    }
+    if (shared) {
+      $('#syncAuto').onchange = e => {
+        if (preference(true,e.target.checked)) {
+          syncCfg.autoSync = e.target.checked;
+          clearTimeout(syncTimer);
+          if (syncCfg.autoSync && syncDirty) cloudPushNow();
+        } else e.target.checked = syncCfg.autoSync;
+      };
+      $('#syncPushBtn').onclick = () => cloudPushNow();
+      $('#syncPullBtn').onclick = () => cloudPull();
+      if ($('#syncResetBtn')) $('#syncResetBtn').onclick = () => cloudPull(false,true);
+    }
+    if (!canConnect) return;
+    $('#syncTestBtn').onclick = async () => {
+      try {
+        const info = await syncRequest('/health');
+        if (info.ok) { status.textContent = '서버 연결됨'; return; }
+      } catch {}
+      status.textContent = '연결 실패';
     };
-    $('#syncPushBtn').onclick = async () => {
-      saveLocalOverride(normalizeApiBase($('#syncApiBase').value), $('#syncAuto').checked);
-      const r = await cloudPushNow(false);
-      if (r.ok) statusEl.textContent = '현재 기록을 서버에 저장했어요.';
-    };
-    $('#syncClearBtn').onclick = () => {
-      try { localStorage.removeItem(SYNC_KEY); } catch {}
-      $('#syncApiBase').value = '';
-      setSaveBadge('이 기기에 저장됨');
-      statusEl.textContent = '브라우저 연동 설정을 지웠어요.';
+    $('#syncMode').onclick = () => {
+      if (syncSending) { status.textContent = '서버 응답을 기다리고 있어요.'; return; }
+      if (syncDirty && !keepDraft()) { status.textContent = '편집본을 보관할 수 없어요. 먼저 백업해 주세요.'; return; }
+      if (preference(!shared,syncCfg.autoSync)) {
+        clearTimeout(syncTimer);
+        location.reload();
+      }
     };
   }

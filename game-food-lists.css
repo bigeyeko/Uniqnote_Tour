@@ -1,0 +1,22 @@
+#foodBook #foodLists{margin:0 0 13px;min-width:0}
+#foodBook .fl-strip,#foodBook .fl-tools,#foodBook .fl-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#foodBook .fl-tabs{position:relative;display:flex;gap:6px;overflow-x:auto;min-width:0;padding:4px 3px;scrollbar-width:thin}
+#foodBook .fl-tab{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:13px;font-weight:600;min-height:36px;gap:7px;white-space:nowrap;flex:none;border:1px solid #d7c9ae;border-radius:20px;padding:7px 13px;background:transparent;color:var(--ink);cursor:pointer}
+#foodBook .fl-tab span{max-width:min(39vw,174px);overflow:hidden;text-overflow:ellipsis}
+#foodBook .fl-tab small{font:600 12px Georgia,serif;color:#856434}
+#foodBook .fl-tab:hover{background:#faf1da}
+#foodBook .fl-tab[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+#foodBook .fl-tab[aria-pressed="true"] small{color:#ffdc95}
+#foodBook #foodLists .dn-btn{flex:none;color:#7f5622}
+#foodBook .fl-tools strong{font:700 17px/1.55 var(--tour-serif);min-width:0}
+#foodBook .fl-heading{margin:16px 0 6px}
+#foodBook .fl-heading span,#foodBook .fl-option small{display:block;font-size:12px;color:#64615d;font-weight:400}
+#foodBook .fl-place{font:700 18px/1.5 var(--tour-serif);color:var(--ink)}
+#foodBook .fl-choices{max-height:clamp(125px,36dvh,345px);overflow:auto;scrollbar-width:thin;margin:9px 0;border-block:1px solid var(--line)}
+#foodBook .fl-option{display:flex;gap:11px;align-items:center;padding:10px 8px;cursor:pointer;font-size:14px;font-weight:600;min-height:42px}
+#foodBook .fl-option+.fl-option{border-top:1px solid #e8dfcc}
+#foodBook .fl-option:hover,#foodBook .fl-option:has(input:checked){background:#f8f1df}
+#foodBook .fl-option input[type=checkbox]{appearance:auto;accent-color:var(--ink);width:18px;height:18px;min-height:0;margin:0;flex:none;padding:0}
+#foodBook .fl-option span{min-width:0}
+#foodBook .fl-choices [hidden]{display:none}
+#foodBook .fl-none{padding:12px 6px;text-align:center}

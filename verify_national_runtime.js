@@ -4,7 +4,8 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
 const root=__dirname;
 const read=name=>JSON.parse(fs.readFileSync(path.join(__dirname,name),'utf8'));
-const src=fs.readFileSync(path.join(root,'app-game.js'),'utf8');
+const src=fs.readFileSync(path.join(root,'app-game.js'),'utf8')
+  .replace(/\/\* @include (food(?:-lists)?\.inc\.js) \*\//g,(_,file)=>fs.readFileSync(path.join(root,file),'utf8'));
 const data=read('data/places.json'),loot=read('game-loot-expanded.json');
 const prior=read('data/ids-v4.1.1.json');
 const oldData=prior.places.map(id=>({id})),oldLoot=prior.loot.map(id=>({id}));
@@ -18,7 +19,7 @@ function actualFunction(name){
 function actualDeclaration(name){const line=src.split('\n').find(line=>line.startsWith('  const '+name+' '));if(!line)throw Error('Missing actual declaration '+name);return line;}
 const sandbox={DATA:data,LOOT:loot,crypto:crypto.webcrypto,state:{schemaVersion:1,records:{},customIslands:[]},all:[],byId:new Map(),childIds:new Map(),descendantsCache:new Map(),lootById:new Map(loot.map(l=>[l.id,l]))};
 vm.createContext(sandbox);
-const functions=['today','validDate','cleanVisit','cleanStampImage','sanitizeState','rebuild','descendants','ancestry','record','lootOptions','lootFor'];
+const functions=['today','validDate','cleanVisit','cleanStampImage','isRestaurant','cleanFoodLists','sanitizeState','rebuild','descendants','ancestry','record','lootOptions','lootFor'];
 vm.runInContext(['plain','uid','PROVINCES','EMPTY'].map(actualDeclaration).concat(functions.map(actualFunction),'rebuild();').join('\n'),sandbox,{filename:'actual-app-functions.js'});
 const checks=[];
 function check(name,pass,detail){checks.push({name,pass:!!pass,detail});}

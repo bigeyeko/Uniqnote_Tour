@@ -2,6 +2,15 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 
 // Recreate the game from editable sources, even in a clean checkout.
 // No browser records are copied into the distributed HTML.
+const text = file => readFile(new URL(file,import.meta.url),'utf8');
+const placeIds = JSON.parse(await text('data/places.json')).map(p=>p.id);
+const pinned = [...JSON.parse(await text('data/ids-v4.1.1.json')).places,'dokdo-seodo','dokdo-dongdo'];
+if (JSON.stringify(placeIds)!==JSON.stringify(pinned)) throw Error('The published Wix place order must not change. Append new IDs with a versioned migration.');
+const links=(await text('food-links.inc.js')).split('  function foodSearchUrl(')[0];
+const validation=await text('shared-validation.inc.js');
+const velo=(await text('wix-backend/passport-body.txt')).replace('/* @shared-validation */',()=>links+'\n'+validation);
+await writeFile(new URL('wix-backend/uniqnotePass.web.js',import.meta.url),velo);
+
 let html=await readFile(new URL('template.html',import.meta.url),'utf8');
 function setJSON(name,value){
   const placeholder='window.'+name+'={}';
@@ -21,6 +30,7 @@ for(const [varName,filename] of [['world-art','world'],['concert-art','seaside']
 html=html.replace(/<style id="tour-art">[\s\S]*?<\/style>\s*/g,'').replace('</head>',()=>'<style id="tour-art">:root{'+art.join('')+'}</style>\n</head>');
 for(const [tag,id,file] of [['script','application-runtime','app-game.js'],['script','stage-runtime','game-stage.js'],['script','souvenir-card-runtime','loot-card-renderer.js'],['style','uniqnote-ui-clean','ui-clean.css'],['style','uniqnote-region-explorer','region-explorer.css'],['style','uniqnote-national-navigation','game-national-navigation.css'],['style','uniqnote-monochrome','game-monochrome.css'],['style','uniqnote-stamp-types','game-stamp-types.css'],['style','uniqnote-map-editorial','game-map-editorial.css'],['style','tour-detail','game-detail-map.css'],['style','tour-album','game-album.css'],['style','tour-stage','game-concert.css'],['style','tour-adventure','game-journey.css'],['style','tour-guide','game-guide.css'],['style','tour-food','game-food.css']]){
   let source=await readFile(new URL(file,import.meta.url),'utf8');
+  if(id==='tour-food')source+='\n'+await text('game-food-lists.css');
   if(id==='application-runtime'){
     for(const m of source.matchAll(/\/\* @include ([\w.-]+\.inc\.js) \*\//g)){
       const contents=await readFile(new URL(m[1],import.meta.url),'utf8');
@@ -28,6 +38,9 @@ for(const [tag,id,file] of [['script','application-runtime','app-game.js'],['scr
     }
     const read=filename=>readFile(new URL(filename,import.meta.url));
     const json=async filename=>JSON.parse(await read(filename));
+    let geography=await text('geography.html');
+    for (const key of ['north','jeju','dokdo','yeonpyeong']) geography=geography.replace('{{'+key+'}}',await image(key+'.webp'));
+    source=source.replace('<!-- @geography -->',()=>geography);
     const navy={};
     for(const variant of ['symbol','lockup']){
       const bytes=await read('art/navy-'+variant+'.webp');
@@ -51,6 +64,11 @@ for(const [tag,id,file] of [['script','application-runtime','app-game.js'],['scr
   if(!pattern.test(html)){if(tag==='style'){html=html.replace('</head>',block+'\n</head>');continue;}throw new Error('Missing embedded section: '+id);}
   html=html.replace(pattern,()=>block);
 }
+const intro = (await text('intro.html')).replace('__COVER__',await image('world.webp'));
+const opening = '<script data-runtime-only id="uqIntroCode">(()=>{\n'+await text('intro.js')+'\n})();</script>';
+const styles = '<style id="passportStyle">'+await text('passport.css')+'</style><style id="uqIntroStyle">'+await text('intro.css')+'</style>';
+html=html.replace('</head>',()=>styles+'</head>').replace('<body class="opening-tour">',body=>body+intro+opening);
+if (!html.includes('id="uqIntro"')) throw Error('Missing opening');
 html=html.replace(/(<script id="initial-state" type="application\/json">)[\s\S]*?(<\/script>)/,'$1{}$2');
 await mkdir(new URL('dist/',import.meta.url),{recursive:true});
 await writeFile(new URL('dist/index.html',import.meta.url),html);

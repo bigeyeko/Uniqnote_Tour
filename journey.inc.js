@@ -4,7 +4,11 @@
     ['region-incheon',631,243,'부두에 남은 휘파람','west'],
     ['region-gyeonggi',819,272,'성곽을 따라 걷는 왈츠','east'],
     ['region-gangwon',1018,201,'풍차 너머의 아침','east'],
-    ['kidi-479401001',1342,305,'절벽에 부서지는 파도','east'],
+    ['kidi-287201023',482,207,'바다에 머무는 저녁빛','west'],
+    ['kidi-287201024',502,214,'작은 포구의 노래','east'],
+    ['dokdo-seodo',1435,283,'대한봉에 이는 바람','west'],
+    ['dokdo-dongdo',1451,286,'첫 햇살을 맞는 등대','east'],
+    ['kidi-479401001',1310,243,'절벽에 부서지는 파도','east'],
     ['region-chungbuk',901,332,'호수에 번지는 화음','east'],
     ['region-chungnam',663,367,'노을이 물든 서해','west'],
     ['region-sejong',767,379,'금강 위의 작은 소절','west'],
@@ -69,6 +73,19 @@
   function stopTune(){
     for(const n of tuneNodes)try{n.stop();}catch{}tuneNodes=[];
   }
+  const uqSeas=[
+    {name:'연평도',art:'yeonpyeong',x:490,y:209,ids:['kidi-287201023','kidi-287201024']},
+    {name:'독도',art:'dokdo',x:1443,y:284,ids:['dokdo-seodo','dokdo-dongdo']}
+  ];
+  function showIslets(sea) {
+    const img=$('[data-art="'+sea.art+'"]');
+    const options=sea.ids.map(id=>`<button type="button" class="secondary" data-shore="${id}">${h(byId.get(id).name)}${visited(id)?' ✓':''}</button>`).join('');
+    openDialog(`<div class="page-eyebrow">UNIQNOTE · ISLANDS</div><h2 id="dialogTitle">${sea.name}</h2>
+      <div class="uqSeascape"><img alt="${sea.name}" /></div>
+      <div class="uqShores">${options}</div>`);
+    $('.uqSeascape img').src=img.src;
+    $$('.uqShores button').forEach(el=>el.addEventListener('click',()=>{closeDialog();chooseSpot(el.dataset.shore);}));
+  }
   const hereId=id=>artStops.find(s=>s[0]===id)?.[0]||REGIONS.find(r=>r.region===byId.get(id)?.region)?.id||'region-seoul';
   let spotlight='region-seoul',worldMode=false,worldNames=false,travelFrom='',mapMotionUntil=0;
   let tripX=0,tripY=0,scale=1,baseW=0,baseH=0,frameW=0,frameH=0;
@@ -97,6 +114,7 @@
     board.style.transition=animate&&!worldReduced()?'transform .5s cubic-bezier(.22,.78,.25,1), width .5s, height .5s':'none';
     board.style.width=w+'px';board.style.height=hh+'px';
     board.style.transform='translate3d('+Math.round((frameW-w)/2+tripX)+'px,'+Math.round(yCenter-hh/2+tripY)+'px,0)';
+    $('#uqEast').hidden=scale>1.001||!portrait||((frameW-w)/2+tripX+w*1452/1672)<frameW-43;
     $('#tourZoomOut').disabled=scale<=1;$('#tourZoomIn').disabled=scale>=2.8;
   }
   function artZoom(factor,x,y){
@@ -134,10 +152,12 @@
     layer.addEventListener('wheel',e=>{e.preventDefault();artZoom(Math.exp(-Math.min(180,Math.max(-180,e.deltaY))*.0025),e.clientX,e.clientY);},{passive:false});
     layer.addEventListener('click',e=>{
       if(performance.now()<mapMotionUntil)return;
+      const coast=e.target.closest('[data-sea]');if(coast){showIslets(uqSeas.find(a=>a.art===coast.dataset.sea));return;}
       const target=e.target.closest('[data-stop]');
       if(target){const id=target.dataset.stop;if(id===spotlight)enterAtlas('area');else chooseSpot(id);return;}
       const b=$('#tourBoard').getBoundingClientRect(),x=(e.clientX-b.left)*1672/b.width,y=(e.clientY-b.top)*941/b.height;
       let nearest,dist=Infinity;for(const p of artStops){const d=Math.hypot(p[1]-x,p[2]-y);if(d<dist){nearest=p;dist=d;}}
+      const sea=uqSeas.find(a=>a.ids.includes(nearest?.[0]));if(sea){if(dist<40)showIslets(sea);return;}
       if(nearest&&dist<115){if(nearest[0]===spotlight)enterAtlas('area');else chooseSpot(nearest[0]);}
     });
     layer.addEventListener('focusin',e=>{if(e.target.matches('[data-stop]:focus-visible')){const b=e.target.getBoundingClientRect();if(b.x<36||b.x>frameW-50||b.y<82||b.y>frameH-130){const s=artStops.find(p=>p[0]===e.target.dataset.stop);if(s){tripX=(.5-s[1]/1672)*baseW*scale;tripY=(.5-s[2]/941)*baseH*scale;shiftPicture(false,true);}}}});
@@ -149,6 +169,10 @@
     for(const i of s.islands){counts.set(i.region,(counts.get(i.region)||0)+1);const v=lastVisit(i.id),prev=regionVisits.get(i.region);if(!prev||(v.date||'')>(prev.date||'')||v.date===prev.date&&v.createdAt>prev.createdAt)regionVisits.set(i.region,v);}
     $('#worldStamps').textContent=fmt(s.count);
     const current=byId.get(spotlight);
+    for(const sea of uqSeas){
+      const b=$('[data-sea="'+sea.art+'"]'),here=sea.ids.includes(spotlight);
+      b.classList.toggle('here',here);b.querySelector('span').textContent=here?current.name:sea.name;
+    }
     for(const btn of $$('#tourBoard [data-stop]')){
       const id=btn.dataset.stop,i=byId.get(id),isHere=id===spotlight;
       const visit=lastVisit(id)||(i.kind==='region'&&regionVisits.get(i.region));
@@ -215,15 +239,17 @@
     spotlight=hereId(latest?.id||'region-seoul');
     const world=document.createElement('section');world.id='journey';world.setAttribute('aria-label','유니크노트 음악 여행 월드맵');world.hidden=true;
     world.innerHTML=`<div id="journeyField"><div id="tourBoard">
+      <!-- @geography -->
       <div id="tourOcean" aria-hidden="true"></div>
       <svg viewBox="0 0 1672 941" id="tourLine" aria-hidden="true" preserveAspectRatio="none"><path id="tourRoute" fill="none" stroke-width="3.4" stroke="#fff7ce" stroke-linecap="round" stroke-dasharray="2 10"/></svg>
-      <div id="tourStops">${artStops.map(([id,x,y,,align],n)=>{
+      <div id="tourStops">${artStops.filter(p=>!uqSeas.some(sea=>sea.ids.includes(p[0]))).map(([id,x,y,,align],n)=>{
         const i=byId.get(id);
         return `<button class="tour-stop ${align||''}" type="button" data-stop="${id}" style="left:${x/1672*100}%;top:${y/941*100}%;--d:-${(n*1.57%3.6).toFixed(2)}s">
           <i aria-hidden="true" class="beacon"><b></b></i><span class="seal-mini" aria-hidden="true"></span><span class="stop-label">${h(i.name)}</span></button>`;
-      }).join('')}</div>
+      }).join('')}${uqSeas.map(sea=>`<button type="button" class="uqSea" data-sea="${sea.art}" style="left:${sea.x/1672*100}%;top:${sea.y/941*100}%" aria-label="${sea.name} 섬 선택"><span>${sea.name}</span></button>`).join('')}</div>
       <div id="playerFigure" aria-hidden="true"><i></i><div class="figureArt"><img alt=""><span class="play-spark">♪</span><span class="play-spark second">♫</span></div></div>
     </div></div>
+    <button type="button" id="uqEast" data-tour="dokdo" aria-label="독도 서도와 동도로 이동" hidden><img alt="">독도 ${wicon('next')}</button>
     <div class="sea-shade" aria-hidden="true"></div>
     <div class="tour-brand"><div class="tour-word"><div class="tour-monogram" aria-hidden="true"><svg viewBox="0 0 84 136" fill="currentColor"><path d="M11 33a31 31 0 0 1 62 0H11M2 32h80v4H2Z"/><path d="M13 35a29 29 0 0 0 58 0" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="46" r="3.7"/><circle cx="54" cy="46" r="3.7"/><path d="M13 72h23v57h35v5H13ZM39 72h4v57h-4z"/><circle cx="52" cy="85" r="4"/><circle cx="52" cy="114" r="4"/></svg></div><h1>UNIQNOTE<span>WORLD TOUR</span></h1></div>
       <div class="tour-stats">
@@ -244,14 +270,19 @@
 
     </div>
     <div class="tour-zoom">
+      <button id="uqHandbook" type="button" data-action="help" title="여행 수첩 펼치기" aria-label="사용법 · 여행 수첩 펼치기" aria-haspopup="dialog">
+<svg aria-hidden="true" viewBox="0 0 36 38" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="3.5" width="26" height="31" rx="3" fill="#884332" stroke="#ffdc93" stroke-width="1.5"/><path d="M9 31.5h21V34H9a1.25 1.25 0 0 1 0-2.5Z" fill="#fae8c3"/><path fill="#dc9159" d="M22 30h5v7l-2.5-1.8L22 37z"/><rect x="10" y="7" width="19" height="20" rx="1" stroke="#e2b567"/><path d="M4 9h5M4 15h5M4 21h5M4 27h5" stroke="#ffebbd" stroke-width="2.4"/><path d="M20 20v-9c0 2 5 2.5 4 6" stroke="#ffefbb" stroke-width="1.7"/><ellipse cx="17.5" cy="20.5" rx="3.1" ry="2.3" fill="#ffefbb" transform="rotate(-20 17.5 20.5)"/></svg>
+<span>사용법</span></button>
       ${uiButton('names','eye','지역 이름 표시','id="worldNames" aria-pressed="false"')}
       ${uiButton('zoom-in','plus','지도 확대','id="tourZoomIn"')}
       ${uiButton('zoom-out','minus','지도 축소','id="tourZoomOut"')}
-      ${uiButton('reset','compass','선택한 무대로 돌아가기')}
+      ${uiButton('reset','compass','선택한 무대로 돌아가기 · 배율 초기화')}
     </div>
     <div class="tour-finder"><button data-tour="search" type="button">${wicon('search')} 장소 찾기</button><button data-tour="atlas" type="button">${wicon('map')} 상세 지도</button></div>
-    <div class="tour-tip"><span class="tip-spark"></span> 지도에서 반짝이는 무대를 골라 보세요</div>`;
+    `;
     document.body.prepend(world);
+    $('#uqEast img').src=$('[data-art="dokdo"]').src;
+    $$('.tour-zoom [data-tour]').forEach(b=>b.removeAttribute('title'));
     $('.figureArt img').src=window.GAME_ASSETS.standing;
     const shining=[[21,26],[26,50],[28,18],[74,23],[76,50],[86,62],[71,78],[44,87],[38,77],[19,57],[75,57],[63,82],[21,70],[84,40],[36,5],[58,87],[31,39],[18,45],[19,20],[73,36],[27,73],[83,53],[40,90],[71,42],[30,15],[15,36],[67,84],[30,67],[16,31],[79,68],[25,61],[74,64]];
     $('#tourOcean').innerHTML=shining.map(([x,y],n)=>`<i style="left:${x}%;top:${y}%;animation-delay:-${(n*1.32%5).toFixed(2)}s;width:${5+n%5*2}px"></i>`).join('');
@@ -259,6 +290,7 @@
     document.addEventListener('click',e=>{
       const btn=e.target.closest('[data-tour]');if(!btn)return;const key=btn.dataset.tour;
       if(key==='guide'){openGuideIndex();return;}
+      if(key==='dokdo'){showIslets(uqSeas[1]);return;}
       if(key==='food'){foodHome();return;}
       if(['passport','loot','collections'].includes(key)){switchView(key);return;}
       if(key==='area'){enterAtlas('area');return;}
@@ -266,7 +298,7 @@
       if(key==='visit'){selected=spotlight;visitForm(spotlight);return;}
       if(key==='menu'){manageDialog();return;}
       if(key==='sound'){soundMode(!window.tourSound);tourPiano(76);return;}
-      if(key==='names'){worldNames=!worldNames;$('#journey').classList.toggle('all-names',worldNames);btn.setAttribute('aria-pressed',String(worldNames));btn.title=worldNames?'지역 이름 숨기기':'지역 이름 표시';btn.setAttribute('aria-label',btn.title);return;}
+      if(key==='names'){worldNames=!worldNames;$('#journey').classList.toggle('all-names',worldNames);btn.setAttribute('aria-pressed',String(worldNames));btn.setAttribute('aria-label',worldNames?'지역 이름 숨기기':'지역 이름 표시');return;}
       if(key==='prev'||key==='next'){const n=artStops.findIndex(p=>p[0]===spotlight);chooseSpot(artStops[(n+(key==='next'?1:-1)+artStops.length)%artStops.length][0]);return;}
       if(key==='zoom-in'||key==='zoom-out'){artZoom(key==='zoom-in'?1.35:1/1.35);return;}
       if(key==='reset'){scale=1;shiftPicture(true,true);return;}

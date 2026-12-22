@@ -1,235 +1,216 @@
-// Wix Editor → 개발 모드(Velo) → Backend → http-functions.js 에 그대로 붙여 넣으세요.
-//
-// 사전 준비:
-// 1. Wix CMS 컬렉션 생성: 이름 `UniqnoteTourState`
-//    - 필드: title (Text), payload (Text 또는 Object/JSON), updatedAt (Text)
-//    - 권한: 사이트 콘텐츠 / 커스텀 (아래 코드에서 suppressAuth: true 로 테스트용 개방)
-// 2. Wix 대시보드 → 개발자 도구 → 비밀 관리자(Secrets Manager)에 추가:
-//    - NAVER_CLIENT_ID
-//    - NAVER_CLIENT_SECRET
-//    - (선택) 나중에 쓰기 제한을 걸고 싶으면 SYNC_ADMIN_TOKEN 추가
-//
-// 연동 주소 형식:
-//   https://내도메인.com/_functions
-//   (무료 wixsite 주소라면 https://아이디.wixsite.com/사이트명/_functions)
-
-import { ok, badRequest, serverError, forbidden, response } from 'wix-http-functions';
-import wixData from 'wix-data';
+// Wix Velo · Backend/http-functions.js
+// Keep unrelated site endpoints when merging this file. Do not create another CMS collection.
+import { response } from 'wix-http-functions';
 import { fetch } from 'wix-fetch';
-import { getSecret } from 'wix-secrets-backend';
+import { secrets } from 'wix-secrets-backend.v2';
+import { elevate } from 'wix-auth';
+import { Buffer } from 'buffer';
+import { inflateSync } from 'zlib';
+import { passport } from 'backend/uniqnotePass.web';
 
-const COLLECTION = 'UniqnoteTourState';
-const DOC_ID = 'main';
-const MAX_PAYLOAD_BYTES = 450 * 1024; // Wix CMS 항목 크기 여유를 둔 안전 상한
+// CORS limits browser origins. The passport remains intentionally anonymous.
+const origins = new Set([
+  'https://bigeyeko.github.io',
+  'https://www.onyourear.com',
+  'https://onyourear.com'
+]);
+const maxRequestBytes = 500000; // Wix HTTP functions have a 512 KB request limit.
+const maxStateBytes = 820000; // Match the shared passport's uncompressed limit.
 
-function corsHeaders(request) {
-  const origin = request?.headers?.origin || '*';
+function denied(request) {
+  const origin = request.headers?.origin;
+  return origin !== undefined && !origins.has(origin);
+}
+
+function headers(request) {
+  const origin = request.headers?.origin;
   return {
-    'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Uniqnote-Token',
-    'Access-Control-Max-Age': '86400',
-    'Content-Type': 'application/json; charset=utf-8'
+    'Cache-Control': 'no-store',
+    'Vary': 'Origin',
+    'Content-Type': 'application/json; charset=utf-8',
+    ...(origins.has(origin) ? { 'Access-Control-Allow-Origin': origin } : {})
   };
 }
 
-function preflight(request) {
+function json(request, status, body) {
+  return response({ status, headers: headers(request), body });
+}
+
+function failure(request, status, key, error) {
+  return json(request, status, { ok: false, key, error });
+}
+
+function forbiddenOrigin(request) {
+  return failure(request, 403, 'origin', '허용되지 않은 주소예요.');
+}
+
+function preflight(request, methods) {
+  if (denied(request)) return forbiddenOrigin(request);
   return response({
     status: 204,
-    headers: corsHeaders(request)
+    headers: {
+      ...headers(request),
+      'Access-Control-Allow-Methods': methods,
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Max-Age': '600'
+    }
   });
-}
-
-export function options_tourState(request) {
-  return preflight(request);
-}
-
-export function options_naverLocal(request) {
-  return preflight(request);
 }
 
 export function options_health(request) {
-  return preflight(request);
+  return preflight(request, 'GET, OPTIONS');
+}
+
+export function options_tourState(request) {
+  return preflight(request, 'GET, POST, OPTIONS');
+}
+
+export function options_naverLocal(request) {
+  return preflight(request, 'GET, OPTIONS');
 }
 
 export function get_health(request) {
-  return ok({
-    headers: corsHeaders(request),
-    body: {
-      ok: true,
-      service: 'uniqnote-tour-wix-backend',
-      timestamp: new Date().toISOString()
+  if (denied(request)) return forbiddenOrigin(request);
+  return json(request, 200, { ok: true, service: 'uniqnote-tour-wix-backend', protocol: 'uq-pass-1' });
+}
+
+// Reuse the same version checks, validation, compression and revision history as #html1.
+async function callPassport(request, command) {
+  try {
+    const result = await passport(command);
+    if (['ok', 'saved', 'same', 'race'].includes(result.key)) {
+      const ok = result.key !== 'race';
+      return json(request, ok ? 200 : 409, { ...result, ok });
     }
-  });
+    if (result.key === 'busy') return failure(request, 429, 'busy', '잠시 후 다시 저장해 주세요.');
+    if (result.key === 'bulk') return failure(request, 409, 'bulk', '기록은 하나씩 지워 주세요.');
+    if (result.key === 'size') return tooLarge(request);
+    if (result.key === 'invalid') return invalid(request);
+  } catch {
+    // Never include CMS or other server errors in a public response.
+  }
+  return failure(request, 503, 'retry', '여권 서버에 연결하지 못했어요.');
+}
+
+function invalid(request) {
+  return failure(request, 400, 'invalid', '여권의 버전이나 기록 형식을 확인해 주세요.');
+}
+
+function tooLarge(request) {
+  return failure(request, 413, 'size', '여권의 저장 용량을 초과했어요.');
 }
 
 export async function get_tourState(request) {
-  try {
-    const item = await wixData.get(COLLECTION, DOC_ID, { suppressAuth: true });
-    if (!item || !item.payload) {
-      return ok({
-        headers: corsHeaders(request),
-        body: { ok: true, empty: true, state: null, updatedAt: '' }
-      });
-    }
-    const state = typeof item.payload === 'string' ? JSON.parse(item.payload) : item.payload;
-    return ok({
-      headers: corsHeaders(request),
-      body: {
-        ok: true,
-        empty: false,
-        state,
-        updatedAt: item.updatedAt || state?.updatedAt || ''
-      }
-    });
-  } catch (err) {
-    // 아직 첫 저장 전이라 문서가 없는 경우
-    if (String(err?.message || '').toLowerCase().includes('not found')) {
-      return ok({
-        headers: corsHeaders(request),
-        body: { ok: true, empty: true, state: null, updatedAt: '' }
-      });
-    }
-    return serverError({
-      headers: corsHeaders(request),
-      body: { ok: false, error: '서버에서 기록을 읽지 못했어요.', detail: String(err?.message || err) }
-    });
+  if (denied(request)) return forbiddenOrigin(request);
+  const raw = request.query?.version ?? '-1';
+  if (typeof raw !== 'string' || !/^(?:-1|0|[1-9]\d*)$/.test(raw) || !Number.isSafeInteger(Number(raw))) {
+    return invalid(request);
   }
+  return callPassport(request, { op: 'read', version: Number(raw), supportsFood: true });
 }
 
 export async function post_tourState(request) {
-  try {
-    // 나중에 관리자만 저장하게 바꾸려면 아래 주석을 해제하고 Secrets Manager에 SYNC_ADMIN_TOKEN을 등록하세요.
-    /*
-    const expectedToken = await getSecret('SYNC_ADMIN_TOKEN').catch(() => '');
-    const sentToken = request?.headers?.['x-uniqnote-token'] || '';
-    if (expectedToken && sentToken !== expectedToken) {
-      return forbidden({
-        headers: corsHeaders(request),
-        body: { ok: false, error: '저장 권한 토큰이 맞지 않아요.' }
-      });
-    }
-    */
-
-    const raw = await request.body.text();
-    if (!raw || raw.length > MAX_PAYLOAD_BYTES) {
-      return badRequest({
-        headers: corsHeaders(request),
-        body: { ok: false, error: '저장할 데이터가 비어 있거나 너무 커요.' }
-      });
-    }
-
-    const parsed = JSON.parse(raw);
-    const incoming = parsed?.state || parsed;
-    if (!incoming || incoming.schemaVersion !== 1 || !incoming.records || !Array.isArray(incoming.customIslands)) {
-      return badRequest({
-        headers: corsHeaders(request),
-        body: { ok: false, error: '올바른 유니크노트 여권 데이터 형식이 아니에요.' }
-      });
-    }
-
-    const now = new Date().toISOString();
-    incoming.updatedAt = incoming.updatedAt || now;
-    const payload = JSON.stringify(incoming);
-
-    await wixData.save(
-      COLLECTION,
-      {
-        _id: DOC_ID,
-        title: 'UNIQNOTE World Tour Shared State',
-        payload,
-        updatedAt: incoming.updatedAt
-      },
-      { suppressAuth: true }
-    );
-
-    return ok({
-      headers: corsHeaders(request),
-      body: { ok: true, updatedAt: incoming.updatedAt, bytes: payload.length }
-    });
-  } catch (err) {
-    return serverError({
-      headers: corsHeaders(request),
-      body: { ok: false, error: '서버에 저장하지 못했어요.', detail: String(err?.message || err) }
-    });
+  if (denied(request)) return forbiddenOrigin(request);
+  if (!/^application\/json\s*(?:;|$)/i.test(request.headers?.['content-type'] || '')) {
+    return failure(request, 415, 'invalid', 'JSON 요청만 지원해요.');
   }
+  let version, state;
+  try {
+    const raw = await request.body.text();
+    if (Buffer.byteLength(raw, 'utf8') > maxRequestBytes) return tooLarge(request);
+    const input = JSON.parse(raw);
+    version = input.version;
+    if (!Number.isSafeInteger(version) || version < 0) return invalid(request);
+    state = input.state;
+    // Large snapshots may use base64 of CompressionStream('deflate') over the state JSON.
+    if (input.compressedState !== undefined) {
+      const encoded = input.compressedState;
+      if (state !== undefined || typeof encoded !== 'string' || !encoded) return invalid(request);
+      const compressed = Buffer.from(encoded, 'base64');
+      if (compressed.toString('base64') !== encoded) return invalid(request);
+      const decoded = inflateSync(compressed, { maxOutputLength: maxStateBytes });
+      state = JSON.parse(decoded.toString('utf8'));
+    }
+    if (!state || typeof state.owner !== 'string' || !Array.isArray(state.customIslands) ||
+        !state.records || typeof state.records !== 'object' || Array.isArray(state.records)) return invalid(request);
+  } catch (err) {
+    return err?.code === 'ERR_BUFFER_TOO_LARGE' ? tooLarge(request) : invalid(request);
+  }
+  return callPassport(request, { op: 'write', version, state, supportsFood: true });
 }
 
-function stripTags(str) {
-  return String(str || '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+function textField(value) {
+  return typeof value === 'string' ? value.replace(/<[^>]*>/g, '')
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim() : '';
+}
+
+function sourceLink(value, fallback) {
+  if (typeof value !== 'string' || !/^https?:\/\//i.test(value)) return fallback;
+  try {
+    const url = new URL(value);
+    if (!url.username && !url.password && (url.protocol === 'https:' || url.protocol === 'http:')) return value;
+  } catch {
+    // Invalid and missing source links fall back to a Naver Map search.
+  }
+  return fallback;
+}
+
+function place(item) {
+  const name = textField(item.title);
+  const address = textField(item.address);
+  const roadAddress = textField(item.roadAddress);
+  const query = [roadAddress || address, name].filter(Boolean).join(' ');
+  const mapUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(query);
+  // Naver Local uses WGS84. Handle both decimal and 10^7-scaled coordinate pairs.
+  const x = Number(item.mapx), y = Number(item.mapy);
+  const scale = x > 180 && y > 90 ? 1e7 : 1;
+  const lon = x / scale, lat = y / scale;
+  const inKorea = lat >= 31 && lat <= 40 && lon >= 123 && lon <= 133;
+  return {
+    name, address, roadAddress, category: textField(item.category),
+    mapUrl, link: sourceLink(item.link, mapUrl),
+    lat: inKorea ? lat : null, lon: inKorea ? lon : null
+  };
+}
+
+async function naverKey(name) {
+  const result = await elevate(secrets.getSecretValue)(name);
+  const value = typeof result === 'string' ? result : result?.value;
+  if (typeof value !== 'string' || !value.trim()) throw new Error('Missing configuration');
+  return value.trim();
 }
 
 export async function get_naverLocal(request) {
+  if (denied(request)) return forbiddenOrigin(request);
+  const params = request.query || {};
+  const q = typeof params.query === 'string' ? params.query.trim() : '';
+  if (!q || q.length > 180) return failure(request, 400, 'query', '검색어를 180자 이내로 입력해 주세요.');
+  const n = Number(params.display);
+  const display = Number.isInteger(n) ? Math.max(1, Math.min(n, 5)) : 5;
+  const sort = params.sort === 'comment' ? 'comment' : 'random';
+  let id, secret;
   try {
-    const q = String(request?.query?.query || '').trim();
-    if (!q) {
-      return badRequest({
-        headers: corsHeaders(request),
-        body: { ok: false, error: '검색어를 입력해 주세요.' }
-      });
-    }
-    const display = Math.min(Math.max(Number(request?.query?.display || 5), 1), 5);
-    const start = Math.min(Math.max(Number(request?.query?.start || 1), 1), 100);
-    const sort = request?.query?.sort === 'comment' ? 'comment' : 'random';
-
-    const clientId = await getSecret('NAVER_CLIENT_ID');
-    const clientSecret = await getSecret('NAVER_CLIENT_SECRET');
-    if (!clientId || !clientSecret) {
-      return serverError({
-        headers: corsHeaders(request),
-        body: { ok: false, error: 'Wix 비밀 관리자에 NAVER_CLIENT_ID 또는 NAVER_CLIENT_SECRET이 없어요.' }
-      });
-    }
-
-    const url = `https://openapi.naver.com/v1/search/local.json?query=${encodeURIComponent(q)}&display=${display}&start=${start}&sort=${sort}`;
+    [id, secret] = await Promise.all([naverKey('NAVER_CLIENT_ID'), naverKey('NAVER_CLIENT_SECRET')]);
+  } catch {
+    return failure(request, 503, 'unconfigured', '네이버 검색이 아직 연결되지 않았어요.');
+  }
+  try {
+    const url = 'https://naverapihub.apigw.ntruss.com/search/v1/local?query=' + encodeURIComponent(q) +
+      '&display=' + display + '&start=1&sort=' + sort + '&format=json';
     const res = await fetch(url, {
       method: 'get',
-      headers: {
-        'X-Naver-Client-Id': clientId,
-        'X-Naver-Client-Secret': clientSecret
-      }
+      headers: { 'X-NCP-APIGW-API-KEY-ID': id, 'X-NCP-APIGW-API-KEY': secret, 'Cache-Control': 'no-cache, no-store' }
     });
-
-    if (!res.ok) {
-      const text = await res.text().catch(() => '');
-      return serverError({
-        headers: corsHeaders(request),
-        body: { ok: false, error: `네이버 검색 API 오류 (${res.status})`, detail: text.slice(0, 300) }
-      });
-    }
-
+    if (res.status === 429) return failure(request, 429, 'limit', '네이버 검색 한도에 도달했어요.');
+    if (!res.ok) throw new Error('Search failed');
     const data = await res.json();
-    const items = (data.items || []).map((item) => {
-      const rawX = Number(item.mapx);
-      const rawY = Number(item.mapy);
-      // 네이버 지역 검색 API v1 응답의 WGS84 정수 좌표 (1e7 스케일)
-      const lon = Number.isFinite(rawX) && rawX > 1e8 ? rawX / 1e7 : null;
-      const lat = Number.isFinite(rawY) && rawY > 1e8 ? rawY / 1e7 : null;
-      const inKorea = lat !== null && lon !== null && lat >= 31 && lat <= 40 && lon >= 123 && lon <= 133;
-      const name = stripTags(item.title);
-      const roadAddress = stripTags(item.roadAddress);
-      const address = stripTags(item.address);
-      const queryForMap = [roadAddress || address, name].filter(Boolean).join(' ');
-      return {
-        name,
-        category: stripTags(item.category),
-        address,
-        roadAddress,
-        link: typeof item.link === 'string' ? item.link : '',
-        mapUrl: `https://map.naver.com/p/search/${encodeURIComponent(queryForMap || name)}`,
-        lat: inKorea ? Number(lat.toFixed(6)) : null,
-        lon: inKorea ? Number(lon.toFixed(6)) : null
-      };
-    });
-
-    return ok({
-      headers: corsHeaders(request),
-      body: { ok: true, query: q, total: Number(data.total || items.length), items }
-    });
-  } catch (err) {
-    return serverError({
-      headers: corsHeaders(request),
-      body: { ok: false, error: '네이버 검색을 불러오지 못했어요.', detail: String(err?.message || err) }
-    });
+    if (!Array.isArray(data.items)) throw new Error('Invalid results');
+    // Display this response in the order returned. Never persist Local results in the passport.
+    const items = data.items.map(place);
+    const total = Number.isSafeInteger(data.total) ? data.total : items.length;
+    return json(request, 200, { ok: true, items, total });
+  } catch {
+    return failure(request, 502, 'search', '네이버 검색 결과를 불러오지 못했어요.');
   }
 }

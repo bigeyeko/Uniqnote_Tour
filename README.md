@@ -2,11 +2,18 @@
 
 A self-contained Korean travel game. Explore a travel region, open its cities/counties/districts, choose a real attraction or village, then perform on a red stage keyboard to collect a dated logo stamp and a local souvenir.
 
-## Version 4.2.0 — restaurant diary and portable sources
+## 4.2.0 · 식당 핀과 저장 목록
 
-See [START_HERE.md](START_HERE.md) for the Korean quick start. The #food route opens the restaurant diary. Paste a shared Naver Map or Google Maps place, type a name or choose saved places from a UTF-8 CSV, TSV or GeoJSON file. The selection stays in this browser. Visits, their dates and stamps are explicit. Name-only saves have no marker until the user supplies a location. This build uses no map account credentials. Online street tiles are from OpenStreetMap.
+[게임 열기](https://bigeyeko.github.io/Uniqnote_Tour/) · [식당 바로가기](https://bigeyeko.github.io/Uniqnote_Tour/#food) · [개발 안내](START_HERE.md) · [배포와 선택 기능](WIX_GITHUB_SETUP.md)
 
-Run node build.mjs to build from template.html, art, data, styles and scripts. Run node verify-food.mjs and node verify_national_runtime.js to check compatibility and geography.
+**기록은 현재 브라우저에 저장합니다.** 이 버전의 `sync-config.json`은 `sharedPassport`와 `naverSearch`를 모두 `false`로 설정합니다. GitHub Pages에서는 Wix 공동 여권을 읽거나 수정하지 않습니다. 다른 기기로 옮기기 전 **기록 관리 → 기록 백업 · JSON**으로 사본을 내려받으세요.
+
+- **식당 → 지도 검색 → 핀 꽂기**로 식당 이름, 위치와 검색 결과에 있는 주소를 저장합니다. 외부 계정이나 지도 링크 없이 사용할 수 있습니다. 결과가 없으면 **지도에 직접 찍기**를 선택하세요.
+- **식당 정보 수정**에 음식 종류와 대표 메뉴를 적습니다. **도장 찍기**에서는 방문할 때마다 **우리가 먹은 메뉴**를 별도로 기록합니다.
+- **＋ 새 목록**에서 이름을 정하고 **목록에 담기**로 한 식당을 여러 목록에 넣습니다. 목록을 지워도 식당과 방문 기록은 남습니다.
+- **직접 추가**에서 원하는 경우 네이버지도, 카카오맵, 구글 지도의 공유 내용을 붙여 넣습니다. **목록 가져오기**로 UTF-8 CSV·TSV 또는 GeoJSON 파일에서 저장할 장소를 고를 수도 있습니다.
+
+지도 검색은 [Photon](https://github.com/komoot/photon)으로 [OpenStreetMap](https://www.openstreetmap.org/copyright)을 조회합니다. 개업·폐업 정보는 반영에 시간이 걸리며 저장한 핀은 직접 수정할 수 있습니다. 기존 6,789개 장소 ID와 순서를 유지하고 독도 서도와 동도를 추가했습니다.
 
 ## Version 4.1.1 — Navy stamps
 
@@ -62,8 +69,19 @@ Visits are stored in this browser only. JSON, HTML, and CSV exports remain avail
 - Travel-zone background: Statistics Korea 2018 geometry via southkorea-maps, retained as familiar game regions. Natural Earth public domain. Leaflet BSD-2-Clause; license is included.
 - Original character art derives from the supplied photo. The Web Audio phrase is an original piano-style cue, not a recording of the reference person or of a Nord keyboard.
 
-## Build and deployment
+## 빌드와 배포
 
-`dist/index.html` is the complete offline-capable game, including scripts, vector geography, logo, character artwork, and sounds. `node build.mjs` updates that file from readable runtime/style files and JSON data. External street-map tiles and source links require an internet connection. Default access remains owner-private on the existing Site.
+프로젝트 루트에서 아래 명령을 실행합니다. `dist/index.html`은 오프라인에서도 열리며 식당 검색, 거리 지도와 외부 자료는 인터넷에 연결해야 합니다.
 
-Detailed source metadata and validation snapshots live alongside the readable source. Do not replace the original localStorage key or remove legacy IDs without an explicit data migration.
+```sh
+node build.mjs
+node verify-food.mjs
+node verify_national_runtime.js
+node verify-search.mjs
+node verify-lists.mjs
+node verify-sync.mjs
+node verify-passport.mjs
+node wix-backend/verify-wix.mjs
+```
+
+`main`에 push하면 GitHub Actions가 빌드와 검사를 마친 뒤 `dist`를 공개합니다. 새 Wix HTTP 백엔드는 별도로 게시하고 검증한 뒤에만 해당 설정을 켭니다. 기존 저장 키와 장소 ID는 이전 기록을 열 때 필요합니다.

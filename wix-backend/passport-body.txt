@@ -1,0 +1,96 @@
+import wixData from 'wix-data';
+import { webMethod, Permissions } from 'wix-web-module';
+import { Buffer } from 'buffer';
+import { deflateSync, inflateSync } from 'zlib';
+
+/* @shared-validation */
+
+const TABLE = 'UniqnoteSharedPass';
+const options = {suppressAuth:true};
+const blank = {owner:'유니크노트',customIslands:[],records:{}};
+async function head() {
+  const r = await wixData.query(TABLE).descending('versionNumber').limit(1).find({suppressAuth:true,consistentRead:true});
+  return r.items[0];
+}
+function unpack(row) {
+  if (!row) return blank;
+  return JSON.parse(inflateSync(Buffer.from(row.payload,'base64')).toString('utf8'));
+}
+// The former Wix iframe cannot parse restaurants with a null pin.
+// Hide restaurants, their stamps and lists from legacy browsers. Restore them on legacy writes.
+function restaurantIds(data) {
+  return new Set(data.customIslands.filter(p=>p.category==='restaurant').map(p=>p.id));
+}
+function packet(row, key, supportsFood) {
+  const state=unpack(row);
+  if (!supportsFood && row) {
+    delete state.foodLists;
+    const hidden=restaurantIds(state);
+    state.customIslands=state.customIslands.filter(p=>!hidden.has(p.id));
+    for (const id of hidden) delete state.records[id];
+  }
+  return {key, version:row ? row.versionNumber : 0, state};
+}
+function preserveRestaurants(original, incoming) {
+  const hidden=restaurantIds(original);
+  const keep=original.customIslands.filter(p=>hidden.has(p.id));
+  const records={...incoming.records};
+  for (const id of hidden) {
+    if (original.records[id]) records[id]=original.records[id];
+    else delete records[id];
+  }
+  return {...incoming, customIslands:incoming.customIslands.filter(p=>!hidden.has(p.id)).concat(keep), records,
+    foodLists:original.foodLists};
+}
+function removals(oldData, nextData) {
+  let n = 0;
+  const custom = new Set(nextData.customIslands.map(i=>i.id));
+  for (const place of oldData.customIslands) if (!custom.has(place.id)) n++;
+  const lists = new Set((nextData.foodLists || []).map(list=>list.id));
+  for (const list of oldData.foodLists || []) if (!lists.has(list.id)) n++;
+  for (const [id,r] of Object.entries(oldData.records)) {
+    if (id.startsWith('custom-') && !custom.has(id)) continue;
+    const current = nextData.records[id] || {visits:[],wishlist:false};
+    if (r.wishlist && !current.wishlist) n++;
+    const ids = new Set(current.visits.map(v=>v.id));
+    for (const v of r.visits) if (!ids.has(v.id)) n++;
+  }
+  return n;
+}
+export const passport = webMethod(Permissions.Anyone, async (req) => {
+  if (!req || !['read','write'].includes(req.op) || !Number.isSafeInteger(req.version)) return {key:'invalid'};
+  const supportsFood=req.supportsFood===true;
+  const row = await head();
+  const version = row ? row.versionNumber : 0;
+  if (req.op === 'read') return req.version === version ? {key:'same',version} : packet(row,'ok',supportsFood);
+  if (req.version !== version) return packet(row,'race',supportsFood);
+  const original = unpack(row);
+  let state;
+  try {
+    state = validateShared(supportsFood ? req.state : preserveRestaurants(original,req.state));
+    // Do not let an old or incompatible build silently erase restaurant metadata.
+    const food=restaurantIds(original);
+    if (state.customIslands.some(p=>food.has(p.id)&&p.category!=='restaurant')) return {key:'invalid'};
+  } catch (e) { return {key:'invalid'}; }
+  const text = JSON.stringify(state);
+  if (text === JSON.stringify(original)) return {key:'saved',version};
+  if (removals(original,state)>1) return {key:'bulk'};
+  if (Buffer.byteLength(text,'utf8')>820000) return {key:'size'};
+  const payload = deflateSync(Buffer.from(text,'utf8')).toString('base64');
+  if (payload.length>430000) return {key:'size'};
+  if (row && Date.now()-new Date(row._createdDate).getTime()<900) return {key:'busy'};
+  const next = version + 1;
+  const item = {_id:'pass-'+next,versionNumber:next,title:'UNIQNOTE · '+next,payload};
+  try {
+    await wixData.insert(TABLE,item,options);
+  } catch (err) {
+    const newer = await head();
+    if (newer && newer.versionNumber>version) return packet(newer,'race',supportsFood);
+    throw err;
+  }
+  // Keep a bounded rollback window for the site owner. Historical copies stay admin-only.
+  if (next > 60) {
+    try { await wixData.remove(TABLE,'pass-'+(next-60),options); } catch (e) { console.warn('Passport revision retention deferred'); }
+  }
+  return {key:'saved',version:next};
+});

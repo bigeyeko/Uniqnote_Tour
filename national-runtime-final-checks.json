@@ -1,8 +1,8 @@
 {
   "passed": true,
   "scope": "Final focused Node VM execution of unchanged application functions; no browser and no app mutation.",
-  "applicationSHA256": "b2fc115522f373537cf3d0a71af935965c6cb96600dd3c88f30fde1a8ef8221b",
-  "dataCount": 6789,
+  "applicationSHA256": "20dba507f0c41f5c9648842834eaf569f6adf511389054ef5262780a10ae5ea6",
+  "dataCount": 6791,
   "administrativeCount": 269,
   "lootCount": 276,
   "executedFunctions": [
@@ -10,6 +10,8 @@
     "validDate",
     "cleanVisit",
     "cleanStampImage",
+    "isRestaurant",
+    "cleanFoodLists",
     "sanitizeState",
     "rebuild",
     "descendants",

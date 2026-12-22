@@ -4,6 +4,9 @@
     if(host==='naver.me' && /^\/[a-z0-9_-]+\/?$/i.test(path))return 'naver';
     if(/^(?:m\.|pc\.)?place\.naver\.com$/.test(host)&&/^\/(?:restaurant|place|cafe|attraction|accommodation|hospital|hairshop|shopping|home)(?:\/|$)/i.test(path))return 'naver';
     if(/^(?:m\.)?map\.naver\.com$/.test(host)&&(/^\/(?:p|v5|link|local|search2?|place|restaurant|entry)(?:\/|$)/i.test(path)||path==='/'))return 'naver';
+    if(host==='kko.kakao.com'&&/^\/[a-z0-9_-]+\/?$/i.test(path))return 'kakao';
+    if(host==='place.map.kakao.com'&&/^\/\d+\/?$/.test(path))return 'kakao';
+    if(host==='map.kakao.com'&&(path==='/'||/^\/link\/(?:map|search)\/[^/]+\/?$/.test(path)))return 'kakao';
     if(host==='maps.app.goo.gl'&&/^\/[a-z0-9_-]+\/?$/i.test(path))return 'google';
     if(host==='goo.gl'&&/^\/maps\/[a-z0-9_-]+\/?$/i.test(path))return 'google';
     if(/^(?:(?:www|maps)\.)?google\.(?:com|co\.kr)$/.test(host)&&(/^\/maps(?:\/|$)/i.test(path)||(host.startsWith('maps.')&&path==='/'&&['q','query','cid'].some(k=>u.searchParams.has(k)))))return 'google';
@@ -23,6 +26,7 @@
   function foodSearchUrl(provider,query){
     const q=encodeURIComponent(Array.from(String(query||'').replace(/[\ud800-\udfff]/gu,'').trim()).slice(0,180).join(''));
     if(provider==='naver')return q&&q!=='.'&&q!=='..'?'https://map.naver.com/p/search/'+q:'https://map.naver.com/';
+    if(provider==='kakao')return q&&q!=='.'&&q!=='..'?'https://map.kakao.com/link/search/'+q:'https://map.kakao.com/';
     if(provider==='google')return q?'https://www.google.com/maps/search/?api=1&query='+q:'https://www.google.com/maps/';
     return '';
   }
@@ -57,15 +61,33 @@
       if(parts.length===2&&addr.test(parts[1])){s=parts[0].trim();if(!result.address)result.address=parts[1];}
       if(!result.name)result.name=s;
     }
-    let lines=(links.length?text.replace(links[0],''):text).replace(/^\s*(?:\[(?:네이버\s*지도|Google\s*(?:Maps?|지도)|구글\s*지도)\]|(?:네이버\s*지도|Google\s*(?:Maps?|지도)|구글\s*지도)(?=\s*[\n:：]|$))[\s:：]*/i,'');
-    lines=lines.split('\n').map(line=>line.trim().replace(/\s*[-–—|]\s*(?:Google\s*(?:Maps?|지도)|구글\s*지도|네이버\s*지도)$/i,'').replace(/^(?:상호명?|장소명|주소|도로명(?:주소)?|지번(?:주소)?)\s*[:：]\s*/,'').trim())
+    const brand='(?:네이버\\s*지도|카카오\\s*맵|Kakao\\s*Map|Google\\s*(?:Maps?|지도)|구글\\s*지도)';
+    const prefix=new RegExp('^\\s*(?:\\['+brand+'\\]|'+brand+'(?=\\s*[\\n:：]|$))[\\s:：]*','i');
+    const suffix=new RegExp('\\s*[-–—|]\\s*'+brand+'$','i');
+    let lines=(links.length?text.replace(links[0],''):text).replace(prefix,'');
+    lines=lines.split('\n').map(line=>line.trim().replace(suffix,'').replace(/^(?:상호명?|장소명|주소|도로명(?:주소)?|지번(?:주소)?)\s*[:：]\s*/,'').trim())
       .filter(line=>line&&/[가-힣a-z0-9一-龥ぁ-んァ-ン]/i.test(line)&&!(/^(?:전화|문의|예약|tel)\s*[:：]|^(?:\+82[- ]?|0\d{1,3}[- ])\d{3,4}[- ]\d{4}|^\d\.\d+\s*[★⭐]/i.test(line)));
     for(const line of lines.slice(0,3)){
       if(setPoint(line))continue;
       if(!result.name||addr.test(line))label(line);
       else if(!result.address&&/\d/.test(line)&&/(?:[가-힣0-9]+(?:로|길|동|리|읍|면)|,\s*South Korea)/i.test(line))result.address=line;
     }
-    if(u&&!['naver.me','maps.app.goo.gl','goo.gl'].includes(u.hostname)){
+    if(result.provider==='kakao'){
+      // A place ID or a shortened link has no name or coordinates of its own.
+      const target=/^\/link\/(map|search)\/([^/]+)\/?$/.exec(u.pathname);
+      if(target){
+        let value='';
+        try{value=decodeURIComponent(target[2]);}catch{}
+        if(target[1]==='search')label(value);
+        else{
+          const pin=/^(.+),(-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?)$/.exec(value);
+          if(pin){
+            label(pin[1]);
+            if(result.lat===null)setPoint(pin[2]);
+          }
+        }
+      }
+    }else if(u&&!['naver.me','maps.app.goo.gl','goo.gl'].includes(u.hostname)){
       const params=u.searchParams;
       const decode=s=>{try{return decodeURIComponent((s||'').replace(/\+/g,' '));}catch{return '';}};
       const g=result.provider==='google';

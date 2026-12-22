@@ -769,9 +769,9 @@ body{color:var(--ink);background:#eef2e3;font-size:16px}.app-header{background:#
   <main class="app-main" id="appMain">
     <aside class="sidebar" id="sidebar" aria-label="장소 찾기">
       <div class="sidebar-intro">
-        <div class="eyebrow">The Uniqnote tour</div>
+
         <h1>전국 상세 지도</h1>
-        <p class="intro-caption">지역을 골라 연주하고,<br>여행 도장과 전리품을 모아 보세요.</p>
+
         <div class="journey-stats"><div class="visit-tally"><strong id="visitedCount">0</strong><span>곳의 여행 도장</span></div><span class="level-chip" id="levelLabel">첫 항해를 기다리며</span></div>
         <div class="progress" aria-label="다음 칭호까지 진행률"><span id="levelProgress"></span></div>
         <div class="progress-caption"><span id="levelCaption">첫 번째 도장을 찍어 보세요</span><span><b id="totalCount">—</b>개 수록</span></div>
@@ -781,29 +781,29 @@ body{color:var(--ink);background:#eef2e3;font-size:16px}.app-header{background:#
         <div class="filter-row"><label class="visually-hidden" for="regionFilter">지역</label><select id="regionFilter"><option value="all">모든 지역</option></select><label class="visually-hidden" for="typeFilter">장소 종류</label><select id="typeFilter"><option value="all">모든 장소</option><option value="inhabited">유인섬</option><option value="uninhabited">무인섬</option></select></div>
         <div class="status-tabs" aria-label="방문 상태"><button class="status-tab active" data-status="all" aria-pressed="true">전체</button><button class="status-tab" data-status="visited" aria-pressed="false">다녀온 곳</button><button class="status-tab" data-status="wishlist" aria-pressed="false">가고 싶은 곳</button></div>
       </div>
-      <div class="results-heading"><strong id="resultsCount">섬을 불러오는 중</strong><span>장소 선택</span></div>
+      <div class="results-heading"><strong id="resultsCount">섬을 불러오는 중</strong></div>
       <div class="island-list-scroll"><div id="islandList" aria-live="polite"></div><button class="list-more" id="loadMore" hidden>섬 더 보기</button></div>
       <div class="sidebar-foot"><span>여행 도감</span><button class="text-button" data-action="sources">자료 안내</button></div>
     </aside>
     <section class="map-view" id="mapView" aria-label="대한민국 음악 여행 월드맵">
       <div id="map" aria-label="드래그와 확대가 가능한 지역과 섬 월드맵"></div><div class="world-cloud c1" aria-hidden="true"></div><div class="world-cloud c2" aria-hidden="true"></div><div class="world-cloud c3" aria-hidden="true"></div>
-      <div class="map-top"><div><div class="map-title-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg><span id="mapScope">유니크노트 전국투어</span></div><p class="map-hint">지역을 눌러 입장해요. 작은 섬은 확대해서 찾아보세요.</p></div><button class="map-fit" id="fitKorea"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></svg>전국 보기</button></div>
-      <div class="map-legend"><div class="legend-label">THE MARKS ON YOUR MAP</div><div class="legend-items"><span><i class="legend-dot"></i>새로운 무대</span><span><i class="legend-dot visited"></i>공연 도장</span><span><i class="legend-star">☆</i>찜한 곳</span></div></div>
-      <div class="map-quote">작은 섬 하나에도, 커다란 기억 하나.</div>
+      <div class="map-top"><div><div class="map-title-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg><span id="mapScope">유니크노트 전국투어</span></div></div><button class="map-fit" id="fitKorea"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></svg>전국 보기</button></div>
+      <div class="map-legend"><div class="legend-items"><span><i class="legend-dot"></i>새로운 무대</span><span><i class="legend-dot visited"></i>공연 도장</span><span><i class="legend-star">☆</i>찜한 곳</span></div></div>
+
       <button class="mobile-list-toggle" id="toggleList" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h12M8 12h12M8 18h12M3 6h1M3 12h1M3 18h1"/></svg><span>장소 찾기</span></button>
       <div class="detail-panel" id="detailPanel" aria-label="선택한 섬 정보" hidden></div>
     </section>
     <section class="page-view" id="passportView" aria-label="나의 음악 여행 도감" hidden>
-      <div class="page-heading"><div><div class="page-eyebrow">A LIFE WELL TRAVELLED</div><h1>우리의 여행 도감</h1><p>장소마다 다른 풍경, 작은 연주, 오래 남는 기억.</p></div><button class="owner-button" id="ownerButton"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span id="ownerName">유니크노트의 여권</span></button></div>
+      <div class="page-heading"><div><h1>우리의 여행 도감</h1></div><button class="owner-button" id="ownerButton"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span id="ownerName">유니크노트의 여권</span></button></div>
       <div class="passport-stats" id="passportStats"><div class="stat"><strong>0</strong><span>다녀온 곳</span></div><div class="stat"><strong>0</strong><span>여행의 기억</span></div></div>
-      <div class="passport-grid" id="passportGrid"><div class="passport-empty"><div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></div><h2>첫 페이지를 채워볼까요?</h2><p>기억에 남는 섬을 찾아 첫 도장을 찍어 보세요.<br>방문 날짜를 정확히 몰라도 괜찮아요.</p><button class="secondary" data-view="map">지도에서 장소 찾기</button></div></div>
+      <div class="passport-grid" id="passportGrid"><div class="passport-empty"><div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></div><h2>첫 페이지를 채워볼까요?</h2><button class="secondary" data-view="map">지도에서 장소 찾기</button></div></div>
     </section>
     <section class="page-view" id="collectionsView" aria-label="탐험 컬렉션" hidden>
-      <div class="page-heading collections-header"><div><div class="page-eyebrow">COLLECT MOMENTS, FIND YOUR TITLE</div><h1>어느새, 전국투어 연주자</h1><p>공연 도장을 모으고 나만의 여행 칭호를 발견해요.</p></div></div>
+      <div class="page-heading collections-header"><div><h1>어느새, 전국투어 연주자</h1></div></div>
       <div class="badges-grid" id="badgesGrid"></div>
       <h2 class="section-heading">지역별 탐험 기록</h2><div class="region-progress" id="regionProgress"></div>
     </section>
-  <section class="page-view" id="lootView" aria-label="여행 전리품 도감" hidden><div class="page-heading"><div><div class="page-eyebrow">SOUVENIRS FROM YOUR TOUR</div><h1>여행의 기념품</h1><p>각 지역의 특산품과 공연의 기억을 한 장씩 모으세요.</p></div></div><div class="loot-summary" id="lootSummary">0종류의 전리품</div><div class="loot-grid" id="lootGrid"></div></section>
+  <section class="page-view" id="lootView" aria-label="여행 전리품 도감" hidden><div class="page-heading"><div><h1>여행의 기념품</h1></div></div><div class="loot-summary" id="lootSummary">0종류의 전리품</div><div class="loot-grid" id="lootGrid"></div></section>
 </main>
   <dialog id="appDialog" aria-labelledby="dialogTitle"><div class="dialog-wrap"><button class="icon-button dialog-close" id="closeDialog" aria-label="창 닫기">×</button><div class="dialog-body" id="dialogBody"></div></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

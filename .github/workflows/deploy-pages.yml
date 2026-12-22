@@ -29,10 +29,15 @@ jobs:
       - name: Build standalone HTML
         run: node build.mjs
 
-      - name: Verify food diary and geography
+      - name: Verify restaurant pins, lists, atlas and passport compatibility
         run: |
           node verify-food.mjs
           node verify_national_runtime.js
+          node verify-search.mjs
+          node verify-lists.mjs
+          node verify-sync.mjs
+          node verify-passport.mjs
+          node wix-backend/verify-wix.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

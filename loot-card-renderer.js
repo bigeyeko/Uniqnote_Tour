@@ -65,11 +65,16 @@
     [/고구마|울금|감자|황기|당귀|홍삼|산양삼|생강|토란/,'root'],[/포도|머루|오디|오미자|복분자(?!주)/,'grape'],
     [/수박/,'melon'],[/배$/,'pear'],[/복숭아/,'peach'],[/쌀|귀리|보리/,'grain'],[/고추$|고춧가루/,'chili'],[/만두/,'dumpling']
   ];
-  function art(item={}) {
+  function art(item={}, silhouette=false) {
     const key=category(item),name=text(item.name,200);
     const subject=key!=='memory'&&subjects.find(([match])=>match.test(name))?.[1];
     const color={wood:'#c98b56',paper:'#f6e4bb',craft:'#d2846d',cheese:'#f1c35d',fruit:'#da8878',tea:'#98b5a0',food:'#bed1ce',memory:'#f5e8ca',souvenir:'#dcb56c'}[key]||'#f9efd6';
     const body=plate[subject]||ART[key].replace(/fill="#[0-9a-f]+"/gi,'fill="'+color+'"').replace(/stroke="#[0-9a-f]+"/gi,'stroke="#956d38"');
+    if(silhouette===true){
+      // Keep only the object's monochrome outline, never the catalogue data or the back face.
+      const shape=body.replace(/ (fill|stroke|stroke-width)="[^"]*"/g,'');
+      return `<svg class="uq-object-art" viewBox="0 0 160 160" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g transform="translate(8 8) scale(.9)">${shape}</g></svg>`;
+    }
     const trim='<path d="M20 50V23h27m66 0h27v27M20 110v27h27m66 0h27v-27" stroke="#b39055" stroke-width="1.2"/><path d="m25 28 6 6m104-6-6 6M25 132l6-6m104 6-6-6" stroke="#b39055"/>';
     return `<svg class="uq-object-art uq-object-art-${key}" viewBox="0 0 160 160" width="160" height="160" fill="none" stroke="#213e4b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${trim}<g transform="translate(8 8) scale(.9)">${body}</g></svg>`;
   }
@@ -106,6 +111,13 @@
     const owned=normalizeOwned(got), key=category(item), name=text(item.name,200)||'여행 기념 카드';
     const number=Number.isFinite(Number(index))?Math.max(0,Math.floor(Number(index)))+1:1;
     const serial=String(number).padStart(3,'0'), uid='uq-souvenir-'+number;
+    if(!owned.owned) return `<article class="souvenir-card is-uncollected" aria-label="미수집 기념품 ${serial}">
+      <div class="souvenir-front">
+        <span class="souvenir-topline"><span class="souvenir-edition">UNIQNOTE / COLLECTION</span><span class="souvenir-number">${serial}</span></span>
+        <span class="souvenir-art">${art(item,true)}</span>
+        <span class="souvenir-front-footer"><svg width="14" height="17" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="8" width="12" height="9" rx="1.8"/><path d="M4 8V6a4 4 0 0 1 8 0v2M8 11v3"/></svg>미수집</span>
+      </div>
+    </article>`;
     const origin=text(item.originLabel,200)||text(item.region,100)||'지역 정보 없음';
     const game=item.scope==='game'||key==='memory';
     const scopeLabel=game?'공연 기념 카드':text(item.scopeLabel,80)||(item.scope==='regional'?'여행권역 기념품':'지역 특산품');
@@ -130,7 +142,7 @@
         <dl class="souvenir-facts"><div><dt>${originTerm}</dt><dd>${esc(origin)}</dd></div><div><dt>획득 상태</dt><dd>${status}${owned.owned?' · '+owned.count.toLocaleString('ko-KR')+'개':''}</dd></div><div><dt>첫 수집일</dt><dd>${owned.owned?(owned.first||'기록 없음'):'아직 수집 전'}</dd></div></dl>
         ${owned.owned?`<div class="souvenir-acquisitions"><h4>함께 남긴 여행</h4>${events.length?`<ul>${events.map(e=>`<li><span>${esc(text(e.placeName,120)||'장소 기록 없음')}</span><time>${esc(travelDate(e))}</time></li>`).join('')}</ul>`:`<p>${esc(owned.places.slice(0,3).join(' · ')||'장소 기록 없음')}</p>`}${owned.events.length>3?`<p class="souvenir-more-records">그 외 ${owned.events.length-3}개의 여행 기록</p>`:''}</div>`:`<p class="souvenir-uncollected-note">${game?'이 지역에서 첫 공연을 마치면 여기에 기록돼요.':'이 기념품과 연결된 지역에서 공연을 마치면 수집할 수 있어요.'}</p>`}
         <div class="souvenir-source"><span class="souvenir-source-label">${game?'카드 안내':'자료 출처'}</span>${sourceContent}</div>
-        ${item.scope==='regional'?'<p class="souvenir-scope-note">표시한 산지의 기념품을 소개하는 여행권역 보상입니다.</p>':''}
+
       </div>
     </article>`;
   }

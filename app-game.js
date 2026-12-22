@@ -17,7 +17,7 @@
   const PROVINCES = ['서울','인천','경기','강원','충북','충남','대전','세종','전북','전남','광주','경북','경남','대구','부산','울산','제주'];
   const levels = [[0,'첫 항해 준비'],[1,'첫 무대의 주인공'],[5,'떠돌이 피아니스트'],[15,'전국투어 연주자'],[30,'여행의 음악가'],[60,'추억의 수집가'],[100,'투어 마에스트로'],[300,'전설의 피아니스트']];
   const featured = ['제주도','울릉도','거제도','강화도','진도','남해도','영종용유도','영종도','안면도','백령도','우도','독도','덕적도','청산도','욕지도','흑산도','홍도','거문도','소매물도','선유도','가거도'];
-  const EMPTY = {schemaVersion:1,passportId:'uniqnote-korea-1',owner:'유니크노트',updatedAt:'',records:{},customIslands:[],stampAssets:{navy:''}};
+  const EMPTY = {schemaVersion:1,passportId:'uniqnote-korea-1',owner:'유니크노트',updatedAt:'',records:{},customIslands:[],foodLists:[],stampAssets:{navy:''}};
   let loadProblem = '', volatile = false, state, snapshot,stageOpen=false;
   try {snapshot=JSON.parse($('#initial-state')?.textContent || '{}');} catch {snapshot={};}
   function today(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=t=>parts.find(p=>p.type===t)?.value;return `${get('year')}-${get('month')}-${get('day')}`;}
@@ -39,7 +39,8 @@
     const date=v.date;
     if(!validDate(date,precision))throw new Error('방문 기록에 존재하지 않거나 미래인 날짜가 있어요.');
     if(v.stampType!=null&&!['uniqnote','navy'].includes(v.stampType))throw new Error('방문 도장 종류가 올바르지 않아요.');
-    return {id:plain(v.id,100)||uid(),precision,date,stampType:v.stampType||'uniqnote',memo:plain(v.memo,2000),with:plain(v.with,120),song:plain(v.song,200),rating:Math.max(0,Math.min(5,Math.round(Number(v.rating)||0))),lootId:plain(v.lootId,100),performed:!!v.performed,createdAt:plain(v.createdAt,40)||new Date().toISOString()};
+    const eatenMenu=plain(v.eatenMenu,200).trim();
+    return {...(eatenMenu?{eatenMenu}:{}),id:plain(v.id,100)||uid(),precision,date,stampType:v.stampType||'uniqnote',memo:plain(v.memo,2000),with:plain(v.with,120),song:plain(v.song,200),rating:Math.max(0,Math.min(5,Math.round(Number(v.rating)||0))),lootId:plain(v.lootId,100),performed:!!v.performed,createdAt:plain(v.createdAt,40)||new Date().toISOString()};
   }
   function cleanStampImage(value){
     if(value==null||value==='')return '';
@@ -72,7 +73,7 @@
       if(visitsCount>30000)throw new Error('백업 기록이 너무 커요.');
       records[id]={wishlist:!!record.wishlist,visits};
     }
-    return {schemaVersion:1,passportId:plain(raw.passportId,100)||EMPTY.passportId,owner:plain(raw.owner,40)||'유니크노트',updatedAt:plain(raw.updatedAt,40),records,customIslands:custom,stampAssets:{navy:cleanStampImage(raw.stampAssets?.navy)}};
+    return {schemaVersion:1,passportId:plain(raw.passportId,100)||EMPTY.passportId,owner:plain(raw.owner,40)||'유니크노트',updatedAt:plain(raw.updatedAt,40),records,customIslands:custom,foodLists:cleanFoodLists(raw.foodLists,custom),stampAssets:{navy:cleanStampImage(raw.stampAssets?.navy)}};
   }
   try{
     const embedded=snapshot.schemaVersion===1?sanitizeState(snapshot):structuredClone(EMPTY);
@@ -92,7 +93,11 @@
   /* @include guide.inc.js */
   /* @include food-links.inc.js */
   /* @include food-batch.inc.js */
+  /* @include shared-validation.inc.js */
+  /* @include shared-codec.inc.js */
   /* @include cloud-sync.inc.js */
+  /* @include food-lists.inc.js */
+  /* @include food-search.inc.js */
   /* @include food.inc.js */
   function rebuild(){all=[...DATA,...state.customIslands];byId=new Map(all.map(i=>[i.id,i]));childIds.clear();descendantsCache.clear();for(const i of all){if(!i.parentId)continue;if(!childIds.has(i.parentId))childIds.set(i.parentId,[]);childIds.get(i.parentId).push(i.id);}}
   function descendants(id){if(descendantsCache.has(id))return descendantsCache.get(id);const result=new Set(),queue=[...(childIds.get(id)||[])];while(queue.length){const next=queue.pop();if(next===id||result.has(next))continue;result.add(next);queue.push(...(childIds.get(next)||[]));}descendantsCache.set(id,result);return result;}
@@ -110,8 +115,10 @@
   function shortRegion(i){return i.region || '기타';}
   function areaLabel(v){if(!v)return '자료 없음';return v>=1000000?(v/1000000).toLocaleString('ko-KR',{maximumFractionDigits:2})+' ㎢':fmt(Math.round(v))+' ㎡';}
   function save(){
+    state.foodLists=cleanFoodLists(state.foodLists,state.customIslands);
     state.updatedAt=new Date().toISOString();
-    if(!volatile){try{localStorage.setItem('uniqnote-island-passport-v1:'+state.passportId,JSON.stringify(state));$('#saveStatus').textContent='이 기기에 저장됨';if(typeof cloudSchedulePush==='function')cloudSchedulePush();return true;}catch{volatile=true;}}
+    if(cloudEnabled())return cloudSchedulePush();
+    if(!volatile){try{localStorage.setItem('uniqnote-island-passport-v1:'+state.passportId,JSON.stringify(state));$('#saveStatus').textContent='이 기기에 저장됨';return true;}catch{volatile=true;}}
     $('#saveStatus').textContent='백업이 필요해요';$('#saveStatus').classList.add('save-warning');
     toast('브라우저 자동 저장을 사용할 수 없어요. 기록 관리에서 백업을 내려받아 주세요.',6500);return false;
   }
@@ -137,7 +144,7 @@
   function updateRegionExplorer(){
     const area=REGIONS.find(i=>i.region===$('#regionFilter').value),district=byId.get(activeDistrict),panel=$('#regionExplorer');
     document.body.classList.toggle('region-focused',!!area);panel.hidden=!area;
-    $('.map-hint').textContent=district?'관광지·마을을 골라 공연하고, 이 지역의 기념품을 모아요.':area?'시·군·구를 누르면 그 안의 관광지와 마을이 열려요.':'지역 위에 마우스를 올리면 이름이 보여요. 클릭해서 여행을 시작하세요.';
+
     if(!area)return;
     const scope=district?all.filter(i=>descendants(district.id).has(i.id)):all.filter(i=>i.region===area.region&&i.kind!=='region');
     const admins=scope.filter(i=>i.isAdministrative),direct=admins.filter(i=>district?i.parentId===district.id:!i.parentAdminCode);
@@ -146,7 +153,7 @@
     const crumbs=`<button class="text-button" data-action="exit-region">전국</button>${district?`<button class="text-button" data-action="focus-region" data-id="${h(area.id)}">${h(area.name)}</button>`:`<span>${h(area.name)}</span>`}`+parents.map((p,n)=>n===parents.length-1?`<span>${h(p.name)}</span>`:`<button class="text-button" data-action="focus-district" data-id="${h(p.id)}">${h(p.name)}</button>`).join('');
     const summary=[direct.length?`${direct.length}개 ${district?'하위 구역':'시·군·구'}`:'',!district&&admins.length>direct.length?`일반구 ${admins.length-direct.length}개`:'',sights.length?`관광지 ${fmt(sights.length)}곳`:'',villages.length?`마을 ${fmt(villages.length)}곳`:'',islands.length?`섬 ${fmt(islands.length)}개`:''].filter(Boolean).join(' · ');
     const id=district?.id||area.id;
-    panel.innerHTML=`<nav class="region-breadcrumb" aria-label="현재 지역">${crumbs}</nav><h2>${h(district?.name||area.name+' 여행')}</h2><p class="region-explorer-summary">${h(summary||'나만의 장소를 더해 보세요')}</p>${sights.length+villages.length+islands.length?`<button class="text-button browse-guide" data-action="scope-guide" data-id="${h(id)}">${wicon('camera')} 이 지역 명소 보기  ›</button>`:''}<div class="region-explorer-actions"><button class="primary district-record" data-action="region-record" data-id="${h(id)}">${h(district?.shortName||area.name)}에서 공연</button>${district?`<button class="secondary" data-action="district-souvenirs" data-id="${h(id)}">기념품 보기</button>`:''}</div>${district&&!sights.length&&!villages.length?'<p class="region-coverage-note">수록된 관광지·마을이 없으면 지도에서 장소를 직접 추가할 수 있어요.</p>':''}`;
+    panel.innerHTML=`<nav class="region-breadcrumb" aria-label="현재 지역">${crumbs}</nav><h2>${h(district?.name||area.name+' 여행')}</h2><p class="region-explorer-summary">${h(summary||'수록된 장소 없음')}</p>${sights.length+villages.length+islands.length?`<button class="text-button browse-guide" data-action="scope-guide" data-id="${h(id)}">${wicon('camera')} 이 지역 명소 보기  ›</button>`:''}<div class="region-explorer-actions"><button class="primary district-record" data-action="region-record" data-id="${h(id)}">${h(district?.shortName||area.name)}에서 공연</button>${district?`<button class="secondary" data-action="district-souvenirs" data-id="${h(id)}">기념품 보기</button>`:''}</div>`;
   }
   function prepareExploration(){
     setOverworld(false);
@@ -192,7 +199,7 @@
         if(i.isAdministrative&&i.parentAdminCode&&i.parentId!==activeDistrict)return false;
         if(!activeDistrict&&isDestination(i))return false;
       }
-      return !q||normal([i.name,i.fullAdministrativeName,i.province,i.city,i.address,i.menu,i.managementNo,...(i.aliases||[])].join(' ')).includes(q);
+      return !q||normal([i.name,i.fullAdministrativeName,i.province,i.city,i.address,i.cuisine,i.menu,i.managementNo,...(i.aliases||[])].join(' ')).includes(q);
     });
     const rank=i=>i.kind==='region'?0:i.isAdministrative?1:i.kind==='poi'?2:i.kind==='village'?3:isIsland(i)?4:5;
     filtered.sort((a,b)=>{
@@ -223,7 +230,7 @@
       const meta=[shortRegion(i),i.kind==='main'?'':locality!==title?locality:'',kindLabel(i)].filter(Boolean).join(' · ');
       const status=i.kind==='region'?'둘러보기':i.isAdministrative?'장소 보기':visited(i.id)?'도장 '+record(i.id).visits.length:record(i.id).wishlist?'☆ 찜':'';
       return heading+`<button class="island-row ${i.kind==='region'?'region-entry':i.isAdministrative?'city-row':''} ${visited(i.id)?'visited':record(i.id).wishlist?'wishlist':''} ${selected===i.id?'selected':''}" data-island="${h(i.id)}" aria-label="${h(title+' '+placeLabel(i))}"><span class="island-icon">${icon}</span><span class="island-copy"><span class="island-name">${h(title)}</span><span class="island-meta">${h(meta)}</span>${!Number.isFinite(i.lat)||!Number.isFinite(i.lon)?'<span class="coordinate-badge">목록 기록 가능 · 위치 미확인</span>':''}</span><span class="row-status">${status}</span></button>`;
-    }).join('')||`<div class="empty"><h3>이 조건에 맞는 장소가 없어요.</h3>검색어와 장소 종류를 바꿔 보세요.<br><button class="text-button" data-action="clear-place-filters">이 지역의 전체 장소</button>${activeDistrict?'<br><button class="text-button" data-action="manual-island">지도에 장소 직접 추가</button>':''}</div>`;
+    }).join('')||`<div class="empty"><h3>이 조건에 맞는 장소가 없어요.</h3><button class="text-button" data-action="clear-place-filters">이 지역의 전체 장소</button>${activeDistrict?'<br><button class="text-button" data-action="manual-island">지도에 장소 직접 추가</button>':''}</div>`;
     $('#loadMore').hidden=limit>=filtered.length;$('#loadMore').textContent=`장소 더 보기 (${Math.min(limit,filtered.length)} / ${fmt(filtered.length)})`;
   }
   function initMap(){
@@ -258,6 +265,7 @@
   function fitKorea(){if(!map)return;map.fitBounds([[32.95,124.35],[38.65,132.0]],{padding:[35,42],animate:!matchMedia('(prefers-reduced-motion: reduce)').matches});}
   /* @include map-detail-runtime.inc.js */
   function lootOptions(i){
+    if(i?.id==='dokdo-seodo'||i?.id==='dokdo-dongdo')return lootOptions(byId.get('kidi-479401003'));
     const local=LOOT.filter(l=>l.scope!=='game'&&((l.placeIds||[]).includes(i.id)||(l.islandIds||[]).includes(i.id)));
     if(local.length)return local;
     const chain=ancestry(i),codes=chain.filter(x=>x.isAdministrative).map(x=>x.adminCode);
@@ -288,24 +296,34 @@
   }
   function setupLootControls(){
     if($('#lootToolbar'))return;
-    $('#lootGrid').insertAdjacentHTML('beforebegin',`<p class="collection-tip">카드를 누르면 산지와 출처, 함께 남긴 여행 날짜가 펼쳐져요.</p><div class="loot-toolbar" id="lootToolbar"><label class="visually-hidden" for="lootSearch">기념품 검색</label><input class="loot-search" id="lootSearch" type="search" placeholder="기념품 또는 지역 검색"><label class="visually-hidden" for="lootRegion">기념품 지역</label><select class="loot-filter" id="lootRegion"><option value="all">모든 지역</option>${PROVINCES.map(p=>`<option>${h(p)}</option>`).join('')}</select><label class="visually-hidden" for="lootKind">기념품 종류</label><select class="loot-filter" id="lootKind"><option value="all">모든 기념품</option><option value="specialty">실제 지역 특산품</option><option value="game">공연 기념 카드</option></select><label class="visually-hidden" for="lootOwned">수집 상태</label><select class="loot-filter" id="lootOwned"><option value="all">전체 수집 상태</option><option value="owned">수집한 카드</option><option value="missing">아직 못 모은 카드</option></select></div><p class="loot-results-count" id="lootResults" aria-live="polite"></p>`);
+    $('#lootGrid').insertAdjacentHTML('beforebegin',`<div class="loot-toolbar" id="lootToolbar"><label class="visually-hidden" for="lootSearch">기념품 검색</label><input class="loot-search" id="lootSearch" type="search" placeholder="수집한 기념품·지역 검색"><label class="visually-hidden" for="lootRegion">기념품 지역</label><select class="loot-filter" id="lootRegion"><option value="all">모든 지역</option>${PROVINCES.map(p=>`<option>${h(p)}</option>`).join('')}</select><label class="visually-hidden" for="lootKind">기념품 종류</label><select class="loot-filter" id="lootKind"><option value="all">모든 기념품</option><option value="specialty">실제 지역 특산품</option><option value="game">공연 기념 카드</option></select><label class="visually-hidden" for="lootOwned">수집 상태</label><select class="loot-filter" id="lootOwned"><option value="all">전체 수집 상태</option><option value="owned">수집한 카드</option><option value="missing">아직 못 모은 카드</option></select></div><p class="loot-results-count" id="lootResults" aria-live="polite"></p>`);
     $('#lootGrid').insertAdjacentHTML('afterend','<button id="lootMore" class="loot-load-more" type="button" hidden>카드 더 보기</button>');
-    for(const [id,key,event] of [['lootSearch','q','input'],['lootRegion','region','change'],['lootKind','kind','change'],['lootOwned','owned','change']])$('#'+id).addEventListener(event,()=>{lootFilters[key]=$('#'+id).value;lootLimit=36;renderLoot();});
+    for(const [id,key,event] of [['lootSearch','q','input'],['lootRegion','region','change'],['lootKind','kind','change'],['lootOwned','owned','change']])$('#'+id).addEventListener(event,()=>{lootFilters[key]=$('#'+id).value;
+      if(key==='owned'){
+        const locked=lootFilters.owned==='missing';
+        for(const [control,field,initial] of [['lootSearch','q',''],['lootRegion','region','all'],['lootKind','kind','all']]){
+          const el=$('#'+control);el.disabled=locked;
+          if(locked)el.value=lootFilters[field]=initial;
+        }
+      }
+      lootLimit=36;renderLoot();});
     $('#lootMore').addEventListener('click',()=>{lootLimit+=36;renderLoot();});
   }
   function renderLoot(){
     setupLootControls();const bag=inventory(),owned=new Map(bag.map(x=>[x.id,x]));
     $('#lootSummary').innerHTML=`<strong>${bag.length}</strong> 종류 수집 <span>· ${bag.reduce((n,x)=>n+x.count,0)}개의 여행 기념품</span>`;
     const catalog=[...LOOT,...bag.filter(x=>!lootById.has(x.id))],q=normal(lootFilters.q);
-    const items=catalog.filter(l=>(lootFilters.region==='all'||l.region===lootFilters.region)&&(lootFilters.kind==='all'||(lootFilters.kind==='game')===(l.scope==='game'))&&(lootFilters.owned==='all'||(lootFilters.owned==='owned')===owned.has(l.id))&&(!q||normal([l.name,l.originLabel,l.region,l.shortDescription].join(' ')).includes(q)));
-    $('#lootResults').textContent=`${fmt(items.length)}종의 카드 · 실제 특산품과 공연 기념 카드를 구분해 수록했어요.`;
+    const filtersOn=!!q || lootFilters.region!=='all' || lootFilters.kind!=='all';
+    const items=catalog.filter(l=>(!filtersOn||owned.has(l.id))&&(lootFilters.region==='all'||l.region===lootFilters.region)&&(lootFilters.kind==='all'||(lootFilters.kind==='game')===(l.scope==='game'))&&(lootFilters.owned==='all'||(lootFilters.owned==='owned')===owned.has(l.id))&&(!q||normal([l.name,l.originLabel,l.region,l.shortDescription].join(' ')).includes(q)));
+    if(lootFilters.owned==='all')items.sort((a,b)=>Number(owned.has(b.id))-Number(owned.has(a.id)));
+    $('#lootResults').textContent=`${fmt(items.length)}종의 카드`;
     const grid=$('#lootGrid');
-    grid.innerHTML=items.slice(0,lootLimit).map(l=>window.UniqnoteLootCards.render(l,owned.get(l.id),catalog.indexOf(l))).join('')||'<div class="loot-empty"><h2>아직 이 조건의 카드가 없어요.</h2>다른 지역을 고르거나 수집 상태를 바꿔 보세요.</div>';
+    grid.innerHTML=items.slice(0,lootLimit).map(l=>window.UniqnoteLootCards.render(l,owned.get(l.id),catalog.indexOf(l))).join('')||'<div class="loot-empty"><h2>아직 이 조건의 카드가 없어요.</h2></div>';
     window.UniqnoteLootCards.bind(grid);$('#lootMore').hidden=lootLimit>=items.length;$('#lootMore').textContent=`카드 더 보기 (${Math.min(lootLimit,items.length)} / ${items.length})`;
   }
   function districtSouvenirs(id){
     const district=byId.get(id);if(!district)return;const items=lootOptions(district),owned=new Map(inventory().map(x=>[x.id,x]));
-    openDialog(`<div class="page-eyebrow">LOCAL COLLECTION</div><h2 id="dialogTitle">${h(district.name)}의 기념품</h2><p>이 지역에서 공연을 마치면 아래 카드 중 하나를 받아요.${items.length>1?' 새 방문을 기록할 때마다 차례로 모을 수 있어요.':''}</p><div class="district-loot-preview">${items.map(l=>`<article><div>${window.UniqnoteLootCards.art(l)}</div><h3>${h(l.name)}</h3><p>${h(l.scope==='game'?'게임 속 공연 기념 카드':l.originLabel)}</p><span class="small">${owned.has(l.id)?'수집 '+owned.get(l.id).count+'개':'미수집'}</span>${l.sourceUrl?`<a href="${h(l.sourceUrl)}" target="_blank" rel="noopener">자료 출처</a>`:''}</article>`).join('')}</div><div class="form-actions"><button class="secondary" data-action="cancel-dialog">닫기</button><button class="primary" data-action="region-record" data-id="${h(id)}">이 지역에서 공연</button></div>`);
+    openDialog(`<h2 id="dialogTitle">${h(district.name)}의 기념품</h2><div class="district-loot-preview">${items.map(l=>`<article><div>${window.UniqnoteLootCards.art(l)}</div><h3>${h(l.name)}</h3><p>${h(l.scope==='game'?'게임 속 공연 기념 카드':l.originLabel)}</p><span class="small">${owned.has(l.id)?'수집 '+owned.get(l.id).count+'개':'미수집'}</span>${l.sourceUrl?`<a href="${h(l.sourceUrl)}" target="_blank" rel="noopener">자료 출처</a>`:''}</article>`).join('')}</div><div class="form-actions"><button class="secondary" data-action="cancel-dialog">닫기</button><button class="primary" data-action="region-record" data-id="${h(id)}">이 지역에서 공연</button></div>`);
   }
   function openStageForPlace(id){
     const i=byId.get(id);if(!i||!window.UniqnoteStage)return;
@@ -346,34 +364,31 @@
     if(i.landConnection)facts.push(['육지 연결',i.landConnection]);
     if(i.ferry)facts.push(['선박 운항',i.ferry]);
     if(i.management)facts.push(['관리 유형',i.management]);
-    $('#detailPanel').innerHTML=`<div class="detail-topline"><span class="tag ${seen?'coral':''}">${seen?'나의 여권에 수록':kindLabel(i)}</span><button class="icon-button" data-action="close-detail" aria-label="장소 정보 닫기">×</button></div><h2>${h(i.name)}</h2><p class="detail-sub">${h(i.address||placeLabel(i))}</p>${seen?`<div class="detail-stamp">${stamp(lastVisit(i.id))}<span>${r.visits.length}번의 여행이 담겨 있어요.</span></div>`:''}<div class="detail-actions"><button class="primary" data-action="visit" data-id="${h(i.id)}">${seen?'다시 공연하고 도장 찍기':'공연하고 도장 찍기'}</button><button class="secondary" data-action="wish" data-id="${h(i.id)}" aria-pressed="${r.wishlist}" aria-label="${r.wishlist?'찜 해제':'가고 싶은 장소로 찜'}">${r.wishlist?'★ 찜':'☆ 찜'}</button></div>${hasGuide(i)?`<button class="secondary full-width" data-action="place-guide" data-id="${h(i.id)}">명소 자료 보기</button>`:''}${isRestaurant(i)?foodDetails(i):''}<div class="detail-facts"><dl>${facts.map(([k,v])=>`<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join('')}</dl></div>${i.kind==='uninhabited'?'<p class="detail-note">무인도 관리 유형은 입도 허가를 뜻하지 않아요. 실제 방문 전 공식 안내에서 입도·이용 조건을 확인해 주세요.</p>':''}<div class="detail-links">${i.sourceUrl?`<a href="${h(i.sourceUrl)}" target="_blank" rel="noopener">공식·원천 자료</a>`:''}<button class="text-button small" data-action="copy-coords" data-id="${h(i.id)}">좌표 복사</button></div><p class="small muted">${h(i.source||'')}<br>${h(coords)}${i.coordinateSource?' · '+h(i.coordinateSource):''}</p><h3>${seen?'이곳에서의 기억':'첫 번째 추억을 기다려요'}</h3>${visits.map(v=>`<article class="visit-item"><div class="visit-stamp-line">${stamp(v,'visit-mini-stamp')}<span>${h(stampSpec(v).label)}<small>${h(stampSpec(v).caption)}</small></span></div><div class="visit-head"><span class="visit-date">${h(dateLabel(v))}</span><span><button class="text-button" data-action="edit-visit" data-id="${h(i.id)}" data-visit="${h(v.id)}">수정</button> <button class="text-button" data-action="delete-visit" data-id="${h(i.id)}" data-visit="${h(v.id)}">삭제</button></span></div>${v.rating?`<span class="rating">${'★'.repeat(v.rating)}${'☆'.repeat(5-v.rating)}</span>`:''}${v.with?`<p class="muted">함께: ${h(v.with)}</p>`:''}${v.memo?`<p>${h(v.memo)}</p>`:''}${v.song?`<p class="song-line">♫ ${h(v.song)}</p>`:''}</article>`).join('')||'<p class="small muted">풍경, 함께한 사람, 그날의 음악.<br>정확한 날짜를 몰라도 추억은 남길 수 있어요.</p>'}${i.kind==='custom'?`<button class="danger-button full-width" data-action="delete-custom" data-id="${h(i.id)}">직접 추가한 장소 삭제</button>`:''}`;
+    $('#detailPanel').innerHTML=`<div class="detail-topline"><span class="tag ${seen?'coral':''}">${seen?'나의 여권에 수록':kindLabel(i)}</span><button class="icon-button" data-action="close-detail" aria-label="장소 정보 닫기">×</button></div><h2>${h(i.name)}</h2><p class="detail-sub">${h(i.address||placeLabel(i))}</p>${seen?`<div class="detail-stamp">${stamp(lastVisit(i.id))}<span>방문 ${r.visits.length}회</span></div>`:''}<div class="detail-actions"><button class="primary" data-action="visit" data-id="${h(i.id)}">${seen?'다시 공연하고 도장 찍기':'공연하고 도장 찍기'}</button><button class="secondary" data-action="wish" data-id="${h(i.id)}" aria-pressed="${r.wishlist}" aria-label="${r.wishlist?'찜 해제':'가고 싶은 장소로 찜'}">${r.wishlist?'★ 찜':'☆ 찜'}</button></div>${hasGuide(i)?`<button class="secondary full-width" data-action="place-guide" data-id="${h(i.id)}">명소 자료 보기</button>`:''}${isRestaurant(i)?foodDetails(i):''}<div class="detail-facts"><dl>${facts.map(([k,v])=>`<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join('')}</dl></div><div class="detail-links">${i.sourceUrl?`<a href="${h(i.sourceUrl)}" target="_blank" rel="noopener">공식·원천 자료</a>`:''}<button class="text-button small" data-action="copy-coords" data-id="${h(i.id)}">좌표 복사</button></div><p class="small muted">${h(i.source||'')}<br>${h(coords)}${i.coordinateSource?' · '+h(i.coordinateSource):''}</p><h3>${seen?'이곳에서의 기억':'첫 번째 추억을 기다려요'}</h3>${visits.map(v=>`<article class="visit-item"><div class="visit-stamp-line">${stamp(v,'visit-mini-stamp')}<span>${h(stampSpec(v).label)}<small>${h(stampSpec(v).caption)}</small></span></div><div class="visit-head"><span class="visit-date">${h(dateLabel(v))}</span><span><button class="text-button" data-action="edit-visit" data-id="${h(i.id)}" data-visit="${h(v.id)}">수정</button> <button class="text-button" data-action="delete-visit" data-id="${h(i.id)}" data-visit="${h(v.id)}">삭제</button></span></div>${v.rating?`<span class="rating">${'★'.repeat(v.rating)}${'☆'.repeat(5-v.rating)}</span>`:''}${isRestaurant(i)&&v.eatenMenu?`<p><b>먹은 메뉴</b> ${h(v.eatenMenu)}</p>`:''}${v.with?`<p class="muted">함께: ${h(v.with)}</p>`:''}${v.memo?`<p>${h(v.memo)}</p>`:''}${v.song?`<p class="song-line">♫ ${h(v.song)}</p>`:''}</article>`).join('')}${i.kind==='custom'?`<button class="danger-button full-width" data-action="delete-custom" data-id="${h(i.id)}">직접 추가한 장소 삭제</button>`:''}`;
     $('#detailPanel').hidden=false;
   }
   function closeDetail(){$('#detailPanel').hidden=true;selected=null;renderList();}
   function openDialog(html){previousFocus=document.activeElement;$('#dialogBody').innerHTML=html;const dialog=$('#appDialog');if(!dialog.open)dialog.showModal();dialog.scrollTop=0;$('#dialogBody').scrollTop=0;}
   function closeDialog(){const d=$('#appDialog');if(d.open)d.close();}
-  function navyStampNote(){
-    return state.stampAssets.navy?'직접 등록한 로고를 사용해요.':'해군홍보단 도장에는 대한민국해군 심벌이 찍혀요.';
-  }
   function stampChoices(v,editing){
-    return `<fieldset class="field full travel-picks"><legend>${editing?'방문 도장':'도장을 고르면 공연이 시작돼요'}</legend>
+    return `<fieldset class="field full travel-picks"><legend>${editing?'방문 도장':'도장 찍고 공연하기'}</legend>
       <div class="travel-stamps">${[['uniqnote','유니크노트'],['navy','해군홍보단']].map(([type,label])=>{
         const design=`<span class="seal-slot" data-seal="${type}">${stamp({...v,stampType:type},'',true)}</span><strong>${label}</strong>`;
         return editing?`<label><input type="radio" name="stampType" value="${type}" ${(v.stampType||'uniqnote')===type?'checked':''}>${design}</label>`:
           `<button type="submit" name="imprint" value="${type}" aria-label="${label} 도장 찍기">${design}</button>`;
       }).join('')}</div>
-      <div class="ticket-caption"><span>${navyStampNote()}</span><button type="button" class="text-button" data-action="upload-stamp-logo">로고 변경</button></div>
+      <div class="ticket-caption"><button type="button" class="text-button" data-action="upload-stamp-logo">로고 변경</button></div>
     </fieldset>`;
   }
   function refreshStampPreviews(){
     $$('[data-seal]').forEach(slot=>{slot.innerHTML=stamp({stampType:slot.dataset.seal,precision:$('#datePrecision').value,date:$('#dateValue').value||''},'',true);});
-    const caption=$('.ticket-caption');if(caption){$('span',caption).textContent=navyStampNote();}
+
     const navyPreview=$('#navyLogoPreview');if(navyPreview)navyPreview.innerHTML=stamp({stampType:'navy',precision:'day',date:today()});
     const status=$('#navyLogoStatus');if(status)status.textContent=state.stampAssets.navy?'직접 등록한 로고':'대한민국해군 심벌';
     const remove=$('[data-action="remove-stamp-logo"]');if(remove)remove.hidden=!state.stampAssets.navy;
   }
   function stampLogoDialog(){
-    openDialog(`<div class="page-eyebrow">TWO CHAPTERS, ONE JOURNEY</div><h2 id="dialogTitle">방문 도장</h2><p>여행을 기록할 때마다 도장 종류를 고를 수 있어요.<br>같은 장소에도 시절에 따라 다른 도장을 남겨 보세요.</p><div class="stamp-logo-grid"><section><h3>유니크노트</h3>${stamp({precision:'day',date:today()})}<p>등록된 유니크노트 로고</p></section><section><h3>해군홍보단</h3><div id="navyLogoPreview"></div><p id="navyLogoStatus" aria-live="polite"></p><button class="secondary" data-action="upload-stamp-logo">로고 이미지 등록 · 변경</button><button class="text-button" data-action="remove-stamp-logo">대한민국해군 심벌로 복원</button></section></div><p class="note-callout">로고 변경은 이전 해군홍보단 기록에도 적용돼요. PNG·JPG·WebP 이미지를 사용할 수 있어요. 등록한 로고는 이 기기에 저장되고 JSON·HTML 백업에도 함께 담겨요.</p><div class="form-actions"><button class="primary" data-action="cancel-dialog">확인</button></div>`);refreshStampPreviews();
+    openDialog(`<h2 id="dialogTitle">방문 도장</h2><div class="stamp-logo-grid"><section><h3>유니크노트</h3>${stamp({precision:'day',date:today()})}</section><section><h3>해군홍보단</h3><div id="navyLogoPreview"></div><p id="navyLogoStatus" aria-live="polite"></p><button class="secondary" data-action="upload-stamp-logo">로고 이미지 등록 · 변경</button><button class="text-button" data-action="remove-stamp-logo">대한민국해군 심벌로 복원</button></section></div><div class="form-actions"><button class="primary" data-action="cancel-dialog">확인</button></div>`);refreshStampPreviews();
   }
   async function stampImageFromFile(file){
     if(file.size>8*1024*1024)throw new Error('8MB 이하의 로고 이미지를 선택해 주세요.');
@@ -398,12 +413,13 @@
       <div class="form-grid">
         <div class="field"><label for="datePrecision">방문 날짜 <span class="muted">선택</span></label><select id="datePrecision" name="precision"><option value="unknown">날짜 없이 찍기</option><option value="year">연도만</option><option value="month">연·월</option><option value="day">연·월·일</option></select></div>
         <div class="field" id="dateField"><label for="dateValue">날짜 입력</label><input id="dateValue" name="date" value="${h(v.date)}"></div>
+        ${isRestaurant(i)?`<div class="field full"><label for="eatenMenu">우리가 먹은 메뉴 <span class="muted">선택</span></label><input id="eatenMenu" name="eatenMenu" maxlength="200" placeholder="이날 주문한 메뉴" value="${h(v.eatenMenu)}"></div>`:''}
         <details class="field full visit-extras" ${existing&&(v.memo||v.with||v.song||v.rating)?'open':''}><summary>추억 더 남기기</summary>
           <div class="form-grid">
-            <div class="field full"><label for="visitMemo">한 줄 추억</label><textarea id="visitMemo" name="memo" maxlength="2000" placeholder="그날 가장 기억에 남는 순간">${h(v.memo)}</textarea></div>
+            <div class="field full"><label for="visitMemo">한 줄 추억</label><textarea id="visitMemo" name="memo" maxlength="2000">${h(v.memo)}</textarea></div>
             <div class="field"><label for="visitWith">함께 간 사람</label><input id="visitWith" name="with" maxlength="120" value="${h(v.with)}"></div>
             <div class="field"><label for="visitSong">그날의 노래</label><input id="visitSong" name="song" maxlength="200" value="${h(v.song)}"></div>
-            <div class="field full" ${existing?'':'hidden'}><label for="visitRating">여행 별점</label><select id="visitRating" name="rating"><option value="0">없음</option>${[5,4,3,2,1].map(n=>`<option value="${n}" ${v.rating===n?'selected':''}>${'★'.repeat(n)}${'☆'.repeat(5-n)}</option>`).join('')}</select></div>
+            <div class="field full" ${existing||isRestaurant(i)?'':'hidden'}><label for="visitRating">${isRestaurant(i)?'식당 별점':'여행 별점'}</label><select id="visitRating" name="rating"><option value="0">없음</option>${[5,4,3,2,1].map(n=>`<option value="${n}" ${v.rating===n?'selected':''}>${'★'.repeat(n)}${'☆'.repeat(5-n)}</option>`).join('')}</select></div>
           </div>
         </details>
         ${stampChoices(v,!!existing)}
@@ -415,7 +431,7 @@
     $('#visitForm').addEventListener('submit',e=>{
       e.preventDefault();if(!existing&&!e.submitter?.value)return;const f=new FormData(e.target),precision=String(f.get('precision')),date=precision==='unknown'?'':String(f.get('date')||'');
       if(!validDate(date,precision)){$('#formError').hidden=false;$('#formError').textContent='존재하는 과거·오늘 날짜를 입력해 주세요. 정확히 기억나지 않으면 날짜 범위를 바꿀 수 있어요.';return;}
-      const visit=cleanVisit({id:existing?.id||uid(),precision,date,stampType:String(existing?f.get('stampType')||'uniqnote':e.submitter.value),memo:String(f.get('memo')||'').trim(),with:String(f.get('with')||'').trim(),song:String(f.get('song')||'').trim(),rating:f.get('rating'),createdAt:existing?.createdAt||new Date().toISOString()});
+      const visit=cleanVisit({id:existing?.id||uid(),precision,date,stampType:String(existing?f.get('stampType')||'uniqnote':e.submitter.value),eatenMenu:isRestaurant(i)?f.get('eatenMenu'):'',memo:String(f.get('memo')||'').trim(),with:String(f.get('with')||'').trim(),song:String(f.get('song')||'').trim(),rating:f.get('rating'),createdAt:existing?.createdAt||new Date().toISOString()});
       const r=record(id);
       if(!existing&&(r.visits.length>=500||stats().visits.length>=30000)){$('#formError').hidden=false;$('#formError').textContent='기록 한도에 도달했어요. 기록을 백업한 뒤 일부를 정리해 주세요.';return;}
       if(existing){visit.lootId=existing.lootId||'';visit.performed=!!existing.performed;r.visits=r.visits.map(x=>x.id===existing.id?visit:x);state.records[id]=r;save();closeDialog();refreshAll();toast('추억을 수정했어요.');}
@@ -440,7 +456,7 @@
   }
   function renderPassport(){
     const items=stats().islands.sort((a,b)=>(lastVisit(b.id)?.date||'').localeCompare(lastVisit(a.id)?.date||'')||a.name.localeCompare(b.name,'ko'));
-    if(!items.length){$('#passportGrid').innerHTML='<div class="passport-empty"><div class="empty-icon">♧</div><h2>첫 페이지를 채워볼까요?</h2><p>다녀온 장소를 찾아 유니크노트 도장을 찍어 보세요.<br>날짜가 기억나지 않아도 기록할 수 있어요.</p><button class="secondary" data-view="map">지도에서 장소 찾기</button></div>';return;}
+    if(!items.length){$('#passportGrid').innerHTML='<div class="passport-empty"><div class="empty-icon">♧</div><h2>첫 페이지를 채워볼까요?</h2><button class="secondary" data-view="map">지도에서 장소 찾기</button></div>';return;}
     $('#passportGrid').innerHTML=items.map((i,n)=>{const v=lastVisit(i.id),r=record(i.id);return `<button class="stamp-card" data-action="open-record" data-id="${h(i.id)}"><span class="stamp-card-top"><span>${h(stampSpec(v).caption)}</span><span>${String(n+1).padStart(3,'0')}</span></span>${stamp(v)}<h3>${h(i.name)}</h3><p>${h(shortRegion(i)+' '+(i.city||''))} · ${r.visits.length}회 방문</p><span class="passport-stamp-types">${[...new Set(r.visits.map(x=>stampSpec(x).label))].map(label=>`<span>${h(label)}</span>`).join('')}</span>${v.memo?`<p class="card-memo">${h(v.memo.slice(0,95))}</p>`:''}${v.song?`<div class="song-tag">♫ ${h(v.song)}</div>`:''}</button>`;}).join('');
   }
   function badges(){const s=stats();return [
@@ -470,7 +486,15 @@
   function refreshAll(){metrics();filterData(false);if(selected&&!stageOpen)renderDetail();if(currentView==='passport')renderPassport();if(currentView==='collections')renderCollections();if(currentView==='loot')renderLoot();enhanceAlbum(currentView);syncJourney();}
   function confirmAction(title,body,label,fn){openDialog(`<h2 id="dialogTitle">${h(title)}</h2><p>${h(body)}</p><div class="form-actions"><button class="secondary" data-action="cancel-dialog">취소</button><button class="danger-button" id="confirmButton">${h(label)}</button></div>`);$('#confirmButton').addEventListener('click',()=>{closeDialog();fn();});}
   function manageDialog(){
-    openDialog(`<div class="page-eyebrow">KEEP YOUR TRAVEL STORIES</div><h2 id="dialogTitle">기록 관리</h2><p>현재 여권: <strong>${h(state.owner)}</strong><br>방문 기록은 이 브라우저에 저장돼요. 기기를 옮기거나 브라우저 데이터를 지우기 전 백업해 주세요.</p><div class="manage-grid"><button type="button" class="secondary" data-action="food-home">내 식당 · 목록 가져오기</button><button type="button" class="secondary" data-action="sync-settings">서버 연동 · 네이버 검색</button><button class="secondary" data-action="export-json">기록 백업 · JSON</button><button class="secondary" data-action="import-json">백업 불러오기</button><button class="secondary" data-action="export-html">기록 담은 HTML 저장</button><button class="secondary" data-action="export-csv">방문 목록 · CSV</button><button class="secondary" data-action="stamp-logos">방문 도장 · 로고 등록</button><button class="secondary" data-action="owner">여권 이름 바꾸기</button><button class="secondary" data-action="manual-island">지도에 장소 직접 추가</button><button class="secondary" data-action="sources">자료와 수록 범위</button><button class="secondary" data-action="help">사용 방법</button></div><p class="note-callout">자동으로 다른 기기와 동기화되지는 않아요. <b>기록 담은 HTML</b>을 저장하면 지도와 방문 기록을 한 파일로 옮길 수 있어요. 파일을 전달하면 메모도 함께 전달돼요.</p><div class="danger-zone"><button class="text-button" data-action="reset">여행 기록 초기화</button></div>`);
+    openDialog(`<h2 id="dialogTitle">기록 관리</h2>
+      <p class="uqRecordLine"><strong>${h(state.owner)}</strong><span role="status" id="uqManageState">${h($('#saveStatus').textContent)}</span></p>
+      <div class="manage-grid"><button type="button" class="secondary" data-action="food-home">내 식당 · 목록 가져오기</button>${canConnect?'<button type="button" class="secondary" data-action="sync-settings">공동 여권 설정</button>':''}<button class="secondary" data-action="export-json">기록 백업 · JSON</button><button class="secondary" data-action="import-json">백업 불러오기</button><button class="secondary" data-action="export-html">기록 담은 HTML 저장</button><button class="secondary" data-action="export-csv">방문 목록 · CSV</button><button class="secondary" data-action="stamp-logos">방문 도장 · 로고 등록</button><button class="secondary" data-action="owner">여권 이름 바꾸기</button><button class="secondary" data-action="manual-island">지도에 장소 직접 추가</button><button class="secondary" data-action="help">여행 수첩</button></div>
+      ${cloudEnabled()?'':'<div class="danger-zone"><button class="text-button" data-action="reset">여행 기록 초기화</button></div>'}
+      <details id="uqNotice"><summary>이용 안내</summary>
+        <p>${cloudEnabled()?'방문 기록과 식당은 로그인 없이 함께 보고 수정할 수 있어요. 등록한 도장 로고는 이 기기에만 보여요.':'현재 기록은 이 기기에만 저장돼요.'}</p>
+        <p>그림 지도의 거리와 섬 크기는 실제와 다를 수 있어요. 백업에는 메모도 포함돼요.</p>
+        <button type="button" class="text-button" data-action="sources">자료와 수록 범위 ›</button>
+      </details>`);
   }
   function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
   function exportJSON(){download(new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json;charset=utf-8'}),'Uniqnote_Island_Backup_'+today()+'.json');toast('백업 파일을 내려받았어요.');}
@@ -487,8 +511,8 @@
     download(new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'}),'Uniqnote_Island_Passport_'+today()+'.html');toast('방문 기록을 담은 HTML을 내려받았어요.');
   }
   function exportCSV(){
-    const rows=[['장소 ID','장소 이름','지역','방문 날짜','날짜 범위','동행','추억','사운드트랙','별점','도장 종류','식당명','식당 주소','메뉴','지도 링크','위도','경도']];
-    for(const i of all)for(const v of record(i.id).visits)rows.push([i.id,i.name,placeLabel(i),v.date,{day:'연월일',month:'연월',year:'연도',unknown:'미상'}[v.precision],v.with,v.memo,v.song,v.rating||'',stampSpec(v).label,...(isRestaurant(i)?[i.name,i.address,i.menu,i.mapUrl,i.lat,i.lon]:['','','','','',''])]);
+    const rows=[['장소 ID','장소 이름','지역','방문 날짜','날짜 범위','동행','추억','사운드트랙','별점','도장 종류','식당명','식당 주소','대표 메뉴','지도 링크','위도','경도','음식 종류','먹은 메뉴','저장 목록']];
+    for(const i of all)for(const v of record(i.id).visits)rows.push([i.id,i.name,placeLabel(i),v.date,{day:'연월일',month:'연월',year:'연도',unknown:'미상'}[v.precision],v.with,v.memo,v.song,v.rating||'',stampSpec(v).label,...(isRestaurant(i)?[i.name,i.address,i.menu,i.mapUrl,i.lat,i.lon,i.cuisine||'',v.eatenMenu||'',foodListsFor(i.id).join(' · ')]:['','','','','','','','',''])]);
     const q=x=>'"'+String(x??'').replace(/^(?:[\s\u0000-\u001f]*[=+@-]|[\t\r\n])/,"'$&").replaceAll('"','""')+'"';
     download(new Blob(['\ufeff'+rows.map(row=>row.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'Uniqnote_Island_Visits_'+today()+'.csv');toast('방문 목록을 내려받았어요.');
   }
@@ -504,6 +528,13 @@
           try{
             const candidate=structuredClone(state),m=new Map(candidate.customIslands.map(i=>[i.id,i]));for(const i of incoming.customIslands)m.set(i.id,i);candidate.customIslands=[...m.values()];
             for(const [id,r] of Object.entries(incoming.records)){const cur=candidate.records[id]||{wishlist:false,visits:[]},vs=new Map(cur.visits.map(v=>[v.id,v]));for(const v of r.visits)vs.set(v.id,v);candidate.records[id]={wishlist:cur.wishlist||r.wishlist,visits:[...vs.values()]};}
+            const lists=new Map(candidate.foodLists.map(l=>[l.id,l]));
+            for(const l of incoming.foodLists){
+              const old=lists.get(l.id);
+              lists.set(l.id,{...l,placeIds:[...new Set([...(old?.placeIds||[]),...l.placeIds])]});
+            }
+            if(lists.size>100)throw Error('저장 목록은 100개까지 합칠 수 있어요.');
+            candidate.foodLists=[...lists.values()];
             if(incoming.stampAssets.navy)candidate.stampAssets={navy:incoming.stampAssets.navy};
             if(stats().count===0||candidate.owner==='유니크노트')candidate.owner=incoming.owner;
             state=sanitizeState(candidate);rebuild();save();populateRegions();closeDialog();refreshAll();toast('백업 기록을 합쳤어요.');
@@ -512,16 +543,16 @@
       }catch(e){toast(e.message||'백업 파일을 읽을 수 없어요.',6500);}
     });input.click();
   }
-  function ownerForm(){openDialog(`<h2 id="dialogTitle">누구의 여행 도감인가요?</h2><p>여권 표지에 표시할 이름을 적어 주세요.</p><form id="ownerForm"><div class="field"><label for="ownerInput">여권 이름</label><input id="ownerInput" maxlength="40" required value="${h(state.owner)}"></div><div class="form-actions"><button class="primary" type="submit">이름 저장</button></div></form>`);$('#ownerForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#ownerInput').value.trim();if(!v)return;state.owner=v;save();metrics();closeDialog();toast('여권 이름을 바꿨어요.');});}
+  function ownerForm(){openDialog(`<h2 id="dialogTitle">누구의 여행 도감인가요?</h2><form id="ownerForm"><div class="field"><label for="ownerInput">여권 이름</label><input id="ownerInput" maxlength="40" required value="${h(state.owner)}"></div><div class="form-actions"><button class="primary" type="submit">이름 저장</button></div></form>`);$('#ownerForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#ownerInput').value.trim();if(!v)return;state.owner=v;save();metrics();closeDialog();toast('여권 이름을 바꿨어요.');});}
   function sourcesDialog(){
     const noCoords=DATA.filter(i=>!Number.isFinite(i.lat)||!Number.isFinite(i.lon)).length;
     const actual=LOOT.filter(l=>l.scope!=='game').length,postcards=LOOT.filter(l=>l.scope==='game').length;
-    openDialog(`<div class="page-eyebrow">ABOUT THIS ATLAS</div><h2 id="dialogTitle">자료와 수록 범위</h2><p><b>${fmt(DATA.length)}곳의 여행 장소</b>를 담았어요. 수집률은 이 여권에 수록된 목록을 기준으로 계산해요. 개인적으로 추가한 장소는 별도예요.</p><ul class="source-list"><li><b>전국 시·군·구 ${fmt(META.administrativeCount)}개 탐색 항목</b><br>행정안전부 법정동 코드 전체자료의 ‘존재’ 항목을 전수 대조했어요. 배포본 기준일은 ${h(META.adminSourceDate)}이에요. 기초자치단체 ${META.autonomousMunicipalities}개, 일반구 ${META.nonAutonomousDistricts}개, 제주 행정시 2개와 세종 단층 항목 1개를 구분해서 담았어요. 일반구는 부모 시 안에서 펼쳐져요.<br><a href="https://www.code.go.kr/stdcode/regCodeL.do" target="_blank" rel="noopener">행정안전부 법정동 코드</a></li><li><b>관광지·체험마을 ${fmt(META.poiCount)}곳</b><br>전국 관광지·농어촌체험휴양마을·박물관미술관 표준자료와 확인된 공식 관광자료를 연결했어요. 중복은 합쳤고 주소와 좌표가 맞지 않는 항목은 제외했어요. 우리나라의 모든 관광지·모든 마을을 망라한 목록은 아니에요.<br><a href="https://www.data.go.kr/data/15021141/standard.do" target="_blank" rel="noopener">관광지 표준자료</a> · <a href="https://www.data.go.kr/data/15013113/standard.do" target="_blank" rel="noopener">체험휴양마을 표준자료</a> · <a href="https://www.data.go.kr/data/15017323/standard.do" target="_blank" rel="noopener">박물관미술관 표준자료</a></li><li><b>공식 섬 ${fmt(META.islandCount)}개</b><br>한국섬진흥원 유인섬 ${fmt(META.inhabitedCount)}개, 해양수산부 무인도서 ${fmt(META.uninhabitedCount)}개와 여행 기록용 제주 본도를 수록했어요.<br><a href="https://kidi.re.kr/islandStatis" target="_blank" rel="noopener">한국섬진흥원</a> · <a href="https://uii.mof.go.kr/UII/mn/repo/stt/view.do" target="_blank" rel="noopener">해양수산부</a></li><li><b>여행권역과 현재 행정명</b><br>익숙하게 여행할 수 있도록 17개 여행권역을 유지했어요. 전남·광주 여행권역은 현재의 전남광주통합특별시 안에서 나누어 보여요. 여행권역 수와 현재 광역행정구역 수는 달라요. 기존 여권의 장소 ID와 방문 기록은 유지해요.</li><li><b>지역별 전리품</b><br>산지와 출처가 확인된 실제 지역 기념품 ${actual}종, 게임 속 공연 기념 카드 ${postcards}종이에요. 실제 특산품은 해당 산지에 연결하고, 자료가 확인되지 않은 지역에는 그 지역의 공연 엽서를 지급해요. 카드 뒷면에서 출처와 여행 날짜를 볼 수 있어요.</li><li><b>위치·지도</b><br>${h(META.coordinateNote||'')} ${noCoords?'좌표가 미확인된 '+noCoords+'곳은 목록에서 기록할 수 있고 지도에는 표시하지 않아요.':''}<br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors · ODbL</a> / <a href="https://www.geonames.org/about.html" target="_blank" rel="noopener">GeoNames · CC BY 4.0</a> / <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth · Public domain</a></li></ul><p class="note-callout">업데이트 ${h(META.gameUpdatedAt)}. 데이터는 HTML에 담긴 고정본이에요. ${h(META.adminSourceDate)} 배포본 이후의 모든 행정 변경을 실시간 반영하는 지도는 아니에요. 대표 좌표와 단순화한 경계는 게임 탐색용이에요.</p><div class="form-actions">${noCoords?'<button class="secondary" data-action="unmapped">위치 미확인 '+noCoords+'곳 보기</button>':''}<button class="secondary" data-action="download-data">수록 데이터 JSON</button><button class="primary" data-action="cancel-dialog">확인</button></div>`);
+    openDialog(`<div class="page-eyebrow">ABOUT THIS ATLAS</div><h2 id="dialogTitle">자료와 수록 범위</h2><p><b>${fmt(DATA.length)}곳의 여행 장소</b>를 담았어요. 수집률은 이 여권에 수록된 목록을 기준으로 계산해요. 개인적으로 추가한 장소는 별도예요.</p><ul class="source-list"><li>독도 동도·서도 <a href="https://dokdo.mofa.go.kr/kor/introduce/location.jsp" target="_blank" rel="noopener">외교부 독도</a> · <a href="https://nationalatlas.ngii.go.kr/pages/page_415.php" target="_blank" rel="noopener">대한민국 국가지도집</a></li><li><b>전국 시·군·구 ${fmt(META.administrativeCount)}개 탐색 항목</b><br>행정안전부 법정동 코드 전체자료의 ‘존재’ 항목을 전수 대조했어요. 배포본 기준일은 ${h(META.adminSourceDate)}이에요. 기초자치단체 ${META.autonomousMunicipalities}개, 일반구 ${META.nonAutonomousDistricts}개, 제주 행정시 2개와 세종 단층 항목 1개를 구분해서 담았어요. 일반구는 부모 시 안에서 펼쳐져요.<br><a href="https://www.code.go.kr/stdcode/regCodeL.do" target="_blank" rel="noopener">행정안전부 법정동 코드</a></li><li><b>관광지·체험마을 ${fmt(META.poiCount)}곳</b><br>전국 관광지·농어촌체험휴양마을·박물관미술관 표준자료와 확인된 공식 관광자료를 연결했어요. 중복은 합쳤고 주소와 좌표가 맞지 않는 항목은 제외했어요. 우리나라의 모든 관광지·모든 마을을 망라한 목록은 아니에요.<br><a href="https://www.data.go.kr/data/15021141/standard.do" target="_blank" rel="noopener">관광지 표준자료</a> · <a href="https://www.data.go.kr/data/15013113/standard.do" target="_blank" rel="noopener">체험휴양마을 표준자료</a> · <a href="https://www.data.go.kr/data/15017323/standard.do" target="_blank" rel="noopener">박물관미술관 표준자료</a></li><li><b>공식 섬 ${fmt(META.islandCount)}개</b><br>한국섬진흥원 유인섬 ${fmt(META.inhabitedCount)}개, 해양수산부 무인도서 ${fmt(META.uninhabitedCount)}개와 여행 기록용 제주 본도를 수록했어요. 무인도 관리 유형은 입도 허가를 뜻하지 않아요.<br><a href="https://kidi.re.kr/islandStatis" target="_blank" rel="noopener">한국섬진흥원</a> · <a href="https://uii.mof.go.kr/UII/mn/repo/stt/view.do" target="_blank" rel="noopener">해양수산부</a></li><li><b>여행권역과 현재 행정명</b><br>익숙하게 여행할 수 있도록 17개 여행권역을 유지했어요. 전남·광주 여행권역은 현재의 전남광주통합특별시 안에서 나누어 보여요. 여행권역 수와 현재 광역행정구역 수는 달라요. 기존 여권의 장소 ID와 방문 기록은 유지해요.</li><li><b>지역별 전리품</b><br>산지와 출처가 확인된 실제 지역 기념품 ${actual}종, 게임 속 공연 기념 카드 ${postcards}종이에요. 실제 특산품은 해당 산지에 연결하고, 자료가 확인되지 않은 지역에는 그 지역의 공연 엽서를 지급해요. 카드 뒷면에서 출처와 여행 날짜를 볼 수 있어요.</li><li><b>위치·지도</b><br>${h(META.coordinateNote||'')} ${noCoords?'좌표가 미확인된 '+noCoords+'곳은 목록에서 기록할 수 있고 지도에는 표시하지 않아요.':''}<br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors · ODbL</a> / <a href="https://www.geonames.org/about.html" target="_blank" rel="noopener">GeoNames · CC BY 4.0</a> / <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth · Public domain</a></li></ul><p class="note-callout">업데이트 ${h(META.gameUpdatedAt)}. 데이터는 HTML에 담긴 고정본이에요. ${h(META.adminSourceDate)} 배포본 이후의 모든 행정 변경을 실시간 반영하는 지도는 아니에요. 대표 좌표와 단순화한 경계는 게임 탐색용이에요.</p><div class="form-actions">${noCoords?'<button class="secondary" data-action="unmapped">위치 미확인 '+noCoords+'곳 보기</button>':''}<button class="secondary" data-action="download-data">수록 데이터 JSON</button><button class="primary" data-action="cancel-dialog">확인</button></div>`);
   }
-  function helpDialog(){openDialog('<h2 id="dialogTitle">음악 여행 사용 방법</h2><ol class="help-list"><li>월드맵의 금빛 표식을 골라 무대를 옮겨 보세요. 그림 속 무대는 게임용 위치예요. 실제 위치를 찾으려면 <b>상세 지도</b>를 여세요.</li><li><b>도장 찍기</b>에서 방문 날짜를 원하는 만큼 적고 도장을 고르세요. 공연이 자동으로 시작되고 깃발이 세워져요. 날짜와 메모는 나중에 도감에서 수정할 수 있어요.</li><li><b>여행권역 → 시·군·구 → 관광지·마을</b> 순서로 들어가요. 구가 있는 도시는 구까지 펼칠 수 있어요. 섬도 각 지역 안에서 고를 수 있어요.</li><li>도시 자체에 기록을 남기려면 지역 제목 아래 <b>이 지역에서 공연</b>을 눌러요. 관광지나 마을을 누르면 명소 자료가 열려요. 사진이나 위치를 살펴보고 <b>도장 찍기</b>를 고르면 돼요.</li><li>지도 이름은 마우스를 올리거나 키보드로 선택하면 보여요. 휴대폰에서는 <b>지역 이름 표시</b>를 켜거나 장소 목록에서 고를 수 있어요.</li><li>공연이 끝나면 도장과 지역 기념품을 받아요. 시·도 전체에 도장을 찍으면 그 안의 지역 특산품을 모을 수 있어요. 특산품이 여러 개 연결된 지역은 새 방문마다 차례로 모아요. <b>다시 듣기</b>는 기존 공연을 다시 보여 주며 보상이나 기록을 추가하지 않아요. 공연 도중 닫으면 기록이 남지 않아요.</li><li><b>전리품</b>에서 카드를 눌러 뒷면을 보세요. 지역·종류·수집 상태로 찾을 수 있어요. 실제 지역 특산품과 게임 속 공연 기념 카드를 구분해 표시해요.</li><li><b>식당</b>에서 지도 앱의 공유 내용을 붙여넣거나 식당 이름과 메뉴를 적을 수 있어요. 식당 저장과 방문 도장은 별개예요. 게임 지도에 정확한 위치를 표시하려면 좌표를 넣거나 핀을 찍어요.</li><li><b>장소 직접 추가</b>를 누른 뒤 지도에 위치를 찍으면 원하는 마을·공연장·작업실을 만들 수 있어요. 소속 시·군·구도 지정할 수 있어요.</li><li><b>기록 관리 → 방문 도장 · 로고 등록</b>에서 해군홍보단 도장의 기본 심벌을 확인하거나 직접 등록한 로고로 바꿀 수 있어요. 기존 방문은 여행 도감에서 장소를 누른 뒤 <b>수정</b>으로 도장 종류를 바꿀 수 있어요.</li><li><b>기록 관리</b>에서 JSON 또는 기록을 담은 HTML로 백업해요. 같은 브라우저에는 자동 저장되고, 다른 기기로는 백업 파일로 옮겨요.</li></ol><p class="note-callout">지도와 캐릭터·연주는 파일에 들어 있어 인터넷 없이도 쓸 수 있어요. 일부 명소 사진과 거리 지도, 자료 출처를 열 때는 인터넷 연결이 필요해요.</p><div class="form-actions"><button class="primary" data-action="cancel-dialog">탐험 시작</button></div>');}
+  /* @include handbook.inc.js */
   function newIslandForm(latlng){
     const current=byId.get(activeDistrict),defaultRegion=current?.region||($('#regionFilter').value!=='all'?$('#regionFilter').value:PROVINCES[0]);
-    openDialog(`<h2 id="dialogTitle">이곳에 나만의 장소 추가</h2><p>마을, 공연장, 작업실, 추억의 장소를 직접 지정해요.<br>${latlng.lat.toFixed(5)}, ${latlng.lng.toFixed(5)}</p><form id="newIslandForm"><div class="field"><label for="newIslandName">장소 이름</label><input id="newIslandName" required maxlength="100" placeholder="예: 우리 작업실, 추억의 해변"></div><div class="field"><label for="newIslandRegion">여행권역</label><select id="newIslandRegion">${[...PROVINCES,'기타'].map(r=>`<option ${r===defaultRegion?'selected':''}>${h(r)}</option>`).join('')}</select></div><div class="field"><label for="newIslandDistrict">시·군·구 <span class="muted">선택</span></label><select id="newIslandDistrict"></select></div><p class="error" id="customError" hidden></p><div class="form-actions"><button class="secondary" type="button" data-action="cancel-dialog">취소</button><button class="primary" type="submit">추가하기</button></div></form>`);
+    openDialog(`<h2 id="dialogTitle">이곳에 나만의 장소 추가</h2><p>${latlng.lat.toFixed(5)}, ${latlng.lng.toFixed(5)}</p><form id="newIslandForm"><div class="field"><label for="newIslandName">장소 이름</label><input id="newIslandName" required maxlength="100"></div><div class="field"><label for="newIslandRegion">여행권역</label><select id="newIslandRegion">${[...PROVINCES,'기타'].map(r=>`<option ${r===defaultRegion?'selected':''}>${h(r)}</option>`).join('')}</select></div><div class="field"><label for="newIslandDistrict">시·군·구 <span class="muted">선택</span></label><select id="newIslandDistrict"></select></div><p class="error" id="customError" hidden></p><div class="form-actions"><button class="secondary" type="button" data-action="cancel-dialog">취소</button><button class="primary" type="submit">추가하기</button></div></form>`);
     const fillDistricts=()=>{const choices=all.filter(i=>i.isAdministrative&&i.region===$('#newIslandRegion').value).sort((a,b)=>(a.fullAdministrativeName||a.name).localeCompare(b.fullAdministrativeName||b.name,'ko'));$('#newIslandDistrict').innerHTML='<option value="">지정하지 않음</option>'+choices.map(i=>`<option value="${h(i.id)}">${h((i.parentAdminCode?byId.get(i.parentId)?.name+' ':'')+i.name)}</option>`).join('');if(current&&current.region===$('#newIslandRegion').value)$('#newIslandDistrict').value=current.id;};
     fillDistricts();$('#newIslandRegion').addEventListener('change',fillDistricts);
     $('#newIslandForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#newIslandName').value.trim(),region=$('#newIslandRegion').value,parent=byId.get($('#newIslandDistrict').value);if(!name)return;
@@ -545,11 +576,11 @@
     $('#searchInput').value='';$('#regionFilter').value='all';$('#typeFilter').value='all';statusFilter='all';syncStatus();filterData();selectIsland(pool[Math.floor(Math.random()*pool.length)].id);toast('다음 항해의 후보! 실제 방문 조건은 공식 자료에서 확인해 주세요.',4000);
   }
   const actions={
-    'food-home':()=>foodHome(),'food-edit':b=>foodEdit(b.dataset.id),
+    'food-home':()=>foodHome(),'food-lists':b=>foodListPicker(b.dataset.id),'food-edit':b=>foodEdit(b.dataset.id),
     'scope-guide':b=>openGuideIndex(b.dataset.id),'place-guide':b=>openGuidePlace(b.dataset.id),
     'exit-region':exitRegion,'focus-region':b=>focusRegion(b.dataset.id),'focus-district':b=>focusDistrict(b.dataset.id),'district-souvenirs':b=>districtSouvenirs(b.dataset.id),'region-record':b=>selectIsland(b.dataset.id,false,true),
     'clear-place-filters':()=>{$('#searchInput').value='';$('#typeFilter').value='all';statusFilter='all';syncStatus();filterData();},
-    unmapped:()=>openDialog('<h2 id="dialogTitle">위치 미확인 장소</h2><p>공식 목록에 수록되어 검색과 방문 기록은 가능해요. 공식 좌표를 확실히 확인할 수 없어 지도에는 임의 표시하지 않았어요.</p>'+DATA.filter(i=>!Number.isFinite(i.lat)||!Number.isFinite(i.lon)).map(i=>`<button class="island-row" data-island="${h(i.id)}"><span class="island-copy"><span class="island-name">${h(i.name)}</span><span class="island-meta">${h(placeLabel(i))}</span></span></button>`).join('')),
+    unmapped:()=>openDialog('<h2 id="dialogTitle">위치 미확인 장소</h2>'+DATA.filter(i=>!Number.isFinite(i.lat)||!Number.isFinite(i.lon)).map(i=>`<button class="island-row" data-island="${h(i.id)}"><span class="island-copy"><span class="island-name">${h(i.name)}</span><span class="island-meta">${h(placeLabel(i))}</span></span></button>`).join('')),
     manage:manageDialog,'sync-settings':syncDialog,sources:sourcesDialog,help:helpDialog,owner:ownerForm,'stamp-logos':stampLogoDialog,'upload-stamp-logo':chooseStampLogo,'remove-stamp-logo':()=>{state.stampAssets={navy:''};save();refreshAll();refreshStampPreviews();toast('대한민국해군 심벌로 복원했어요.');},'cancel-dialog':closeDialog,'close-detail':closeDetail,
     visit:b=>visitForm(b.dataset.id),'edit-visit':b=>visitForm(b.dataset.id,b.dataset.visit),
     wish:b=>{const id=b.dataset.id,r=record(id);r.wishlist=!r.wishlist;state.records[id]=r;save();refreshAll();toast(r.wishlist?'가고 싶은 장소에 담았어요.':'찜을 해제했어요.');},
@@ -562,7 +593,7 @@
     'copy-coords':async b=>{const i=byId.get(b.dataset.id);if(!Number.isFinite(i.lat)||!Number.isFinite(i.lon)){toast('확인된 좌표가 없어요.');return;}const text=i.lat.toFixed(6)+', '+i.lon.toFixed(6);try{await navigator.clipboard.writeText(text);toast('좌표를 복사했어요.');}catch{openDialog(`<h2 id="dialogTitle">섬 좌표</h2><p>아래 좌표를 선택해 복사할 수 있어요.</p><div class="field"><input readonly value="${h(text)}" aria-label="복사할 좌표"></div>`);}},
     memory:()=>randomIsland('memory'),random:()=>randomIsland('next'),
     print:()=>{closeDialog();switchView('passport');setTimeout(()=>window.print(),100);},
-    reset:()=>{openDialog('<h2 id="dialogTitle">여권 기록 초기화</h2><p>모든 방문 도장, 추억, 찜, 직접 추가한 장소를 지워요. 먼저 백업을 내려받아 두세요.</p><button class="secondary" data-action="export-json">먼저 백업 내려받기</button><form id="resetForm"><div class="field" style="margin-top:20px"><label for="resetConfirm">계속하려면 ‘초기화’를 입력해 주세요.</label><input id="resetConfirm" required autocomplete="off"></div><div class="form-actions"><button class="secondary" type="button" data-action="cancel-dialog">취소</button><button class="danger-button" type="submit">기록 초기화</button></div></form>');$('#resetForm').addEventListener('submit',e=>{e.preventDefault();if($('#resetConfirm').value!=='초기화'){toast('초기화라는 글자를 정확히 입력해 주세요.');return;}state.records={};state.customIslands=[];rebuild();save();closeDialog();closeDetail();populateRegions();refreshAll();toast('여권 기록을 초기화했어요.');});}
+    reset:()=>{if(cloudEnabled())return;openDialog('<h2 id="dialogTitle">여권 기록 초기화</h2><p>모든 방문 도장, 추억, 찜, 직접 추가한 장소를 지워요. 먼저 백업을 내려받아 두세요.</p><button class="secondary" data-action="export-json">먼저 백업 내려받기</button><form id="resetForm"><div class="field" style="margin-top:20px"><label for="resetConfirm">계속하려면 ‘초기화’를 입력해 주세요.</label><input id="resetConfirm" required autocomplete="off"></div><div class="form-actions"><button class="secondary" type="button" data-action="cancel-dialog">취소</button><button class="danger-button" type="submit">기록 초기화</button></div></form>');$('#resetForm').addEventListener('submit',e=>{e.preventDefault();if($('#resetConfirm').value!=='초기화'){toast('초기화라는 글자를 정확히 입력해 주세요.');return;}state.records={};state.customIslands=[];rebuild();save();closeDialog();closeDetail();populateRegions();refreshAll();toast('여권 기록을 초기화했어요.');});}
   };
   document.addEventListener('click',e=>{const b=e.target.closest('[data-view],[data-status],[data-island],[data-action]');if(!b)return;
     if(b.dataset.view){e.preventDefault();if(b.dataset.view==='map'&&b.closest('.app-header'))backToWorld();else switchView(b.dataset.view);}
@@ -586,6 +617,7 @@
   $('.sidebar-intro').insertAdjacentHTML('afterend','<section class="region-explorer" id="regionExplorer" aria-label="선택한 지역 둘러보기" hidden></section>');
   document.documentElement.style.setProperty('--performer-image',`url("${window.GAME_ASSETS.standing}")`);
   populateRegions();metrics();filterData();initMap();switchView('map');setJourney();document.body.classList.remove('opening-tour');
+  /* @include hd-map.inc.js */
   function guideRoute(){
     if(stageOpen||$('#appDialog').open)return;
     if(location.hash==='#food'){foodHome();return;}
@@ -599,8 +631,12 @@
     foodCleanup();
     if(location.hash==='#food')try{history.replaceState(null,'',location.pathname+location.search);}catch{}
   });
-  window.addEventListener('hashchange',guideRoute);guideRoute();
-  if(typeof cloudPull==='function'&&getSyncConfig().apiBase)cloudPull(true);
+  window.addEventListener('hashchange',guideRoute);
+  if(cloudEnabled()){
+    const firstRead=cloudPull(true);
+    if(location.hash==='#food')firstRead.finally(guideRoute);
+    else guideRoute();
+  }else guideRoute();
   if(META.unmappedCount)$('.sidebar-foot>span').textContent='지도 '+fmt(META.mappedCount)+'곳 · 위치 미확인 '+META.unmappedCount+'곳';
-  if(volatile){$('#saveStatus').textContent='백업이 필요해요';$('#saveStatus').classList.add('save-warning');setTimeout(()=>toast('저장된 기록을 읽지 못했거나 자동 저장이 제한돼요. '+loadProblem+' 기록 관리에서 백업을 보관해 주세요.',8000),600);}else{try{localStorage.setItem('uniqnote-island-passport-v1:'+state.passportId,JSON.stringify(state));}catch{volatile=true;$('#saveStatus').textContent='백업이 필요해요';}}
+  if(volatile){$('#saveStatus').textContent='백업이 필요해요';$('#saveStatus').classList.add('save-warning');setTimeout(()=>toast('저장된 기록을 읽지 못했거나 자동 저장이 제한돼요. '+loadProblem+' 기록 관리에서 백업을 보관해 주세요.',8000),600);}else if(!cloudEnabled()){try{localStorage.setItem('uniqnote-island-passport-v1:'+state.passportId,JSON.stringify(state));}catch{volatile=true;$('#saveStatus').textContent='백업이 필요해요';}}
 })();

@@ -1,5 +1,7 @@
 {
-  "apiBase": "",
+  "apiBase": "https://www.onyourear.com/_functions",
+  "sharedPassport": false,
+  "naverSearch": false,
   "naverDisplay": 5,
   "autoSync": true
 }

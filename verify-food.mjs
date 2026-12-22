@@ -82,15 +82,41 @@ test('Naver multiline share, Google place and unexpanded short links', () => {
   assert.equal(api.parseFoodShare('https://maps.google.com/?q=48.8,2.3').lat,null);
 });
 
+test('Kakao Map shared labels, place pins and opaque short links', () => {
+  const url='https://kko.kakao.com/Food_Test-12';
+  const expected={name,address,lat:null,lon:null,url,provider:'kakao'};
+  for(const text of ['[카카오맵] '+name+'\n'+address, name+' - 카카오맵\n주소: '+address,
+    '[KakaoMap]\r\n'+name+'\r\n'+address]){
+    const record=api.parseFoodShare(text+'\n'+url);
+    assert.deepEqual(record,expected);
+    assert.deepEqual(api.foodArea(record.address),area);
+  }
+  for(const link of [url+'?lat=35.8&lon=127.1','https://place.map.kakao.com/123456',
+    'https://map.kakao.com/link/map/123456','https://map.kakao.com/?itemId=123456&lat=35.8&lng=127.1']){
+    assert.deepEqual(api.parseFoodShare(link),{...expected,url:link,name:'',address:''});
+  }
+  const pin='https://map.kakao.com/link/map/'+encodeURIComponent(name)+',35.81825,127.15367';
+  assert.deepEqual(api.parseFoodShare(pin),{...expected,url:pin,address:'',lat:35.81825,lon:127.15367});
+  const search=api.foodSearchUrl('kakao',name);
+  assert.equal(search,'https://map.kakao.com/link/search/'+encodeURIComponent(name));
+  assert.equal(api.parseFoodShare(search).name,name);
+  for(const term of ['', '.', '..'])assert.equal(api.foodSearchUrl('kakao',term),'https://map.kakao.com/');
+  const saved=boot({...snapshot,customIslands:[{...candidate,mapUrl:url}]});
+  assert.equal(saved.foodList()[0].mapUrl,url);
+});
+
 test('Map link validation and provider search escaping', () => {
   for (const url of ['https://example.org', 'javascript:alert(1)',
+    'https://kko.kakao.com.example.org/Food','https://kko.kakao.com/one/two',
+    'https://map.kakao.com/redirect','https://place.map.kakao.com/invalid',
+    'https://user@map.kakao.com/link/map/123','https://map.kakao.com/link/search/one/two',
     'https://naver.me.example.org/test','https://www.google.com/url?q=example',
     'https://www.google.com@evil.test/maps','https://naver.me:8888/test',
     'https://map.naver.com/redirect','https://maps.app.goo.gl/a/b']) {
     assert.equal(api.safeFoodUrl(url),'',url);
   }
   assert.equal(api.safeFoodUrl('http://naver.me/FoodTest'),naver);
-  for (const provider of ['naver','google']) {
+  for (const provider of ['naver','kakao','google']) {
     const query = '전주 한옥 & 국수 #1';
     const url = api.foodSearchUrl(provider,query);
     assert.equal(api.safeFoodUrl(url),url);
@@ -193,4 +219,17 @@ test('Import guards paired coordinates, URL safety and custom place cap', () => 
   assert.ok(db.foodDetails(item).includes('&lt;b&gt;메뉴&lt;/b&gt;'));
   assert.throws(()=>db.foodCommit(Array.from({length:1000},(_,i)=>({...candidate,id:'custom-test-'+i}))),/1,000/);
   assert.equal(db.foodList().length,1);
+});
+
+test('Restaurant cuisine and signature dish survive separate orders on repeat visits and JSON backup',()=>{
+  const place={...candidate,cuisine:'한식',menu:'대표 수제비',mapUrl:''};
+  const first={...visit,eatenMenu:'감자전'},second={...visit,id:'visit2',eatenMenu:'칼국수'};
+  const group={id:'list-piano',name:'공연 가는 길',placeIds:[place.id,'custom-deleted']};
+  const saved={...snapshot,customIslands:[place],foodLists:[group],records:{[place.id]:{wishlist:false,visits:[first,second]}}};
+  const game=boot(JSON.parse(JSON.stringify(boot(saved).state)));
+  assert.equal(game.foodList()[0].cuisine,'한식');
+  assert.equal(game.foodList()[0].menu,'대표 수제비');
+  assert.deepEqual(game.state.records[place.id].visits.map(v=>v.eatenMenu),['감자전','칼국수']);
+  assert.deepEqual(game.state.foodLists,[{...group,placeIds:[place.id]}]);
+  assert.doesNotMatch(game.foodDetails(place),/https?:/);
 });

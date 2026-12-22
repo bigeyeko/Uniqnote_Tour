@@ -89,7 +89,7 @@
         <span class="fg-thumb"></span><span class="fg-tag">${h(guideLocation(p))}${visited(p.id)?' · 방문':''}</span><b>${h(p.name)}</b></button>
         <small></small></article>`).join('')}</div>
       ${page.length?'':`<div class="fg-none">조건에 맞는 장소가 없어요.<button data-fg="reset">전체 명소 보기</button></div>`}
-      <div class="fg-foot">${page.length?'장소를 누르면 안내 자료와 주변 명소를 볼 수 있어요.':''}${paging}</div>`;
+      ${paging? `<div class="fg-foot">${paging}</div>`:''}`;
     $$('.fg-cards article',guideDialog).forEach((el,n)=>guideThumb(el,page[n].p));
   }
   function guideThumb(el,p){
@@ -122,7 +122,7 @@
       if(p.landConnection)facts.push(['육지 연결',p.landConnection]);
       if(p.ferryService)facts.push(['여객선',p.ferryService]);
       if(p.management)facts.push(['관리 유형',p.management]);
-      if(p.kind==='uninhabited')text='무인도서의 관리 유형과 실제 입도 가능 여부는 다를 수 있어요.';
+      if(p.kind==='uninhabited'&&!info.blurb)text='';
     }
     if(p.address)facts.push(['주소',p.address]);
     if(p.coordinateRole)facts.push(['위치 기준',p.coordinateRole]);
