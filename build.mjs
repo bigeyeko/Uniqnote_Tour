@@ -30,6 +30,7 @@ for(const [varName,filename] of [['world-art','world'],['concert-art','seaside']
 html=html.replace(/<style id="tour-art">[\s\S]*?<\/style>\s*/g,'').replace('</head>',()=>'<style id="tour-art">:root{'+art.join('')+'}</style>\n</head>');
 for(const [tag,id,file] of [['script','application-runtime','app-game.js'],['script','stage-runtime','game-stage.js'],['script','souvenir-card-runtime','loot-card-renderer.js'],['style','uniqnote-ui-clean','ui-clean.css'],['style','uniqnote-region-explorer','region-explorer.css'],['style','uniqnote-national-navigation','game-national-navigation.css'],['style','uniqnote-monochrome','game-monochrome.css'],['style','uniqnote-stamp-types','game-stamp-types.css'],['style','uniqnote-map-editorial','game-map-editorial.css'],['style','tour-detail','game-detail-map.css'],['style','tour-album','game-album.css'],['style','tour-stage','game-concert.css'],['style','tour-adventure','game-journey.css'],['style','tour-guide','game-guide.css'],['style','tour-food','game-food.css']]){
   let source=await readFile(new URL(file,import.meta.url),'utf8');
+  if(id==='tour-adventure')source+='\n'+await text('game-music.css');
   if(id==='tour-food')source+='\n'+await text('game-food-lists.css');
   if(id==='application-runtime'){
     for(const m of source.matchAll(/\/\* @include ([\w.-]+\.inc\.js) \*\//g)){
@@ -66,7 +67,15 @@ for(const [tag,id,file] of [['script','application-runtime','app-game.js'],['scr
 }
 const intro = (await text('intro.html')).replace('__COVER__',await image('world.webp'));
 const opening = '<script data-runtime-only id="uqIntroCode">(()=>{\n'+await text('intro.js')+'\n})();</script>';
-const styles = '<style id="passportStyle">'+await text('passport.css')+'</style><style id="uqIntroStyle">'+await text('intro.css')+'</style>';
+// Keep exports self-contained and carry the notices with the three embedded Korean faces.
+const notices=[await text('fonts/NEXON.txt'),await text('fonts/OFL.txt')].join('\n');
+const faces=[];
+for(const [role,file,weight,format] of [['Body','NEXON-Lv2-Gothic.otf',400,'opentype'],['Serif','TourSerif.woff2',600,'woff2'],['Button','TourButton.woff2',700,'woff2']]){
+  const bytes=await readFile(new URL('fonts/'+file,import.meta.url));
+  faces.push(`@font-face{font-family:"Tour ${role}";font-weight:${weight};font-display:swap;src:url("data:font/${file.split('.').pop()};base64,${bytes.toString('base64')}") format("${format}")}`);
+}
+const typography=`/* ${notices} */\n:root{--uq-logo:url("${await image('uniqnote-wordmark.png')}")}\n${faces.join('\n')}\n${await text('game-type.css')}`;
+const styles = '<style id="passportStyle">'+await text('passport.css')+'</style><style id="uqIntroStyle">'+await text('intro.css')+'</style><style id="uqType">'+typography+'</style>';
 html=html.replace('</head>',()=>styles+'</head>').replace('<body class="opening-tour">',body=>body+intro+opening);
 if (!html.includes('id="uqIntro"')) throw Error('Missing opening');
 html=html.replace(/(<script id="initial-state" type="application\/json">)[\s\S]*?(<\/script>)/,'$1{}$2');

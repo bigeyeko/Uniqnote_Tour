@@ -57,7 +57,7 @@
 #appDialog #uqBook #dialogTitle{font:bold 25px/1.5 var(--tour-serif);color:var(--pen);letter-spacing:-.03em;margin:3px 30px 10px 0}
 #uqBook button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:0}
 #uqBook button:focus-visible,#appDialog:has(#uqBook) #closeDialog:focus-visible{outline:2px solid #885332;outline-offset:2px}
-#uqBook nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border-bottom:2px solid #1b4854}
+#uqBook nav{display:grid;grid-template-columns:auto repeat(5,1fr);gap:4px;border-bottom:2px solid #1b4854}
 #uqBook nav button{background:#eee4ca;border-radius:6px 6px 0 0;font-size:14px;font-weight:700;min-height:35px}
 #uqBook nav button[aria-pressed="true"]{background:#1b4854;color:#ffefbd}
 #uqBook nav button:not([aria-pressed="true"]):hover{background:#e1cfab}

@@ -13,6 +13,16 @@
 3. **식당 정보 수정**에서 음식 종류와 대표 메뉴를 적어요. **도장 찍기**에서 **우리가 먹은 메뉴**를 적으면 다시 방문했을 때의 주문과 구분할 수 있어요.
 4. **＋ 새 목록**을 눌러 ‘가고 싶은 곳’처럼 이름을 정하세요. 식당에서 **목록에 담기**를 누르면 여러 목록을 선택할 수 있어요. 목록을 선택한 상태로 핀을 꽂으면 그 목록에 들어가요. **목록 편집**에서 이름이나 담긴 식당을 바꿀 수 있어요.
 
+## 여행 음악
+
+지도 오른쪽 위 음표를 누르면 [Boy Meets Girl (feat. Jenyer)](https://www.youtube.com/watch?v=ZM57AFIo_tU)과 [고요한 아침과 늦은 밤 사이](https://www.youtube.com/watch?v=f5q5n4FvgmA) 9곡이 차례로 재생돼요. 브라우저에서 자동 시작을 막으면 플레이어의 재생 버튼을 누르세요.
+**음악 선택**에서 공개 또는 일부 공개 YouTube Music·YouTube 재생목록이나 곡 링크를 붙여 넣을 수 있어요. 외부 재생이 허용된 영상만 재생돼요. 이 브라우저에 영상 또는 목록 ID만 저장해요.
+**−**로 YouTube 플레이어를 200×200으로 줄이고 **＋**로 다시 펼쳐요. **한 줄로 듣기 · 새 탭**를 누르면 YouTube에서 직접 열고 지도에는 한 줄만 남아요. 새 탭의 재생은 그 탭에서 조절해요. 기기에서 고른 음악 파일은 이 탭에서만 재생되며 접으면 한 줄로 표시돼요. 피아노 무대에서는 지도 안의 음악을 잠시 멈춰요.
+
+## 서체
+
+UNIQNOTE 글자는 Futura Medium을 자간 0.16em으로 조판한 완성 로고 이미지예요. 본명조와 본고딕은 웹용으로 한글과 기호를 추리고 이름을 변경했어요. 넥슨 Lv.2 고딕은 원본 파일 그대로 사용해요. 서체 사용 안내는 `fonts/OFL.txt`와 `fonts/NEXON.txt`에 있고 빌드한 HTML에도 포함돼요.
+
 ## 개발과 확인
 
 Node.js 24에서 검증했어요. 추가 패키지를 설치할 필요가 없어요. 프로젝트 루트에서 실행해요.
@@ -23,6 +33,8 @@ node verify-food.mjs
 node verify_national_runtime.js
 node verify-search.mjs
 node verify-lists.mjs
+node verify-music-source.mjs
+node verify-music.mjs
 node verify-sync.mjs
 node verify-passport.mjs
 node wix-backend/verify-wix.mjs

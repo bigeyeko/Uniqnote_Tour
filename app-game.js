@@ -493,6 +493,7 @@
       <details id="uqNotice"><summary>이용 안내</summary>
         <p>${cloudEnabled()?'방문 기록과 식당은 로그인 없이 함께 보고 수정할 수 있어요. 등록한 도장 로고는 이 기기에만 보여요.':'현재 기록은 이 기기에만 저장돼요.'}</p>
         <p>그림 지도의 거리와 섬 크기는 실제와 다를 수 있어요. 백업에는 메모도 포함돼요.</p>
+        <p>로고는 Futura Medium을 사용했어요. 한글은 본명조, 넥슨 Lv.2 고딕, 본고딕으로 구성했어요.</p>
         <button type="button" class="text-button" data-action="sources">자료와 수록 범위 ›</button>
       </details>`);
   }
@@ -500,6 +501,7 @@
   function exportJSON(){download(new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json;charset=utf-8'}),'Uniqnote_Island_Backup_'+today()+'.json');toast('백업 파일을 내려받았어요.');}
   function exportHTML(){
     const clone=document.documentElement.cloneNode(true);
+    clone.querySelectorAll('#uqMusicDock,script[src*="youtube.com/"]').forEach(el=>el.remove());
     clone.querySelector('#journey')?.remove();clone.querySelector('#fieldGuide')?.remove();clone.querySelectorAll('#appMain,.app-header').forEach(el=>el.removeAttribute('inert'));
     clone.querySelector('#initial-state').textContent=JSON.stringify({...state,exportedAt:new Date().toISOString()}).replace(/</g,'\\u003c');
     clone.querySelector('#map').innerHTML='';clone.querySelector('#map').removeAttribute('class');clone.querySelector('#map').removeAttribute('style');
@@ -618,6 +620,8 @@
   document.documentElement.style.setProperty('--performer-image',`url("${window.GAME_ASSETS.standing}")`);
   populateRegions();metrics();filterData();initMap();switchView('map');setJourney();document.body.classList.remove('opening-tour');
   /* @include hd-map.inc.js */
+  /* @include music-source.inc.js */
+  /* @include music.inc.js */
   function guideRoute(){
     if(stageOpen||$('#appDialog').open)return;
     if(location.hash==='#food'){foodHome();return;}

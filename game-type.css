@@ -1,0 +1,56 @@
+/* Korean text roles. Keep the compact map controls and captions at their own sizes. */
+/* Finished UNIQNOTE lettering. Preserve the title text and the existing fill and glint. */
+@supports (mask-image:linear-gradient(black,black)) or (-webkit-mask-image:linear-gradient(black,black)){
+  #uqIntro h1{
+    font-size:min(11.76vw,clamp(44px,5.67vw,92.4px));
+    width:6.84em;height:1.18em;padding:0;color:transparent;
+    background-color:#fcf9e845;
+    -webkit-mask:var(--uq-logo) center/contain no-repeat;
+    mask:var(--uq-logo) center/contain no-repeat;
+  }
+  #uqIntro h1::before,#uqIntro h1::after{
+    content:"";padding:0;-webkit-background-clip:border-box;background-clip:border-box;
+  }
+  #journey .tour-word h1 b{
+    display:block;width:7.18em;height:1.24em;color:transparent;background-color:var(--cream);text-shadow:none;
+    -webkit-mask:var(--uq-logo) center/contain no-repeat;
+    mask:var(--uq-logo) center/contain no-repeat;
+  }
+}
+:root {
+  --font: "Tour Body","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --tour-serif: "Tour Serif","AppleMyungjo","Noto Serif KR","Batang",serif;
+  --tour-button: "Tour Button",var(--font);
+}
+:is(#passportView,#lootView,#collectionsView) { --album-serif:var(--tour-serif) }
+#fieldGuide, #journey .tour-zoom button[data-tour]::after,
+:is(input,textarea,select), .spot-sub, #visitForm .travel-picks legend,
+#foodBook :is(.dn-copy,.dn-naver-item,.fl-option,.fl-heading),
+#fieldGuide .fg-cards :is(small,.fg-tag) { font-family:var(--font) }
+
+#appDialog #dialogTitle, #appDialog #uqBook h3, #foodBook .dn-card h3,
+#journey .tour-location h2, #regionExplorer h2, #detailPanel h2,
+.uq-stage-overlay .uq-stage-header h2, .uq-stage-reward-card h3, .celebration-card h2 {
+  font-family:var(--tour-serif);
+  font-weight:600;
+}
+
+button, .app-header .nav-button, .uq-stage-overlay button,
+#journey button, #uqMusicDock :is(button,summary), #fieldGuide button,
+#appDialog button, #foodBook :is(.fl-tab,.dn-btn,.dn-save-match),
+#lootView :is(.souvenir-back-button,#lootMore), #mapView .map-label-toggle {
+  font-family:var(--tour-button);
+}
+/* Entire cards are clickable. Their paragraphs should still read as body copy. */
+#passportView button.stamp-card, #mapView .island-row, #appDialog .island-row,
+#fieldGuide .fg-cards button, #foodBook .dn-match { font-family:var(--font) }
+
+@media (min-width:541px) and (min-height:650px) {
+  #foodBook .dine-head h2 { font-size:36px; margin-right:40px }
+  #foodBook .dine-head:has(.dn-light) h2 { margin-right:150px }
+  #foodBook .dn-card h3, #appDialog #uqBook h3 { font-size:26px }
+  #appDialog #uqBook #dialogTitle { font-size:32px }
+  #foodBook .dn-copy .dn-menu { font-size:19px; font-weight:400 }
+  #foodBook .dn-copy p:where(:not(.dn-memberships)), #uqBook li { font-size:17px }
+  #foodBook .dn-buttons button, #uqBook .ub-foot button { font-size:16px }
+}

@@ -35,6 +35,8 @@ jobs:
           node verify_national_runtime.js
           node verify-search.mjs
           node verify-lists.mjs
+          node verify-music-source.mjs
+          node verify-music.mjs
           node verify-sync.mjs
           node verify-passport.mjs
           node wix-backend/verify-wix.mjs

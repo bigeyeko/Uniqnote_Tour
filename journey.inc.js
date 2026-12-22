@@ -52,7 +52,7 @@
   function soundMode(on){
     window.tourSound=!!on;
     try{localStorage.setItem('uniqnote-effects',on?'on':'off');}catch{}
-    const key=$('#worldSound');if(key){key.innerHTML=wicon(on?'sound':'mute');key.setAttribute('aria-label',on?'소리 끄기':'소리 켜기');key.setAttribute('aria-pressed',String(on));}
+    const key=$('#worldSound');if(key){key.innerHTML=wicon(on?'sound':'mute');key.title=on?'게임 소리 끄기':'게임 소리 켜기';key.setAttribute('aria-label',key.title);key.setAttribute('aria-pressed',String(on));}
     if(!on)stopTune();
   }
   window.addEventListener('tour-sound-change',e=>soundMode(e.detail));
@@ -251,14 +251,14 @@
     </div></div>
     <button type="button" id="uqEast" data-tour="dokdo" aria-label="독도 서도와 동도로 이동" hidden><img alt="">독도 ${wicon('next')}</button>
     <div class="sea-shade" aria-hidden="true"></div>
-    <div class="tour-brand"><div class="tour-word"><div class="tour-monogram" aria-hidden="true"><svg viewBox="0 0 84 136" fill="currentColor"><path d="M11 33a31 31 0 0 1 62 0H11M2 32h80v4H2Z"/><path d="M13 35a29 29 0 0 0 58 0" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="46" r="3.7"/><circle cx="54" cy="46" r="3.7"/><path d="M13 72h23v57h35v5H13ZM39 72h4v57h-4z"/><circle cx="52" cy="85" r="4"/><circle cx="52" cy="114" r="4"/></svg></div><h1>UNIQNOTE<span>WORLD TOUR</span></h1></div>
+    <div class="tour-brand"><div class="tour-word"><div class="tour-monogram" aria-hidden="true"><svg viewBox="0 0 84 136" fill="currentColor"><path d="M11 33a31 31 0 0 1 62 0H11M2 32h80v4H2Z"/><path d="M13 35a29 29 0 0 0 58 0" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="46" r="3.7"/><circle cx="54" cy="46" r="3.7"/><path d="M13 72h23v57h35v5H13ZM39 72h4v57h-4z"/><circle cx="52" cy="85" r="4"/><circle cx="52" cy="114" r="4"/></svg></div><h1><b>UNIQNOTE</b><span>WORLD TOUR</span></h1></div>
       <div class="tour-stats">
         <button type="button" data-tour="passport" aria-label="방문 도장" title="방문 도장">${wicon('stamp')}<span>방문한 곳</span> <b id="worldStamps">0</b><span>곳</span></button>
       </div>
     </div>
     <nav class="tour-nav" aria-label="투어 메뉴">
       ${[['guide','camera','명소'],['food','food','식당'],['passport','book','여행 도감'],['loot','chest','전리품'],['collections','medal','칭호']].map(([key,icon,title])=>`<button type="button" data-tour="${key}">${wicon(icon)}<span>${title}</span></button>`).join('')}
-      <div class="tour-tools">${uiButton('sound','sound','소리 끄기','id="worldSound"')}${uiButton('menu','menu','기록 관리')}</div>
+      <div class="tour-tools">${uiButton('music','notes','유니크노트 음악 재생','id="uqMusicToggle" aria-expanded="false"')}${uiButton('sound','sound','게임 소리 끄기','id="worldSound"')}${uiButton('menu','menu','기록 관리')}</div>
     </nav>
     <div class="tour-scene" aria-live="polite">
       <div class="tour-flagline"><i></i> PIANO TOUR <i></i></div>
