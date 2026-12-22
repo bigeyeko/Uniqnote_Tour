@@ -1,0 +1,102 @@
+/* Personal dining journal */
+#appDialog:has(#foodBook){width:min(540px,95vw);max-height:94dvh;overflow:auto;scrollbar-width:thin}
+#appDialog:has(#foodBook) :is(.dialog-wrap,.dialog-body){padding:0;overflow:visible}
+#appDialog:has(#foodBook) #closeDialog{z-index:4;background:#0c2d43;color:#fff9e7;border-color:#ebd9b24d}
+#foodBook{--ink:#103148;--line:#d8cebb;--paper:#fffdf7;color:var(--ink);background:var(--paper);font-size:14px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.015em}
+#foodBook .dine-head{background:#0b2a40;color:#fffbef;position:relative;padding:20px 26px 17px;border-bottom:3px double #c9ad74}
+#foodBook .dine-head span{color:#edcf93;font:600 11px/1.5 Georgia,serif;letter-spacing:.14em;display:flex;gap:8px;align-items:center}
+#foodBook .dine-head h2{font:700 25px/1.3 var(--tour-serif);color:inherit;margin:5px 0 0;letter-spacing:-.035em}
+#foodBook :is(.dine-head,.dn-btn) svg{width:18px;height:18px}
+#foodBook .dn-main{padding:20px 26px 23px;margin:0}
+#foodBook .dn-main>label,#foodBook .dn-file label{display:block;margin:13px 0 5px;color:var(--ink);font-size:14px;font-weight:650}
+#foodBook .dn-main>label:first-child{margin-top:0}
+#foodBook label small{font-weight:400;color:#776f60;font-size:12px;padding-left:4px}
+#foodBook :is(input,select,textarea):not([type=checkbox]){border:1px solid var(--line);background-color:#fffefa;color:#172f3c;width:100%;min-width:0;border-radius:0;font:inherit;font-size:15px;padding:9px 12px;line-height:1.4;min-height:42px;display:block;margin:0;box-sizing:border-box}
+#foodBook select:not([type=checkbox]){padding-right:29px}
+#foodBook textarea{resize:vertical;max-height:180px;word-break:normal}
+#foodBook :is(textarea,input)::placeholder{font-size:14px;color:#817f78;opacity:1}
+#foodBook :focus-visible{outline:2px solid #956623;outline-offset:1px}
+#foodBook .dn-pair,#foodBook .dn-toolbar,#foodBook .dn-providers,#foodBook .dn-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 0}
+#foodBook .dn-providers{margin:0;gap:0;background:#f4f0e6;border:1px solid var(--line);border-top:0}
+#foodBook .dn-providers a{font-size:13px;justify-content:center;min-height:36px}
+#foodBook .dn-providers a+a{border-left:1px solid var(--line)}
+#foodBook :is(.dn-providers,.dn-controls,.dn-how) a,.dine-info a{display:inline-flex;align-items:center;gap:4px;color:#244761;text-decoration:none;font-weight:600}
+#foodBook :is(.dn-providers,.dn-controls,.dn-how) a:hover,.dine-info a:hover{color:#875b19;text-decoration:underline;text-underline-offset:3px}
+#foodBook a svg,.dine-info a svg{width:14px;height:14px}
+#foodBook details{margin:13px 0 0;color:#66532f;padding:0;box-shadow:none;background:none;border:none}
+#foodBook summary{font-size:14px;font-weight:600;cursor:pointer;padding:5px 0}
+#foodBook summary::marker{color:#916634}
+#foodBook .dn-point,#foodBook .dn-toolbar{grid-template-columns:minmax(0,1fr) auto;margin:0}
+#dnMap{width:100%;height:clamp(180px,27dvh,260px);margin:10px 0;background:#cce5ec;position:relative;isolation:isolate;cursor:crosshair}
+#foodBook .dn-buttons{grid-template-columns:1fr 1.5fr;border-top:1px solid var(--line);margin:13px 0 0;padding-top:16px}
+#foodBook .dn-btn{color:var(--ink);padding:8px 12px;border:1px solid transparent;background:transparent;font-weight:650;font-size:14px;cursor:pointer;min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:0;letter-spacing:-.025em}
+#foodBook .dn-btn[hidden]{display:none}
+#foodBook .dn-btn:disabled{opacity:.55;cursor:default}
+#foodBook .dn-light{position:absolute;right:64px;bottom:18px;color:#ffebc7;border-color:#f3d39a6b;font-size:13px;min-height:34px;padding:6px 12px}
+#foodBook .dn-light:hover{background:#ffffff16}
+#foodBook .dn-dark{color:#fff8e4;background:var(--ink);border-color:var(--ink)}
+#foodBook .dn-dark:hover{background:#204d69}
+#foodBook .dn-outline{border-color:#bba77d}
+#foodBook .dn-outline:hover{background:#f5ebd6}
+#foodBook .dn-buttons button{font-size:15px;min-height:46px}
+#foodBook .dn-delete{color:#92472d;display:flex;margin:10px auto -10px;font-size:13px}
+#foodBook .dn-text{padding:5px 2px;font-size:13px}
+#foodBook :is(.dn-delete,.dn-text):hover{text-decoration:underline;text-underline-offset:4px}
+#foodBook p{margin:0;color:#3c5160;font-size:14px;line-height:1.6}
+#foodBook .dn-muted,#foodBook .dn-hint,#foodBook #dnError{font-size:13px;line-height:1.5;color:#697078;margin:8px 0 0}
+#foodBook .dn-hint{color:#3c665d}
+#foodBook #dnError{color:#93331d}
+#foodBook :is(.dn-hint,#dnError):empty{display:none}
+#foodBook .dn-banner{margin:0 0 16px;padding:11px 14px;background:#edf3eb;color:#274f48;font-weight:500}
+#foodBook .dn-row,#foodBook .dn-controls{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin:4px 0;color:#795a31;font-weight:600}
+#foodBook .dn-card{display:grid;grid-template-columns:1fr auto;gap:8px 16px;border-top:1px solid var(--line);padding:16px 0}
+#foodBook .dn-card>svg{width:32px;height:32px;color:#bca572;stroke-width:1.25;align-self:center;margin-right:10px}
+#foodBook .dn-card h3{font:700 22px/1.4 var(--tour-serif);margin:4px 0;color:var(--ink)}
+#foodBook .dn-copy small{font-size:13px;color:#816237}
+#foodBook .dn-copy p{font-size:13px;color:#636765}
+#foodBook .dn-copy .dn-menu{color:var(--ink);font-size:15px;margin:0 0 3px;font-weight:550}
+#foodBook .dn-controls{grid-column:1/-1;justify-content:flex-end;margin:0;font-size:13px;gap:12px}
+#foodBook .dn-controls a{margin-right:auto}
+#foodBook .dn-blank{color:#6b6e6e;background:#f8f4eb;text-align:center;padding:25px 10px}
+#foodBook .dn-file{border-block:1px solid var(--line);padding-bottom:14px;margin-top:14px}
+#foodBook .dn-how p{margin:6px 0;font-size:13px}
+#foodBook #dnBatch>p{font-weight:600;margin:12px 0 8px}
+#dnItems{max-height:32dvh;overflow:auto;overscroll-behavior:contain}
+#dnItems label{display:flex;align-items:center;gap:14px;padding:9px;border-top:1px solid #e3dbca;cursor:pointer}
+#dnItems label:has(:checked){background:#f7efdb}
+#dnItems label small{display:block;padding:0;color:#666}
+#dnItems input{width:18px;height:18px;margin:0;accent-color:var(--ink);flex:none}
+.dine-info{padding:10px 0 16px;display:flex;gap:10px;flex-wrap:wrap;font-size:14px;align-items:center}
+.dine-info p{width:100%;margin:0}
+.dine-info b{margin-right:8px}
+.dine-links{display:flex;gap:12px;width:100%}
+@media(max-width:540px){
+  #foodBook .dine-head,#foodBook .dn-main{padding:16px}
+  #foodBook .dine-head span{font-size:10px}
+  #foodBook .dn-light{right:63px;bottom:13px;font-size:12px;padding:5px 8px}
+  #foodBook :is(input,select,textarea):not([type=checkbox]){font-size:16px;padding-left:8px}
+  #foodBook .dn-buttons button{font-size:14px;padding:7px}
+  #foodBook .dn-controls{gap:10px}
+  #foodBook .dn-controls :is(a,button){font-size:12px}
+  #foodBook .dn-controls .dn-dark{padding:6px 9px}
+  #foodBook .dn-providers a{font-size:12px}
+  #journey .tour-nav{gap:clamp(7px,2.35vw,12px)}
+}
+@media(max-width:365px){
+  #foodBook .dn-controls{gap:6px}
+  #foodBook .dn-buttons svg{display:none}
+  #foodBook .dn-main{padding:14px}
+  #journey .tour-nav{gap:6px}
+  #journey .tour-nav>button{font-size:10px}
+}
+
+#foodBook .dn-naver-box{margin:12px 0 6px;padding:12px;background:#f7f3ea;border:1px solid var(--line)}
+#foodBook .dn-naver-box>label{display:block;margin:0 0 6px;font-size:13px;font-weight:700;color:var(--ink)}
+#foodBook .dn-naver-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#foodBook .dn-naver-results{display:grid;gap:6px;margin-top:8px}
+#foodBook .dn-naver-results:empty{display:none}
+#foodBook .dn-naver-item{display:block;width:100%;text-align:left;padding:9px 11px;background:#fffdf8;border:1px solid var(--line);cursor:pointer;color:var(--ink);font:inherit;border-radius:0}
+#foodBook .dn-naver-item:hover{background:#f1e8d6;border-color:#b29663}
+#foodBook .dn-naver-item strong{font-size:14px;display:inline;margin-right:6px}
+#foodBook .dn-naver-cat{font-size:11px;color:#7a643d;font-weight:500}
+#foodBook .dn-naver-item small{display:block;font-size:12px;color:#5f676d;margin-top:2px}

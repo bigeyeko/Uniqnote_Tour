@@ -1,0 +1,253 @@
+[
+  {
+    "id": "loot-seoul-knot",
+    "adminCodes": [
+      "11110"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-busan-eomuk",
+    "adminCodes": [],
+    "scope": "regional",
+    "scopeLabel": "여행권역 기념품",
+    "adminMappingScope": "region-only",
+    "mappingNote": "원출처가 특정 시·군·구 산지를 충분히 한정하지 않아 구별 배정을 하지 않았습니다."
+  },
+  {
+    "id": "loot-daegu-mandu",
+    "adminCodes": [],
+    "scope": "regional",
+    "scopeLabel": "여행권역 기념품",
+    "adminMappingScope": "region-only",
+    "mappingNote": "원출처가 특정 시·군·구 산지를 충분히 한정하지 않아 구별 배정을 하지 않았습니다."
+  },
+  {
+    "id": "loot-incheon-turnip",
+    "adminCodes": [
+      "28710"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-gwangju-watermelon",
+    "adminCodes": [],
+    "scope": "regional",
+    "scopeLabel": "여행권역 기념품",
+    "adminMappingScope": "region-only",
+    "mappingNote": "원출처가 특정 시·군·구 산지를 충분히 한정하지 않아 구별 배정을 하지 않았습니다."
+  },
+  {
+    "id": "loot-daejeon-noodles",
+    "adminCodes": [],
+    "scope": "regional",
+    "scopeLabel": "여행권역 기념품",
+    "adminMappingScope": "region-only",
+    "mappingNote": "원출처가 특정 시·군·구 산지를 충분히 한정하지 않아 구별 배정을 하지 않았습니다."
+  },
+  {
+    "id": "loot-ulsan-pear",
+    "adminCodes": [
+      "31710"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-sejong-peach",
+    "adminCodes": [
+      "36110"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-gyeonggi-rice",
+    "adminCodes": [
+      "41500"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-gangwon-coffee",
+    "adminCodes": [
+      "51150"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-chungbuk-jujube",
+    "adminCodes": [
+      "43720"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-chungnam-chestnut",
+    "adminCodes": [
+      "44150"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-jeonbuk-hanji",
+    "adminCodes": [
+      "52110",
+      "52111",
+      "52113"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-jeonnam-bamboo",
+    "adminCodes": [
+      "12710"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-gyeongbuk-mackerel",
+    "adminCodes": [
+      "47170"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-gyeongnam-najeon",
+    "adminCodes": [
+      "48220"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-jeju-citrus",
+    "adminCodes": [
+      "50110",
+      "50130"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "province-wide"
+  },
+  {
+    "id": "loot-ulleung-wildgarlic",
+    "adminCodes": [
+      "47940"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-wando-abalone",
+    "adminCodes": [
+      "12850"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-jindo-turmeric",
+    "adminCodes": [
+      "12860"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-geoje-yuzu",
+    "adminCodes": [
+      "48310"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-namhae-garlic",
+    "adminCodes": [
+      "48840"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-ganghwa-mat",
+    "adminCodes": [
+      "28710"
+    ],
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "regionDefault": false,
+    "adminMappingScope": "municipality-containing-origin"
+  },
+  {
+    "id": "loot-udo-peanut",
+    "adminCodes": [],
+    "catalogAdminCodes": [
+      "50110"
+    ],
+    "scope": "island",
+    "scopeLabel": "섬 특산품",
+    "regionDefault": false,
+    "restrictToIslandIds": true,
+    "adminMappingScope": "island-only",
+    "mappingNote": "기존 islandIds로만 획득을 연결합니다. 상위 시 전체로 보상을 넓히지 않습니다."
+  },
+  {
+    "id": "loot-yokji-sweetpotato",
+    "adminCodes": [],
+    "catalogAdminCodes": [
+      "48220"
+    ],
+    "scope": "island",
+    "scopeLabel": "섬 특산품",
+    "regionDefault": false,
+    "restrictToIslandIds": true,
+    "adminMappingScope": "island-only",
+    "mappingNote": "기존 islandIds로만 획득을 연결합니다. 상위 시 전체로 보상을 넓히지 않습니다."
+  }
+]

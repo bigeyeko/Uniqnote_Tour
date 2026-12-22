@@ -1,0 +1,607 @@
+{
+  "title": "전국 관광지·체험마을·박물관 게임 탐험 장소",
+  "asOf": "2026-12-12",
+  "count": 3105,
+  "sourceRawCounts": {
+    "15021141": 887,
+    "15013113": 1261,
+    "15017323": 1073
+  },
+  "officialRawTotal": 3221,
+  "manualVerifiedExamples": [
+    {
+      "name": "임실치즈테마파크",
+      "sourceUrl": "https://www.imsil.go.kr/tour/board/view.imsil?boardId=BBS_0000050&categoryCode1=A03&dataSid=556&menuCd=DOM_000000202002000000&paging=ok&startPage=2",
+      "coordinateSource": "임실군 공식 관광페이지에 표시된 지도 좌표",
+      "coordinateSourceUrl": "https://www.imsil.go.kr/tour/board/view.imsil?boardId=BBS_0000050&categoryCode1=A03&dataSid=556&menuCd=DOM_000000202002000000&paging=ok&startPage=2"
+    },
+    {
+      "name": "광한루원",
+      "sourceUrl": "https://access.visitkorea.or.kr/opentour/detail.do?cotId=db41c95c-ad42-461f-a9b1-e7d57568584d",
+      "coordinateSource": "OpenStreetMap 광한루원 실제 지형 내부 대표점",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/7802098"
+    },
+    {
+      "name": "전주한옥마을",
+      "sourceUrl": "https://hanok.jeonju.go.kr/",
+      "coordinateSource": "전국관광안내소표준데이터 한옥마을 관광안내소의 공개 좌표",
+      "coordinateSourceUrl": "https://www.data.go.kr/data/15013112/standard.do"
+    },
+    {
+      "name": "서서울호수공원",
+      "sourceUrl": "https://korean.visitseoul.net/attractions/%EC%84%9C%EC%84%9C%EC%9A%B8%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90/KOP004924",
+      "coordinateSource": "서울 공식 관광정보 페이지 지도 위도·경도",
+      "coordinateSourceUrl": "https://korean.visitseoul.net/attractions/%EC%84%9C%EC%84%9C%EC%9A%B8%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90/KOP004924"
+    },
+    {
+      "name": "평촌중앙공원",
+      "sourceUrl": "https://www.anyang.go.kr/tour/selectTourCntntsWebView.do?ctgry=18&key=1870&tourNo=46",
+      "coordinateSource": "안양시 공식 관광페이지 지도 위도·경도",
+      "coordinateSourceUrl": "https://www.anyang.go.kr/tour/selectTourCntntsWebView.do?ctgry=18&key=1870&tourNo=46"
+    },
+    {
+      "name": "선농단역사문화관",
+      "sourceUrl": "https://www.ddm.go.kr/sun/index.do",
+      "coordinateSource": "OpenStreetMap 실제 장소 내부 대표점",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/way/392735632"
+    },
+    {
+      "name": "순흥안씨 양도공파 묘역",
+      "sourceUrl": "https://www.geumcheon.go.kr/portal/contents.do?key=956",
+      "coordinateSource": "OpenStreetMap 실제 장소 공개 지점 좌표",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/4992792616"
+    },
+    {
+      "name": "서울 암사동 유적",
+      "sourceUrl": "https://www.gangdong.go.kr/web/culture/contents/gdc020_010_020",
+      "coordinateSource": "OpenStreetMap 실제 장소 내부 대표점",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/way/419363587"
+    },
+    {
+      "name": "부산어촌민속관",
+      "sourceUrl": "https://www.busan.go.kr/sea/folk10",
+      "coordinateSource": "OpenStreetMap 실제 장소 공개 지점 좌표",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/368735685"
+    },
+    {
+      "name": "부산 연산동 고분군",
+      "sourceUrl": "https://digital.khs.go.kr/heri/heriDetail.do?ctptNo=1332105390000&ctptUid=13898859679244301146",
+      "coordinateSource": "OpenStreetMap 실제 장소 내부 대표점",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/way/658850765"
+    },
+    {
+      "name": "해우재",
+      "sourceUrl": "https://jangan.suwon.go.kr/sub_view.asp?menu_id=sub01120101",
+      "coordinateSource": "OpenStreetMap 실제 장소 내부 대표점",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/way/627564752"
+    },
+    {
+      "name": "아쿠아플라넷 일산",
+      "sourceUrl": "https://goyang.go.kr/visitgoyang/www/tourRsrcView.do?key=243&searchCtgry=1669809941180&tourRsrcNo=544",
+      "coordinateSource": "OpenStreetMap 실제 장소 내부 대표점",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/way/469969933"
+    },
+    {
+      "name": "3·15아트홀",
+      "sourceUrl": "https://cwcf.or.kr/cwcf/cwcf_map_315art.asp",
+      "coordinateSource": "창원문화재단 공식 약도 장소 좌표(WCONGNAMUL)를 WGS84로 변환",
+      "coordinateSourceUrl": "https://cwcf.or.kr/cwcf/map_315art.asp"
+    }
+  ],
+  "byKind": {
+    "poi": 1844,
+    "village": 1261
+  },
+  "byCategory": {
+    "museum": 782,
+    "experience-village": 1260,
+    "attraction": 827,
+    "art-gallery": 226,
+    "park": 2,
+    "aquarium": 1,
+    "performance-hall": 1,
+    "heritage": 4,
+    "heritage-village": 1,
+    "theme-park": 1
+  },
+  "byRegion": {
+    "강원": 394,
+    "경기": 341,
+    "경남": 319,
+    "경북": 245,
+    "광주": 39,
+    "대구": 48,
+    "대전": 39,
+    "부산": 125,
+    "서울": 229,
+    "세종": 8,
+    "울산": 23,
+    "인천": 64,
+    "전남": 457,
+    "전북": 260,
+    "제주": 121,
+    "충남": 244,
+    "충북": 149
+  },
+  "parentAdminCodeCount": 256,
+  "adminCoverageIncludingParentCities": 269,
+  "autonomousMunicipalityCoverage": 227,
+  "unmatchedCount": 0,
+  "deduplicatedCount": 126,
+  "removedCount": 3,
+  "parentsWithoutDirectPois": [
+    {
+      "adminCode": "41110",
+      "name": "경기도 수원시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "41130",
+      "name": "경기도 성남시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "41170",
+      "name": "경기도 안양시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "41190",
+      "name": "경기도 부천시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "41270",
+      "name": "경기도 안산시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "41280",
+      "name": "경기도 고양시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "41460",
+      "name": "경기도 용인시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "41590",
+      "name": "경기도 화성시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "43110",
+      "name": "충청북도 청주시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "44130",
+      "name": "충청남도 천안시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "47110",
+      "name": "경상북도 포항시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "48120",
+      "name": "경상남도 창원시",
+      "administrativeType": "시"
+    },
+    {
+      "adminCode": "52110",
+      "name": "전북특별자치도 전주시",
+      "administrativeType": "시"
+    }
+  ],
+  "sources": [
+    {
+      "datasetId": "15021141",
+      "title": "전국관광지정보표준데이터",
+      "expectedCount": 887,
+      "recordsCount": 887,
+      "sourceUrl": "https://www.data.go.kr/data/15021141/standard.do",
+      "publicDownloadUrl": "https://www.data.go.kr/download/standard.json?publicDataPk=15021141&colNmList=TRRSRT_NM&colNmList=TRRSRT_SE&colNmList=RDNMADR&colNmList=LNMADR&colNmList=LATITUDE&colNmList=LONGITUDE&colNmList=AR&colNmList=CNVNNC_FCLTY&colNmList=STAYNG_INFO&colNmList=MVM_AMSMT_FCLTY&colNmList=RECRT_CLTUR_FCLTY&colNmList=HOSPITALITY_FCLTY&colNmList=SPORT_FCLTY&colNmList=APPN_DATE&colNmList=ACEPTNC_CO&colNmList=PRKPLCE_CO&colNmList=TRRSRT_INTRCN&colNmList=PHONE_NUMBER&colNmList=INSTITUTION_NM&colNmList=REFERENCE_DATE&totalCount=887&svcTableNm=tn_pubr_public_trrsrt_svc&perPage=10000&page=1",
+      "columns": [
+        {
+          "columCode": "TRRSRT_NM",
+          "columNm": "관광지명"
+        },
+        {
+          "columCode": "TRRSRT_SE",
+          "columNm": "관광지구분"
+        },
+        {
+          "columCode": "RDNMADR",
+          "columNm": "소재지도로명주소"
+        },
+        {
+          "columCode": "LNMADR",
+          "columNm": "소재지지번주소"
+        },
+        {
+          "columCode": "LATITUDE",
+          "columNm": "위도"
+        },
+        {
+          "columCode": "LONGITUDE",
+          "columNm": "경도"
+        },
+        {
+          "columCode": "AR",
+          "columNm": "면적"
+        },
+        {
+          "columCode": "CNVNNC_FCLTY",
+          "columNm": "공공편익시설정보"
+        },
+        {
+          "columCode": "STAYNG_INFO",
+          "columNm": "숙박시설정보"
+        },
+        {
+          "columCode": "MVM_AMSMT_FCLTY",
+          "columNm": "운동및오락시설정보"
+        },
+        {
+          "columCode": "RECRT_CLTUR_FCLTY",
+          "columNm": "휴양및문화시설정보"
+        },
+        {
+          "columCode": "HOSPITALITY_FCLTY",
+          "columNm": "접객시설정보"
+        },
+        {
+          "columCode": "SPORT_FCLTY",
+          "columNm": "지원시설정보"
+        },
+        {
+          "columCode": "APPN_DATE",
+          "columNm": "지정일자"
+        },
+        {
+          "columCode": "ACEPTNC_CO",
+          "columNm": "수용인원수"
+        },
+        {
+          "columCode": "PRKPLCE_CO",
+          "columNm": "주차가능수"
+        },
+        {
+          "columCode": "TRRSRT_INTRCN",
+          "columNm": "관광지소개"
+        },
+        {
+          "columCode": "PHONE_NUMBER",
+          "columNm": "관리기관전화번호"
+        },
+        {
+          "columCode": "INSTITUTION_NM",
+          "columNm": "관리기관명"
+        },
+        {
+          "columCode": "REFERENCE_DATE",
+          "columNm": "데이터기준일자"
+        },
+        {
+          "columCode": "INSTT_CODE",
+          "columNm": "제공기관코드"
+        },
+        {
+          "columCode": "INSTT_NM",
+          "columNm": "제공기관명"
+        }
+      ]
+    },
+    {
+      "datasetId": "15013113",
+      "title": "전국농어촌체험휴양마을표준데이터",
+      "expectedCount": 1261,
+      "recordsCount": 1261,
+      "sourceUrl": "https://www.data.go.kr/data/15013113/standard.do",
+      "publicDownloadUrl": "https://www.data.go.kr/download/standard.json?publicDataPk=15013113&colNmList=EXPRN_VILAGE_NM&colNmList=CTPRVN_NM&colNmList=SIGNGU_NM&colNmList=EXPRN_SE&colNmList=EXPRN_CN&colNmList=HOLD_FCLTY&colNmList=EXPRN_AR&colNmList=EXPRN_PIC_URL&colNmList=RDNMADR&colNmList=LNMADR&colNmList=RPRSNTV_NM&colNmList=PHONE_NUMBER&colNmList=APPN_DATE&colNmList=HOMEPAGE_URL&colNmList=INSTITUTION_NM&colNmList=LATITUDE&colNmList=LONGITUDE&colNmList=REFERENCE_DATE&totalCount=1261&svcTableNm=tn_pubr_public_frhl_exprn_vilage_svc&perPage=10000&page=1",
+      "columns": [
+        {
+          "columCode": "EXPRN_VILAGE_NM",
+          "columNm": "체험마을명"
+        },
+        {
+          "columCode": "CTPRVN_NM",
+          "columNm": "시도명"
+        },
+        {
+          "columCode": "SIGNGU_NM",
+          "columNm": "시군구명"
+        },
+        {
+          "columCode": "EXPRN_SE",
+          "columNm": "체험프로그램구분"
+        },
+        {
+          "columCode": "EXPRN_CN",
+          "columNm": "체험프로그램명"
+        },
+        {
+          "columCode": "HOLD_FCLTY",
+          "columNm": "보유시설정보"
+        },
+        {
+          "columCode": "EXPRN_AR",
+          "columNm": "체험휴양마을면적"
+        },
+        {
+          "columCode": "EXPRN_PIC_URL",
+          "columNm": "체험휴양마을사진"
+        },
+        {
+          "columCode": "RDNMADR",
+          "columNm": "소재지도로명주소"
+        },
+        {
+          "columCode": "LNMADR",
+          "columNm": "소재지지번주소"
+        },
+        {
+          "columCode": "RPRSNTV_NM",
+          "columNm": "대표자명"
+        },
+        {
+          "columCode": "PHONE_NUMBER",
+          "columNm": "대표전화번호"
+        },
+        {
+          "columCode": "APPN_DATE",
+          "columNm": "지정일자"
+        },
+        {
+          "columCode": "HOMEPAGE_URL",
+          "columNm": "홈페이지주소"
+        },
+        {
+          "columCode": "INSTITUTION_NM",
+          "columNm": "관리기관명"
+        },
+        {
+          "columCode": "LATITUDE",
+          "columNm": "위도"
+        },
+        {
+          "columCode": "LONGITUDE",
+          "columNm": "경도"
+        },
+        {
+          "columCode": "REFERENCE_DATE",
+          "columNm": "데이터기준일자"
+        },
+        {
+          "columCode": "INSTT_CODE",
+          "columNm": "제공기관코드"
+        },
+        {
+          "columCode": "INSTT_NM",
+          "columNm": "제공기관명"
+        }
+      ]
+    },
+    {
+      "datasetId": "15017323",
+      "title": "전국박물관미술관정보표준데이터",
+      "expectedCount": 1073,
+      "recordsCount": 1073,
+      "sourceUrl": "https://www.data.go.kr/data/15017323/standard.do",
+      "publicDownloadUrl": "https://www.data.go.kr/download/standard.json?publicDataPk=15017323&colNmList=FCLTY_NM&colNmList=FCLTY_TYPE&colNmList=RDNMADR&colNmList=LNMADR&colNmList=LATITUDE&colNmList=LONGITUDE&colNmList=OPER_PHONE_NUMBER&colNmList=OPER_INSTITUTION_NM&colNmList=HOMEPAGE_URL&colNmList=FCLTY_INFO&colNmList=WEEKDAY_OPER_OPEN_HHMM&colNmList=WEEKDAY_OPER_COLSE_HHMM&colNmList=HOLIDAY_OPER_OPEN_HHMM&colNmList=HOLIDAY_CLOSE_OPEN_HHMM&colNmList=RSTDE_INFO&colNmList=ADULT_CHRGE&colNmList=YNGBGS_CHRGE&colNmList=CHILD_CHRGE&colNmList=ETC_CHRGE_INFO&colNmList=FCLTY_INTRCN&colNmList=TRNSPORT_INFO&colNmList=PHONE_NUMBER&colNmList=INSTITUTION_NM&colNmList=REFERENCE_DATE&totalCount=1073&svcTableNm=tn_pubr_public_museum_artgr_info_svc&perPage=10000&page=1",
+      "columns": [
+        {
+          "columCode": "FCLTY_NM",
+          "columNm": "시설명"
+        },
+        {
+          "columCode": "FCLTY_TYPE",
+          "columNm": "박물관미술관구분"
+        },
+        {
+          "columCode": "RDNMADR",
+          "columNm": "소재지도로명주소"
+        },
+        {
+          "columCode": "LNMADR",
+          "columNm": "소재지지번주소"
+        },
+        {
+          "columCode": "LATITUDE",
+          "columNm": "위도"
+        },
+        {
+          "columCode": "LONGITUDE",
+          "columNm": "경도"
+        },
+        {
+          "columCode": "OPER_PHONE_NUMBER",
+          "columNm": "운영기관전화번호"
+        },
+        {
+          "columCode": "OPER_INSTITUTION_NM",
+          "columNm": "운영기관명"
+        },
+        {
+          "columCode": "HOMEPAGE_URL",
+          "columNm": "운영홈페이지"
+        },
+        {
+          "columCode": "FCLTY_INFO",
+          "columNm": "편의시설정보"
+        },
+        {
+          "columCode": "WEEKDAY_OPER_OPEN_HHMM",
+          "columNm": "평일관람시작시각"
+        },
+        {
+          "columCode": "WEEKDAY_OPER_COLSE_HHMM",
+          "columNm": "평일관람종료시각"
+        },
+        {
+          "columCode": "HOLIDAY_OPER_OPEN_HHMM",
+          "columNm": "공휴일관람시작시각"
+        },
+        {
+          "columCode": "HOLIDAY_CLOSE_OPEN_HHMM",
+          "columNm": "공휴일관람종료시각"
+        },
+        {
+          "columCode": "RSTDE_INFO",
+          "columNm": "휴관정보"
+        },
+        {
+          "columCode": "ADULT_CHRGE",
+          "columNm": "어른관람료"
+        },
+        {
+          "columCode": "YNGBGS_CHRGE",
+          "columNm": "청소년관람료"
+        },
+        {
+          "columCode": "CHILD_CHRGE",
+          "columNm": "어린이관람료"
+        },
+        {
+          "columCode": "ETC_CHRGE_INFO",
+          "columNm": "관람료기타정보"
+        },
+        {
+          "columCode": "FCLTY_INTRCN",
+          "columNm": "박물관미술관소개"
+        },
+        {
+          "columCode": "TRNSPORT_INFO",
+          "columNm": "교통안내정보"
+        },
+        {
+          "columCode": "PHONE_NUMBER",
+          "columNm": "관리기관전화번호"
+        },
+        {
+          "columCode": "INSTITUTION_NM",
+          "columNm": "관리기관명"
+        },
+        {
+          "columCode": "REFERENCE_DATE",
+          "columNm": "데이터기준일자"
+        },
+        {
+          "columCode": "INSTT_CODE",
+          "columNm": "제공기관코드"
+        },
+        {
+          "columCode": "INSTT_NM",
+          "columNm": "제공기관명"
+        }
+      ]
+    }
+  ],
+  "scopeNote": "세 종류의 공식 전국 표준데이터에 공개된 지점과 직접 검증한 대표 명소를 수록한다. 대한민국의 모든 관광지 또는 모든 마을 전체 목록이라는 뜻은 아니다. 각 원자료의 기준일과 기관 제출 시차가 있으며 실시간 운영 여부를 보증하지 않는다.",
+  "parentMapping": "행정안전부 2026-11-25 현행 법정동 코드와 원자료 주소를 우선 대조. 인천 개편은 지번주소 법정동으로 연결. 주소가 불충분한 경우에만 현행 코드로 연결된 OSM 행정경계 내부 여부 확인.",
+  "deduplication": "동일 정규화 이름·동일 부모 시군구·1km 이내의 중복 지점은 최신 기준일 우선으로 병합; 출처는 추가Sources로 보존.",
+  "licensing": [
+    {
+      "name": "공공데이터포털 공개 표준데이터",
+      "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+      "note": "공공데이터포털 및 개별 제공기관 출처 표시. 제공기관별 원자료 이용허락 범위를 따른다."
+    },
+    {
+      "name": "OpenStreetMap",
+      "license": "ODbL 1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "note": "광한루원 지형 대표점 및 일부 행정경계 매칭에 사용. © OpenStreetMap contributors"
+    }
+  ],
+  "validation": {
+    "uniqueIds": true,
+    "missingParents": 0,
+    "foreignCoordinateValues": 0,
+    "addressCoordinateMismatchOver1Km": 0,
+    "coveredAdministrativeNodesIncludingAncestors": 269,
+    "coveredAutonomousMunicipalities": 227,
+    "allDataHaveSourceUrl": true
+  },
+  "countsNote": "3,221 원본 행 − 좌표 불일치 제외 3행(2개 장소) − 중복 병합 126행 + 공식 페이지로 검증한 대표 명소 13곳 = 3,105곳",
+  "coordinateAudit": {
+    "excludedSourceRows": [
+      {
+        "dataset": "15021141",
+        "name": "사라실 라벤더 단지",
+        "address": "전남광주통합특별시 광양시 주암면 문길리 산 20-2",
+        "lat": 35.04162939,
+        "lon": 127.270748,
+        "reason": "공식 원자료 좌표가 주소 시군구에서 각각 28km·225km 벗어나 지도 수록에서 제외. 좌표를 임의로 고치지 않음."
+      },
+      {
+        "dataset": "15021141",
+        "name": "사라실 라벤더 단지",
+        "address": "전라남도 광양시 주암면 문길리 산 20-2",
+        "lat": 35.04162939,
+        "lon": 127.270748,
+        "reason": "공식 원자료 좌표가 주소 시군구에서 각각 28km·225km 벗어나 지도 수록에서 제외. 좌표를 임의로 고치지 않음."
+      },
+      {
+        "dataset": "15013113",
+        "name": "병술만어촌체험휴양마을",
+        "address": "충청남도 태안군 안면읍 유황마지길 287-20로",
+        "lat": 34.932339,
+        "lon": 127.832348,
+        "reason": "공식 원자료 좌표가 주소 시군구에서 각각 28km·225km 벗어나 지도 수록에서 제외. 좌표를 임의로 고치지 않음."
+      }
+    ],
+    "referenceBoundary": "national-admin-boundaries.geojson",
+    "threshold": "행정구역 경계 밖 1km 초과를 점검 대상으로 삼고 명백한 오류 3행(2개 장소) 제외. 경계부의 미세한 차이는 허용."
+  },
+  "manualVerifiedCount": 13,
+  "requiredExamples": {
+    "전주한옥마을": {
+      "id": "poi-highlight-jeonju-hanok-village",
+      "parentAdminCode": "52111",
+      "city": "전주시",
+      "district": "완산구",
+      "lat": 35.81825047,
+      "lon": 127.1536774,
+      "sourceUrl": "https://hanok.jeonju.go.kr/",
+      "coordinateSource": "전국관광안내소표준데이터 한옥마을 관광안내소의 공개 좌표",
+      "coordinateSourceUrl": "https://www.data.go.kr/data/15013112/standard.do"
+    },
+    "광한루원": {
+      "id": "poi-highlight-namwon-gwanghalluwon",
+      "parentAdminCode": "52190",
+      "city": "남원시",
+      "district": "",
+      "lat": 35.402798,
+      "lon": 127.3795394,
+      "sourceUrl": "https://access.visitkorea.or.kr/opentour/detail.do?cotId=db41c95c-ad42-461f-a9b1-e7d57568584d",
+      "coordinateSource": "OpenStreetMap 광한루원 실제 지형 내부 대표점",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/7802098"
+    },
+    "임실치즈테마파크": {
+      "id": "poi-highlight-imsil-cheese-theme-park",
+      "parentAdminCode": "52750",
+      "city": "임실군",
+      "district": "",
+      "lat": 35.63341090101269,
+      "lon": 127.3014355996813,
+      "sourceUrl": "https://www.imsil.go.kr/tour/board/view.imsil?boardId=BBS_0000050&categoryCode1=A03&dataSid=556&menuCd=DOM_000000202002000000&paging=ok&startPage=2",
+      "coordinateSource": "임실군 공식 관광페이지에 표시된 지도 좌표",
+      "coordinateSourceUrl": "https://www.imsil.go.kr/tour/board/view.imsil?boardId=BBS_0000050&categoryCode1=A03&dataSid=556&menuCd=DOM_000000202002000000&paging=ok&startPage=2"
+    }
+  },
+  "categoryLabels": {
+    "attraction": "관광명소",
+    "museum": "박물관·전시관",
+    "art-gallery": "미술관",
+    "experience-village": "체험마을",
+    "heritage-village": "전통마을",
+    "heritage": "역사유적",
+    "theme-park": "테마공원",
+    "park": "공원",
+    "aquarium": "아쿠아리움",
+    "performance-hall": "공연장"
+  }
+}

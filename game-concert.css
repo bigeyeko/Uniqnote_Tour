@@ -1,0 +1,234 @@
+/* Seaside / mountain / city performances. The stage artwork fills the frame,
+   with all physical controls and text kept outside the painting. */
+.uq-stage-overlay {
+  --uq-navy:#0e2236; --uq-ink:#11283c; --uq-ivory:#fff9e8; --uq-brass:#f6cc79;
+  --uq-art:var(--concert-art,linear-gradient(#86d9eb 50%,#239db0 51% 71%,#c18855 72%));
+  position:fixed; inset:0; z-index:4000; padding:clamp(8px,2vw,30px);
+  background:#021324b5; backdrop-filter:blur(10px); color:var(--uq-ivory);
+  font-family:var(--font,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif);
+  font-size:16px; line-height:1.45; word-break:keep-all;
+}
+.uq-stage-overlay.uq-biome-city { --uq-art:var(--concert-art-city,var(--concert-art)); }
+.uq-stage-overlay.uq-biome-inland { --uq-art:var(--concert-art-inland,var(--concert-art)); }
+.uq-stage-overlay .uq-stage-shell {
+  position:relative; width:min(1080px,100%); max-width:1080px;
+  max-height:calc(100dvh - clamp(16px,4vw,60px)); isolation:isolate;
+  background:var(--uq-navy); border:1px solid #ecd399;
+  box-shadow:0 18px 77px #0311227a,0 0 0 5px #10243dd9!important;
+  overflow:hidden; scrollbar-width:none;
+  animation:uq-curtain .28s ease-out both;
+}
+@keyframes uq-curtain { from{opacity:0;translate:0 10px} to{opacity:1;translate:none} }
+.uq-stage-overlay .uq-stage-header {
+  position:absolute; left:0; top:0; width:100%; z-index:12;
+  display:flex; align-items:flex-start; flex-wrap:nowrap;
+  padding:clamp(17px,2.3vw,31px); gap:15px;
+  background:linear-gradient(180deg,#001b37a1 0%,#08294c4d 55%,transparent 100%);
+  color:var(--uq-ivory); pointer-events:none;
+}
+.uq-stage-overlay .uq-stage-header>div:first-child {
+  min-width:0; text-shadow:0 1px 3px #0c203aee,0 0 12px #112940cf;
+}
+.uq-stage-overlay .uq-stage-header .uq-stage-eyebrow {
+  font:700 .78rem/1.4 Georgia,serif; letter-spacing:.17em; color:#ffe7ab;
+}
+.uq-stage-overlay .uq-stage-header h2 {
+  font-family:"Iowan Old Style","AppleMyungjo","Noto Serif KR","Batang",serif;
+  margin:5px 0 4px; color:#fffdec; font-size:clamp(25px,2.6vw,39px);
+  letter-spacing:-.045em; font-weight:800; line-height:1.28;
+  max-width:min(55vw,550px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.uq-stage-overlay .uq-stage-header p { color:#fffbed; margin:0; font-size:.91rem; font-weight:550; }
+.uq-stage-overlay .uq-stage-tools { pointer-events:auto; gap:8px; }
+.uq-stage-overlay .uq-stage-tools button {
+  color:var(--uq-ivory); border:1px solid #fff2cc99!important;
+  background:#0a213de3; height:42px; min-width:42px; border-radius:0;
+}
+.uq-stage-overlay .uq-stage-tools button:hover { background:#13344f; }
+.uq-stage-overlay .uq-stage-close { line-height:1; font-weight:400; }
+.uq-stage-overlay .uq-stage-scene {
+  height:clamp(300px,min(55dvh,46vw),525px); width:100%;
+  background-color:#8fd6df; background-image:var(--uq-art);
+  background-repeat:no-repeat; background-position:50% 68%; background-size:cover;
+}
+.uq-stage-overlay .uq-stage-diorama {
+  width:min(690px,100%); height:100%; bottom:0; transform:translateX(-50%);
+}
+.uq-stage-overlay .uq-stage-performer {
+  height:71%; width:40%; bottom:10%; overflow:visible;
+}
+.uq-stage-overlay .uq-stage-performer:before {
+  position:absolute; content:""; height:8%; width:86%; bottom:-2%; left:9%;
+  border-radius:50%; background:#4c29159e; filter:blur(7px); z-index:-1;
+}
+.uq-stage-overlay .uq-stage-standing,
+.uq-stage-overlay .uq-stage-playing-image {
+  width:135%; height:104%; bottom:-4%; max-width:none; object-position:50% 100%;
+  filter:drop-shadow(2px 5px 1px #0918353d);
+}
+.uq-stage-overlay .uq-stage-playing-image { width:149%; height:109%; bottom:-8%; }
+.uq-stage-overlay .uq-stage-keyboard { bottom:10%; }
+.uq-stage-overlay.uq-has-playing.uq-is-stamping .uq-stage-keyboard { opacity:0; }
+.uq-stage-overlay .uq-stage-notes { top:34%; left:36%; width:41%; }
+.uq-stage-overlay .uq-stage-notes i,
+.uq-stage-overlay .uq-stage-sparkles,
+.uq-stage-overlay .uq-stage-sparkles i,
+.uq-stage-overlay .uq-stage-sparkles em,
+.uq-stage-overlay .uq-stage-sparkles b {
+  color:#ffdf87; text-shadow:0 1px 4px #56320d,0 1px 13px #ffcc55;
+}
+.uq-stage-overlay .uq-stage-notes i:nth-child(odd) { color:#fff6d3; }
+.uq-stage-overlay .uq-stage-flag { bottom:20%; left:72%; height:130px; }
+.uq-stage-overlay .uq-stage-flag>i { height:130px; }
+.uq-stage-overlay .uq-stage-flag>span { width:80px; height:66px; color:var(--uq-navy); }
+.uq-stage-overlay .uq-stage-flag img { width:52px; height:52px; }
+.uq-stage-overlay .uq-stage-ground-stamp {
+  bottom:8%; right:14%; width:102px; height:82px;
+  background:#fffcf2; border-color:#1e3040; box-shadow:inset 0 0 0 3px #fff6e6,inset 0 0 0 4px #213449;
+}
+.uq-stage-overlay .uq-stage-ground-stamp img { width:54px; height:46px; }
+.uq-stage-overlay .uq-stage-ground-stamp small { color:#172939; font-size:10px; max-width:84px; }
+.uq-stage-overlay .uq-stage-ground-stamp>b { color:#172939; }
+.uq-stage-overlay .uq-stage-sparkles { left:74%; bottom:29%; }
+/* The flag rises first, with the dated impression landing just afterwards. */
+.uq-stage-overlay.uq-is-stamping .uq-stage-ground-stamp { transition-delay:.22s; }
+.uq-stage-overlay .uq-stage-footer {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:16px clamp(15px,3vw,30px); min-height:80px;
+  border-top:2px solid var(--uq-brass); background:#102840; color:var(--uq-ivory);
+}
+.uq-stage-overlay .uq-stage-actions { display:flex; align-items:center; justify-content:center; gap:12px; max-width:none; }
+.uq-stage-overlay .uq-stage-invite { margin-right:auto; text-align:left; }
+.uq-stage-overlay .uq-stage-visit { font-size:1rem; font-variant-numeric:tabular-nums; color:var(--uq-ivory); }
+.uq-stage-overlay button { transition:filter .12s,background .12s; }
+.uq-stage-overlay :is(.uq-stage-primary,.uq-stage-secondary) {
+  min-height:46px; padding:12px 18px; border-radius:0;
+  font-size:1rem!important; font-weight:700!important; line-height:1.35;
+}
+.uq-stage-overlay .uq-stage-primary {
+  gap:9px; background:linear-gradient(#ffe3a2,#f2c976); color:#192d40;
+  border:1px solid #fcd894!important;
+  box-shadow:inset 0 0 0 3px #ffe9b063,0 3px 0 #a37536;
+}
+.uq-stage-overlay .uq-stage-primary:hover { background:#ffe4a3; border-color:#ffe7ae!important; }
+.uq-stage-overlay .uq-stage-secondary {
+  background:#102840; color:var(--uq-ivory); border:1px solid #c6b88c!important;
+}
+.uq-stage-overlay .uq-stage-secondary:hover { background:#1d3c59; }
+.uq-stage-overlay .uq-stage-link {
+  color:#daeaee; font-size:.91rem!important; font-weight:500; text-decoration-color:#a6b7c5;
+  min-height:34px; text-underline-offset:5px;
+}
+.uq-stage-overlay .uq-stage-link:hover { color:#fff0bf; }
+.uq-stage-overlay :is(button,a):focus-visible { outline:3px solid #fed68b; outline-offset:3px; }
+.uq-stage-overlay :is(.uq-stage-primary,.uq-stage-secondary):active { translate:0 2px; }
+.uq-stage-overlay .uq-stage-reward {
+  position:fixed; inset:0; background:#071f36a6; backdrop-filter:blur(5px); z-index:20; padding:8px;
+}
+.uq-stage-overlay .uq-stage-reward-card {
+  position:relative; color:#1b3549; background:linear-gradient(135deg,#fffef4,#faf1dc);
+  border:1px solid #ad874c; outline:1px solid #d4bc88; outline-offset:-7px;
+  width:min(407px,100%); overflow:auto; scrollbar-width:none; max-height:calc(100dvh - 22px); padding:24px 28px;
+}
+.uq-stage-overlay .uq-stage-reward-card .uq-stage-eyebrow { color:#80612a; font-size:.78rem; font-weight:700; }
+.uq-stage-overlay .uq-stage-reward-card h3 { color:#192e42; }
+.uq-stage-overlay .uq-stage-loot-icon .uq-object-art { color:#152f45; }
+.uq-stage-overlay .uq-stage-loot-icon:before,.uq-stage-overlay .uq-stage-loot-icon:after { color:#b98f46; }
+.uq-stage-overlay .uq-stage-loot-category { color:#775627; background:none; margin:3px 0; border:0; font-size:.88rem; padding:0; }
+.uq-stage-overlay .uq-stage-loot-description { color:#43586b; font-size:1rem!important; }
+.uq-stage-overlay .uq-stage-loot-location,
+.uq-stage-overlay .uq-stage-reward-status,
+.uq-stage-overlay .uq-stage-loot-source { color:#425871; }
+.uq-stage-overlay .uq-stage-reward .uq-stage-primary { background:#142f47; border-color:#142f47!important; color:#fff7e2; box-shadow:none; }
+.uq-stage-overlay .uq-stage-reward .uq-stage-secondary { color:#1b3549; background:transparent; }
+.uq-stage-overlay .uq-stage-reward .uq-stage-secondary:hover { background:#f6e7c7; }
+
+.uq-stage-overlay .uq-stage-shell::-webkit-scrollbar,
+.uq-stage-overlay .uq-stage-reward-card::-webkit-scrollbar { display:none; width:0; height:0; }
+.uq-stage-overlay .uq-reward-visit {
+  display:flex; align-items:center; gap:17px; padding:14px 0;
+  margin:14px auto 0; text-align:left; border-block:1px solid #c4a57480;
+}
+.uq-stage-overlay .uq-reward-seal {
+  flex:0 0 66px; width:66px; height:66px; display:grid; place-items:center;
+  border:1px solid #153248; outline:1px solid #465c6d; outline-offset:-4px;
+  border-radius:50%; transform:rotate(-9deg); color:#132c45;
+}
+.uq-stage-overlay .uq-reward-seal img {
+  width:45px; height:45px; object-fit:contain; mix-blend-mode:multiply;
+}
+.uq-stage-overlay .uq-reward-seal b { font-size:10px; font-weight:750; letter-spacing:-.025em; }
+.uq-stage-overlay.uq-has-logo .uq-reward-seal b { display:none; }
+.uq-stage-overlay .uq-reward-lines { flex:1; min-width:0; font-size:.92rem; letter-spacing:-.02em; color:#405369; font-variant-numeric:tabular-nums; }
+.uq-stage-overlay .uq-stage-loot-location {
+  border:0; margin:0 0 2px; padding:0; color:#142f47;
+  line-height:1.4; font-size:1.06rem!important; font-weight:700; overflow-wrap:anywhere;
+}
+.uq-stage-overlay .uq-stage-reward-status:empty { display:none; }
+.uq-stage-overlay .uq-stage-reward-status { margin-top:7px; }
+.uq-stage-overlay .uq-stage-reward-actions {
+  display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;
+}
+.uq-stage-overlay .uq-stage-reward-actions button { padding-inline:10px; }
+@media(max-width:680px){
+  .uq-stage-overlay { padding:9px; }
+  .uq-stage-overlay .uq-stage-shell { max-height:calc(100dvh - 18px); }
+  .uq-stage-overlay .uq-stage-header { gap:8px; padding:17px 14px; }
+  .uq-stage-overlay .uq-stage-header .uq-stage-eyebrow { font-size:.75rem; }
+  .uq-stage-overlay .uq-stage-header h2 { font-size:23px; max-width:60vw; margin:2px 0; }
+  .uq-stage-overlay .uq-stage-header p { font-size:.81rem; }
+  .uq-stage-overlay .uq-stage-tools { gap:5px; }
+  .uq-stage-overlay .uq-stage-tools button { min-width:40px; height:40px; padding:4px; justify-content:center; }
+  .uq-stage-overlay .uq-stage-tools .uq-stage-sound>span:last-child { display:none; }
+  .uq-stage-overlay .uq-stage-scene { height:min(59dvh,435px); }
+  .uq-stage-overlay .uq-stage-performer { width:49%; height:64%; }
+  .uq-stage-overlay .uq-stage-flag { left:auto; right:5%; bottom:16%; transform-origin:bottom left; scale:.82; }
+  .uq-stage-overlay .uq-stage-ground-stamp { right:4%; bottom:7%; scale:.83; }
+  .uq-stage-overlay .uq-stage-footer { flex-direction:row; gap:6px; padding:12px 10px; min-height:69px; }
+  .uq-stage-overlay .uq-stage-actions { flex-wrap:nowrap; gap:8px; }
+  .uq-stage-overlay .uq-stage-actions>.uq-stage-primary { width:auto; }
+  .uq-stage-overlay .uq-stage-actions button { padding:9px 10px; min-height:42px; font-size:.9rem!important; }
+  .uq-stage-overlay .uq-stage-visit { font-size:.9rem; }
+  .uq-stage-overlay .uq-stage-reward-card { padding:21px; }
+  .uq-stage-overlay .uq-reward-visit { gap:12px; }
+}
+@media(max-width:360px){
+  .uq-stage-overlay .uq-stage-actions { gap:5px; }
+  .uq-stage-overlay .uq-stage-actions button { padding-inline:7px; }
+  .uq-stage-overlay .uq-stage-header h2 { max-width:54vw; }
+  .uq-stage-overlay .uq-stage-flag { right:2%; }
+  .uq-stage-overlay .uq-reward-seal { flex-basis:54px; width:54px; height:54px; }
+  .uq-stage-overlay .uq-reward-seal img { width:36px; height:36px; }
+  .uq-stage-overlay .uq-reward-lines { font-size:.85rem; }
+}
+@media(max-height:620px){
+  .uq-stage-overlay { padding:6px; }
+  .uq-stage-overlay .uq-stage-shell { max-height:calc(100dvh - 12px); }
+  .uq-stage-overlay .uq-stage-header { padding:13px 14px; }
+  .uq-stage-overlay .uq-stage-header h2 { margin:3px 0; font-size:23px; }
+  .uq-stage-overlay .uq-stage-scene { height:min(66dvh,calc(100dvh - 88px)); background-position:50% 76%; }
+  .uq-stage-overlay .uq-stage-footer { min-height:60px; padding:7px 12px; }
+  .uq-stage-overlay .uq-stage-reward-card { padding:16px 21px; }
+  .uq-stage-overlay .uq-stage-loot-icon:has(.uq-object-art),
+  .uq-stage-overlay .uq-stage-loot-icon { width:78px; height:78px; margin:6px auto 4px; }
+  .uq-stage-overlay .uq-stage-reward-card h3 { font-size:1.3rem; margin-bottom:4px; }
+  .uq-stage-overlay .uq-stage-loot-description { font-size:.91rem!important; line-height:1.45!important; }
+  .uq-stage-overlay .uq-reward-visit { margin-top:9px; padding:8px 0; }
+  .uq-stage-overlay .uq-reward-seal { width:54px; flex-basis:54px; height:54px; }
+  .uq-stage-overlay .uq-reward-seal img { width:36px; height:36px; }
+  .uq-stage-overlay .uq-stage-reward-actions { margin-top:9px; }
+  .uq-stage-overlay .uq-stage-reward-actions button { min-height:40px; padding-block:7px; }
+}
+@media(max-height:460px){
+  .uq-stage-overlay .uq-stage-header p { display:none; }
+  .uq-stage-overlay .uq-stage-header h2 { max-width:32vw; font-size:20px; }
+  .uq-stage-overlay .uq-stage-keyboard { scale:.67; transform-origin:center bottom; left:50%; translate:-16% 0; }
+  .uq-stage-overlay .uq-stage-diorama { width:min(510px,100%); }
+  .uq-stage-overlay .uq-stage-flag { scale:.65; bottom:7%; }
+  .uq-stage-overlay .uq-stage-ground-stamp { bottom:0; scale:.7; }
+  .uq-stage-overlay .uq-stage-loot-description { display:none; }
+  .uq-stage-overlay .uq-stage-reward-card .uq-stage-eyebrow { display:none; }
+  .uq-stage-overlay .uq-stage-loot-icon:has(.uq-object-art),
+  .uq-stage-overlay .uq-stage-loot-icon { width:56px; height:56px; margin:2px auto; }
+  .uq-stage-overlay .uq-stage-loot-category { display:none; }
+}

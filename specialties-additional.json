@@ -1,0 +1,262 @@
+[
+  {
+    "id": "loot-gyeongbuk-gyeongju-cherry",
+    "name": "경주 체리",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 경주시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47130"
+    ],
+    "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+    "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+    "shortDescription": "경주시의 대표 농특산물로 소개된 체리를 담은 수집 카드입니다.",
+    "icon": "🍒",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "gyeongbuk-representative-specialties",
+    "sourceArea": "경주시",
+    "sourceCommodity": "체리",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-gyeongbuk-gumi-melon",
+    "name": "구미 멜론",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 구미시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47190"
+    ],
+    "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+    "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+    "shortDescription": "구미시의 대표 농특산물로 소개된 멜론를 담은 수집 카드입니다.",
+    "icon": "🍈",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "gyeongbuk-representative-specialties",
+    "sourceArea": "구미시",
+    "sourceCommodity": "멜론",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-gyeongbuk-yeongju-punggi-rayon",
+    "name": "영주 풍기인견",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 영주시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "craft",
+    "adminCodes": [
+      "47210"
+    ],
+    "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+    "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+    "shortDescription": "영주시의 대표 농특산물로 소개된 풍기인견를 담은 수집 카드입니다.",
+    "icon": "🧵",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "gyeongbuk-representative-specialties",
+    "sourceArea": "영주시",
+    "sourceCommodity": "풍기인견",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-gyeongbuk-sangju-driedpersimmon",
+    "name": "상주 곶감",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 상주시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47250"
+    ],
+    "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+    "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+    "shortDescription": "상주시의 대표 농특산물로 소개된 곶감를 담은 수집 카드입니다.",
+    "icon": "🍊",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "gyeongbuk-representative-specialties",
+    "sourceArea": "상주시",
+    "sourceCommodity": "곶감",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-gyeongbuk-mungyeong-omija",
+    "name": "문경 오미자",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 문경시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47280"
+    ],
+    "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+    "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+    "shortDescription": "문경시의 대표 농특산물로 소개된 오미자를 담은 수집 카드입니다.",
+    "icon": "🫐",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "gyeongbuk-representative-specialties",
+    "sourceArea": "문경시",
+    "sourceCommodity": "오미자",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-gyeongbuk-gyeongsan-jujube",
+    "name": "경산 대추",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 경산시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47290"
+    ],
+    "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+    "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+    "shortDescription": "경산시의 대표 농특산물로 소개된 대추를 담은 수집 카드입니다.",
+    "icon": "🌰",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "gyeongbuk-representative-specialties",
+    "sourceArea": "경산시",
+    "sourceCommodity": "대추",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-gyeongbuk-yeongdeok-peach",
+    "name": "영덕 복숭아",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 영덕군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47770"
+    ],
+    "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+    "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+    "shortDescription": "영덕군의 대표 농특산물로 소개된 복숭아를 담은 수집 카드입니다.",
+    "icon": "🍑",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "gyeongbuk-representative-specialties",
+    "sourceArea": "영덕군",
+    "sourceCommodity": "복숭아",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-gyeongbuk-chilgok-honey",
+    "name": "칠곡 꿀",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 칠곡군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "47850"
+    ],
+    "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+    "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+    "shortDescription": "칠곡군의 대표 농특산물로 소개된 꿀를 담은 수집 카드입니다.",
+    "icon": "🍯",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "gyeongbuk-representative-specialties",
+    "sourceArea": "칠곡군",
+    "sourceCommodity": "꿀",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-gyeongbuk-bonghwa-pinemushroom",
+    "name": "봉화 송이버섯",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 봉화군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "47920"
+    ],
+    "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+    "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+    "shortDescription": "봉화군의 대표 농특산물로 소개된 송이버섯를 담은 수집 카드입니다.",
+    "icon": "🍄",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "gyeongbuk-representative-specialties",
+    "sourceArea": "봉화군",
+    "sourceCommodity": "송이버섯",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-gyeongbuk-uljin-mountainginseng",
+    "name": "울진 산양삼",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 울진군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "47930"
+    ],
+    "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+    "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+    "shortDescription": "울진군의 대표 농특산물로 소개된 산양삼를 담은 수집 카드입니다.",
+    "icon": "🌱",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "gyeongbuk-representative-specialties",
+    "sourceArea": "울진군",
+    "sourceCommodity": "산양삼",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  }
+]

@@ -1,0 +1,3778 @@
+{
+  "dataset": "대한민국 전국 시·군·구 게임 지도 거점",
+  "requestedReferenceDate": "2026-12-15",
+  "sourceSnapshotDate": "2026-11-25",
+  "sourceSnapshotDateBasis": "행정표준코드관리시스템 전체자료 ZIP 내부 파일 수정 시각 2026-11-25 09:17:16. 배포 파일의 시점이며 12월15일 현재의 법률상 변동을 별도로 완전성 보증하는 날짜가 아님.",
+  "officialRecords": 269,
+  "autonomousMunicipalities": 227,
+  "nonAutonomousDistricts": 39,
+  "jejuAdministrativeCities": 2,
+  "sejongSingleTierCity": 1,
+  "currentProvinceCount": 16,
+  "travelRegionCount": 17,
+  "travelRegionPolicy": "현행 광역명은 16개. 게임 탐색용 17개 여행권역은 유지하며 전남광주통합특별시의 동구·서구·남구·북구·광산구는 광주, 나머지 22개 시군은 전남 여행권역으로 묶는다. 여행권역은 현행 광역자치단체 수와 다르다.",
+  "scope": "MOIS 법정동 코드 전체자료 중 존재 상태이며 10자리 코드의 뒤 5자리가 00000인 항목에서 순수 시도 코드(뒤 8자리 0)를 제외한 전수. 세종36110은 별도의 기초자치단체가 아닌 단층 특별자치시 항목으로 구분. 일반구39개는 부모시를 중복 집계하지 않도록 별도유형.",
+  "types": {
+    "autonomous_district": 70,
+    "city": 75,
+    "county": 82,
+    "single_tier_city": 1,
+    "non_autonomous_district": 39,
+    "administrative_city": 2
+  },
+  "provinceCounts": [
+    {
+      "province": "서울특별시",
+      "totalMapEntries": 25,
+      "autonomousMunicipalities": 25,
+      "city": 0,
+      "county": 0,
+      "autonomousDistrict": 25,
+      "nonAutonomousDistrict": 0,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "전남광주통합특별시",
+      "totalMapEntries": 27,
+      "autonomousMunicipalities": 27,
+      "city": 5,
+      "county": 17,
+      "autonomousDistrict": 5,
+      "nonAutonomousDistrict": 0,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "부산광역시",
+      "totalMapEntries": 16,
+      "autonomousMunicipalities": 16,
+      "city": 0,
+      "county": 1,
+      "autonomousDistrict": 15,
+      "nonAutonomousDistrict": 0,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "대구광역시",
+      "totalMapEntries": 9,
+      "autonomousMunicipalities": 9,
+      "city": 0,
+      "county": 2,
+      "autonomousDistrict": 7,
+      "nonAutonomousDistrict": 0,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "인천광역시",
+      "totalMapEntries": 11,
+      "autonomousMunicipalities": 11,
+      "city": 0,
+      "county": 2,
+      "autonomousDistrict": 9,
+      "nonAutonomousDistrict": 0,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "대전광역시",
+      "totalMapEntries": 5,
+      "autonomousMunicipalities": 5,
+      "city": 0,
+      "county": 0,
+      "autonomousDistrict": 5,
+      "nonAutonomousDistrict": 0,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "울산광역시",
+      "totalMapEntries": 5,
+      "autonomousMunicipalities": 5,
+      "city": 0,
+      "county": 1,
+      "autonomousDistrict": 4,
+      "nonAutonomousDistrict": 0,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "세종특별자치시",
+      "totalMapEntries": 1,
+      "autonomousMunicipalities": 0,
+      "city": 0,
+      "county": 0,
+      "autonomousDistrict": 0,
+      "nonAutonomousDistrict": 0,
+      "administrativeCity": 0,
+      "singleTierCity": 1
+    },
+    {
+      "province": "경기도",
+      "totalMapEntries": 55,
+      "autonomousMunicipalities": 31,
+      "city": 28,
+      "county": 3,
+      "autonomousDistrict": 0,
+      "nonAutonomousDistrict": 24,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "충청북도",
+      "totalMapEntries": 15,
+      "autonomousMunicipalities": 11,
+      "city": 3,
+      "county": 8,
+      "autonomousDistrict": 0,
+      "nonAutonomousDistrict": 4,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "충청남도",
+      "totalMapEntries": 17,
+      "autonomousMunicipalities": 15,
+      "city": 8,
+      "county": 7,
+      "autonomousDistrict": 0,
+      "nonAutonomousDistrict": 2,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "경상북도",
+      "totalMapEntries": 24,
+      "autonomousMunicipalities": 22,
+      "city": 10,
+      "county": 12,
+      "autonomousDistrict": 0,
+      "nonAutonomousDistrict": 2,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "경상남도",
+      "totalMapEntries": 23,
+      "autonomousMunicipalities": 18,
+      "city": 8,
+      "county": 10,
+      "autonomousDistrict": 0,
+      "nonAutonomousDistrict": 5,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "제주특별자치도",
+      "totalMapEntries": 2,
+      "autonomousMunicipalities": 0,
+      "city": 0,
+      "county": 0,
+      "autonomousDistrict": 0,
+      "nonAutonomousDistrict": 0,
+      "administrativeCity": 2,
+      "singleTierCity": 0
+    },
+    {
+      "province": "강원특별자치도",
+      "totalMapEntries": 18,
+      "autonomousMunicipalities": 18,
+      "city": 7,
+      "county": 11,
+      "autonomousDistrict": 0,
+      "nonAutonomousDistrict": 0,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    },
+    {
+      "province": "전북특별자치도",
+      "totalMapEntries": 16,
+      "autonomousMunicipalities": 14,
+      "city": 6,
+      "county": 8,
+      "autonomousDistrict": 0,
+      "nonAutonomousDistrict": 2,
+      "administrativeCity": 0,
+      "singleTierCity": 0
+    }
+  ],
+  "travelRegionCounts": {
+    "서울": 25,
+    "전남": 22,
+    "광주": 5,
+    "부산": 16,
+    "대구": 9,
+    "인천": 11,
+    "대전": 5,
+    "울산": 5,
+    "세종": 1,
+    "경기": 55,
+    "충북": 15,
+    "충남": 17,
+    "경북": 24,
+    "경남": 23,
+    "제주": 2,
+    "강원": 18,
+    "전북": 16
+  },
+  "coordinateCount": 269,
+  "unconfirmedCoordinates": [],
+  "boundaryCount": 269,
+  "boundaryUnmatched": [],
+  "boundaryNote": "지도 경계와 좌표 보조는 OSM 공개자료로, 행정안전부 공식 경계 확정자료가 아니다. 경계는 약0.00035도 허용오차로 단순화되었다. 공식 명단·이름·코드는 MOIS 자료만을 기준으로 한다.",
+  "sources": [
+    {
+      "role": "official-list",
+      "name": "행정안전부 행정표준코드관리시스템 법정동 코드 전체자료",
+      "url": "https://www.code.go.kr/stdcode/regCodeL.do",
+      "downloadUrl": "https://www.code.go.kr/etc/codeFullDown.do",
+      "downloadMethod": "POST codeseId=법정동코드",
+      "localArchive": "research/national-admin-code-download.bin",
+      "archiveSHA256": "cfa86808d3abea2244cd6d566374149b34ea3ec69abd810fd7ee9f9e0c3a2d85",
+      "activeSourceRows": 20560,
+      "allSourceRows": 53403
+    },
+    {
+      "role": "boundary-and-coordinate-reference",
+      "name": "OpenStreetMap contributors / Geofabrik South Korea",
+      "url": "https://download.geofabrik.de/asia/south-korea.html",
+      "localFile": "research/south-korea.osm.pbf",
+      "license": "ODbL",
+      "copyrightUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "role": "coordinate-reference",
+      "name": "GeoNames South Korea",
+      "url": "https://download.geonames.org/export/dump/KR.zip",
+      "localFile": "research/islands_raw/KR.txt",
+      "license": "CC BY 4.0"
+    },
+    {
+      "role": "land-geometry-reference",
+      "name": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license": "Public domain"
+    }
+  ],
+  "importantChanges": {
+    "jeonnamGwangju": "법정코드12 전남광주통합특별시27개. 옛29광주·46전남은 폐지상태.",
+    "incheon": "11개(2군9구); 제물포28125·영종28155·서해28275·검단28290 포함. 옛중구/동구/서구 항목은 현존명단에서 제외.",
+    "gunwi": "27720 대구광역시 군위군.",
+    "hwaseong": "41590 화성시의 일반구 만세41591·효행41593·병점41595·동탄41597 포함.",
+    "bucheon": "원미41192·소사41194·오정41196 포함.",
+    "jeju": "제주시50110·서귀포시50130은 행정시.",
+    "sejong": "36110 세종특별자치시만 포함. 기초자치단체로 세지 않음."
+  },
+  "validation": {
+    "allOfficialCodesIncluded": true,
+    "missingOfficialCodes": [],
+    "unexpectedCodes": [],
+    "uniqueIds": 269,
+    "parentsResolve": true,
+    "allCoordinatesWithinKoreaBounds": true,
+    "allConfirmedCoordinatesWithinMatchedOsmArea": true,
+    "recordsByAdminCode": {
+      "11110": {
+        "name": "서울특별시 종로구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11140": {
+        "name": "서울특별시 중구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11170": {
+        "name": "서울특별시 용산구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11200": {
+        "name": "서울특별시 성동구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11215": {
+        "name": "서울특별시 광진구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11230": {
+        "name": "서울특별시 동대문구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11260": {
+        "name": "서울특별시 중랑구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11290": {
+        "name": "서울특별시 성북구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11305": {
+        "name": "서울특별시 강북구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11320": {
+        "name": "서울특별시 도봉구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11350": {
+        "name": "서울특별시 노원구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11380": {
+        "name": "서울특별시 은평구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11410": {
+        "name": "서울특별시 서대문구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11440": {
+        "name": "서울특별시 마포구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11470": {
+        "name": "서울특별시 양천구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11500": {
+        "name": "서울특별시 강서구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11530": {
+        "name": "서울특별시 구로구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11545": {
+        "name": "서울특별시 금천구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11560": {
+        "name": "서울특별시 영등포구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11590": {
+        "name": "서울특별시 동작구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11620": {
+        "name": "서울특별시 관악구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11650": {
+        "name": "서울특별시 서초구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11680": {
+        "name": "서울특별시 강남구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11710": {
+        "name": "서울특별시 송파구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "11740": {
+        "name": "서울특별시 강동구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "12110": {
+        "name": "전남광주통합특별시 목포시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "12130": {
+        "name": "전남광주통합특별시 여수시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "12150": {
+        "name": "전남광주통합특별시 순천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "12170": {
+        "name": "전남광주통합특별시 나주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "12190": {
+        "name": "전남광주통합특별시 광양시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "12210": {
+        "name": "전남광주통합특별시 동구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "12240": {
+        "name": "전남광주통합특별시 서구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "12270": {
+        "name": "전남광주통합특별시 남구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "12300": {
+        "name": "전남광주통합특별시 북구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "12330": {
+        "name": "전남광주통합특별시 광산구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "12710": {
+        "name": "전남광주통합특별시 담양군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12720": {
+        "name": "전남광주통합특별시 곡성군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12730": {
+        "name": "전남광주통합특별시 구례군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12740": {
+        "name": "전남광주통합특별시 고흥군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12750": {
+        "name": "전남광주통합특별시 보성군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12760": {
+        "name": "전남광주통합특별시 화순군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12770": {
+        "name": "전남광주통합특별시 장흥군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12780": {
+        "name": "전남광주통합특별시 강진군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12790": {
+        "name": "전남광주통합특별시 해남군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12800": {
+        "name": "전남광주통합특별시 영암군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12810": {
+        "name": "전남광주통합특별시 무안군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12820": {
+        "name": "전남광주통합특별시 함평군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12830": {
+        "name": "전남광주통합특별시 영광군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12840": {
+        "name": "전남광주통합특별시 장성군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12850": {
+        "name": "전남광주통합특별시 완도군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12860": {
+        "name": "전남광주통합특별시 진도군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "12870": {
+        "name": "전남광주통합특별시 신안군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "26110": {
+        "name": "부산광역시 중구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26140": {
+        "name": "부산광역시 서구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26170": {
+        "name": "부산광역시 동구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26200": {
+        "name": "부산광역시 영도구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26230": {
+        "name": "부산광역시 부산진구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26260": {
+        "name": "부산광역시 동래구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26290": {
+        "name": "부산광역시 남구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26320": {
+        "name": "부산광역시 북구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26350": {
+        "name": "부산광역시 해운대구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26380": {
+        "name": "부산광역시 사하구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26410": {
+        "name": "부산광역시 금정구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26440": {
+        "name": "부산광역시 강서구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26470": {
+        "name": "부산광역시 연제구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26500": {
+        "name": "부산광역시 수영구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26530": {
+        "name": "부산광역시 사상구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "26710": {
+        "name": "부산광역시 기장군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "27110": {
+        "name": "대구광역시 중구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "27140": {
+        "name": "대구광역시 동구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "27170": {
+        "name": "대구광역시 서구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "27200": {
+        "name": "대구광역시 남구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "27230": {
+        "name": "대구광역시 북구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "27260": {
+        "name": "대구광역시 수성구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "27290": {
+        "name": "대구광역시 달서구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "27710": {
+        "name": "대구광역시 달성군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "27720": {
+        "name": "대구광역시 군위군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "28125": {
+        "name": "인천광역시 제물포구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "28155": {
+        "name": "인천광역시 영종구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "28177": {
+        "name": "인천광역시 미추홀구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "28185": {
+        "name": "인천광역시 연수구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "28200": {
+        "name": "인천광역시 남동구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "28237": {
+        "name": "인천광역시 부평구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "28245": {
+        "name": "인천광역시 계양구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "28275": {
+        "name": "인천광역시 서해구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "28290": {
+        "name": "인천광역시 검단구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "28710": {
+        "name": "인천광역시 강화군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "28720": {
+        "name": "인천광역시 옹진군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "30110": {
+        "name": "대전광역시 동구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "30140": {
+        "name": "대전광역시 중구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "30170": {
+        "name": "대전광역시 서구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "30200": {
+        "name": "대전광역시 유성구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "30230": {
+        "name": "대전광역시 대덕구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "31110": {
+        "name": "울산광역시 중구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "31140": {
+        "name": "울산광역시 남구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "31170": {
+        "name": "울산광역시 동구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "31200": {
+        "name": "울산광역시 북구",
+        "type": "autonomous_district",
+        "parentAdminCode": null
+      },
+      "31710": {
+        "name": "울산광역시 울주군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "36110": {
+        "name": "세종특별자치시",
+        "type": "single_tier_city",
+        "parentAdminCode": null
+      },
+      "41110": {
+        "name": "경기도 수원시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41111": {
+        "name": "경기도 수원시 장안구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41110"
+      },
+      "41113": {
+        "name": "경기도 수원시 권선구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41110"
+      },
+      "41115": {
+        "name": "경기도 수원시 팔달구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41110"
+      },
+      "41117": {
+        "name": "경기도 수원시 영통구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41110"
+      },
+      "41130": {
+        "name": "경기도 성남시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41131": {
+        "name": "경기도 성남시 수정구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41130"
+      },
+      "41133": {
+        "name": "경기도 성남시 중원구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41130"
+      },
+      "41135": {
+        "name": "경기도 성남시 분당구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41130"
+      },
+      "41150": {
+        "name": "경기도 의정부시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41170": {
+        "name": "경기도 안양시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41171": {
+        "name": "경기도 안양시 만안구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41170"
+      },
+      "41173": {
+        "name": "경기도 안양시 동안구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41170"
+      },
+      "41190": {
+        "name": "경기도 부천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41192": {
+        "name": "경기도 부천시 원미구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41190"
+      },
+      "41194": {
+        "name": "경기도 부천시 소사구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41190"
+      },
+      "41196": {
+        "name": "경기도 부천시 오정구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41190"
+      },
+      "41210": {
+        "name": "경기도 광명시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41220": {
+        "name": "경기도 평택시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41250": {
+        "name": "경기도 동두천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41270": {
+        "name": "경기도 안산시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41271": {
+        "name": "경기도 안산시 상록구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41270"
+      },
+      "41273": {
+        "name": "경기도 안산시 단원구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41270"
+      },
+      "41280": {
+        "name": "경기도 고양시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41281": {
+        "name": "경기도 고양시 덕양구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41280"
+      },
+      "41285": {
+        "name": "경기도 고양시 일산동구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41280"
+      },
+      "41287": {
+        "name": "경기도 고양시 일산서구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41280"
+      },
+      "41290": {
+        "name": "경기도 과천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41310": {
+        "name": "경기도 구리시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41360": {
+        "name": "경기도 남양주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41370": {
+        "name": "경기도 오산시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41390": {
+        "name": "경기도 시흥시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41410": {
+        "name": "경기도 군포시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41430": {
+        "name": "경기도 의왕시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41450": {
+        "name": "경기도 하남시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41460": {
+        "name": "경기도 용인시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41461": {
+        "name": "경기도 용인시 처인구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41460"
+      },
+      "41463": {
+        "name": "경기도 용인시 기흥구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41460"
+      },
+      "41465": {
+        "name": "경기도 용인시 수지구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41460"
+      },
+      "41480": {
+        "name": "경기도 파주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41500": {
+        "name": "경기도 이천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41550": {
+        "name": "경기도 안성시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41570": {
+        "name": "경기도 김포시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41590": {
+        "name": "경기도 화성시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41591": {
+        "name": "경기도 화성시 만세구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41590"
+      },
+      "41593": {
+        "name": "경기도 화성시 효행구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41590"
+      },
+      "41595": {
+        "name": "경기도 화성시 병점구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41590"
+      },
+      "41597": {
+        "name": "경기도 화성시 동탄구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "41590"
+      },
+      "41610": {
+        "name": "경기도 광주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41630": {
+        "name": "경기도 양주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41650": {
+        "name": "경기도 포천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41670": {
+        "name": "경기도 여주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "41800": {
+        "name": "경기도 연천군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "41820": {
+        "name": "경기도 가평군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "41830": {
+        "name": "경기도 양평군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "43110": {
+        "name": "충청북도 청주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "43111": {
+        "name": "충청북도 청주시 상당구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "43110"
+      },
+      "43112": {
+        "name": "충청북도 청주시 서원구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "43110"
+      },
+      "43113": {
+        "name": "충청북도 청주시 흥덕구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "43110"
+      },
+      "43114": {
+        "name": "충청북도 청주시 청원구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "43110"
+      },
+      "43130": {
+        "name": "충청북도 충주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "43150": {
+        "name": "충청북도 제천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "43720": {
+        "name": "충청북도 보은군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "43730": {
+        "name": "충청북도 옥천군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "43740": {
+        "name": "충청북도 영동군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "43745": {
+        "name": "충청북도 증평군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "43750": {
+        "name": "충청북도 진천군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "43760": {
+        "name": "충청북도 괴산군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "43770": {
+        "name": "충청북도 음성군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "43800": {
+        "name": "충청북도 단양군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "44130": {
+        "name": "충청남도 천안시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "44131": {
+        "name": "충청남도 천안시 동남구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "44130"
+      },
+      "44133": {
+        "name": "충청남도 천안시 서북구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "44130"
+      },
+      "44150": {
+        "name": "충청남도 공주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "44180": {
+        "name": "충청남도 보령시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "44200": {
+        "name": "충청남도 아산시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "44210": {
+        "name": "충청남도 서산시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "44230": {
+        "name": "충청남도 논산시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "44250": {
+        "name": "충청남도 계룡시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "44270": {
+        "name": "충청남도 당진시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "44710": {
+        "name": "충청남도 금산군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "44760": {
+        "name": "충청남도 부여군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "44770": {
+        "name": "충청남도 서천군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "44790": {
+        "name": "충청남도 청양군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "44800": {
+        "name": "충청남도 홍성군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "44810": {
+        "name": "충청남도 예산군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "44825": {
+        "name": "충청남도 태안군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47110": {
+        "name": "경상북도 포항시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "47111": {
+        "name": "경상북도 포항시 남구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "47110"
+      },
+      "47113": {
+        "name": "경상북도 포항시 북구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "47110"
+      },
+      "47130": {
+        "name": "경상북도 경주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "47150": {
+        "name": "경상북도 김천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "47170": {
+        "name": "경상북도 안동시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "47190": {
+        "name": "경상북도 구미시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "47210": {
+        "name": "경상북도 영주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "47230": {
+        "name": "경상북도 영천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "47250": {
+        "name": "경상북도 상주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "47280": {
+        "name": "경상북도 문경시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "47290": {
+        "name": "경상북도 경산시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "47730": {
+        "name": "경상북도 의성군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47750": {
+        "name": "경상북도 청송군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47760": {
+        "name": "경상북도 영양군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47770": {
+        "name": "경상북도 영덕군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47820": {
+        "name": "경상북도 청도군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47830": {
+        "name": "경상북도 고령군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47840": {
+        "name": "경상북도 성주군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47850": {
+        "name": "경상북도 칠곡군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47900": {
+        "name": "경상북도 예천군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47920": {
+        "name": "경상북도 봉화군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47930": {
+        "name": "경상북도 울진군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "47940": {
+        "name": "경상북도 울릉군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "48120": {
+        "name": "경상남도 창원시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "48121": {
+        "name": "경상남도 창원시 의창구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "48120"
+      },
+      "48123": {
+        "name": "경상남도 창원시 성산구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "48120"
+      },
+      "48125": {
+        "name": "경상남도 창원시 마산합포구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "48120"
+      },
+      "48127": {
+        "name": "경상남도 창원시 마산회원구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "48120"
+      },
+      "48129": {
+        "name": "경상남도 창원시 진해구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "48120"
+      },
+      "48170": {
+        "name": "경상남도 진주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "48220": {
+        "name": "경상남도 통영시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "48240": {
+        "name": "경상남도 사천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "48250": {
+        "name": "경상남도 김해시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "48270": {
+        "name": "경상남도 밀양시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "48310": {
+        "name": "경상남도 거제시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "48330": {
+        "name": "경상남도 양산시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "48720": {
+        "name": "경상남도 의령군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "48730": {
+        "name": "경상남도 함안군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "48740": {
+        "name": "경상남도 창녕군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "48820": {
+        "name": "경상남도 고성군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "48840": {
+        "name": "경상남도 남해군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "48850": {
+        "name": "경상남도 하동군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "48860": {
+        "name": "경상남도 산청군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "48870": {
+        "name": "경상남도 함양군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "48880": {
+        "name": "경상남도 거창군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "48890": {
+        "name": "경상남도 합천군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "50110": {
+        "name": "제주특별자치도 제주시",
+        "type": "administrative_city",
+        "parentAdminCode": null
+      },
+      "50130": {
+        "name": "제주특별자치도 서귀포시",
+        "type": "administrative_city",
+        "parentAdminCode": null
+      },
+      "51110": {
+        "name": "강원특별자치도 춘천시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "51130": {
+        "name": "강원특별자치도 원주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "51150": {
+        "name": "강원특별자치도 강릉시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "51170": {
+        "name": "강원특별자치도 동해시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "51190": {
+        "name": "강원특별자치도 태백시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "51210": {
+        "name": "강원특별자치도 속초시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "51230": {
+        "name": "강원특별자치도 삼척시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "51720": {
+        "name": "강원특별자치도 홍천군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "51730": {
+        "name": "강원특별자치도 횡성군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "51750": {
+        "name": "강원특별자치도 영월군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "51760": {
+        "name": "강원특별자치도 평창군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "51770": {
+        "name": "강원특별자치도 정선군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "51780": {
+        "name": "강원특별자치도 철원군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "51790": {
+        "name": "강원특별자치도 화천군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "51800": {
+        "name": "강원특별자치도 양구군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "51810": {
+        "name": "강원특별자치도 인제군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "51820": {
+        "name": "강원특별자치도 고성군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "51830": {
+        "name": "강원특별자치도 양양군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "52110": {
+        "name": "전북특별자치도 전주시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "52111": {
+        "name": "전북특별자치도 전주시 완산구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "52110"
+      },
+      "52113": {
+        "name": "전북특별자치도 전주시 덕진구",
+        "type": "non_autonomous_district",
+        "parentAdminCode": "52110"
+      },
+      "52130": {
+        "name": "전북특별자치도 군산시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "52140": {
+        "name": "전북특별자치도 익산시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "52180": {
+        "name": "전북특별자치도 정읍시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "52190": {
+        "name": "전북특별자치도 남원시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "52210": {
+        "name": "전북특별자치도 김제시",
+        "type": "city",
+        "parentAdminCode": null
+      },
+      "52710": {
+        "name": "전북특별자치도 완주군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "52720": {
+        "name": "전북특별자치도 진안군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "52730": {
+        "name": "전북특별자치도 무주군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "52740": {
+        "name": "전북특별자치도 장수군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "52750": {
+        "name": "전북특별자치도 임실군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "52770": {
+        "name": "전북특별자치도 순창군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "52790": {
+        "name": "전북특별자치도 고창군",
+        "type": "county",
+        "parentAdminCode": null
+      },
+      "52800": {
+        "name": "전북특별자치도 부안군",
+        "type": "county",
+        "parentAdminCode": null
+      }
+    }
+  },
+  "coordinateAudit": [
+    {
+      "adminCode": "11110",
+      "name": "서울특별시 종로구",
+      "boundaryOsmId": "osm-relation-2419946",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845581",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11140",
+      "name": "서울특별시 중구",
+      "boundaryOsmId": "osm-relation-2419947",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845068",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11170",
+      "name": "서울특별시 용산구",
+      "boundaryOsmId": "osm-relation-2419955",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832311",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11200",
+      "name": "서울특별시 성동구",
+      "boundaryOsmId": "osm-relation-2419953",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8349528",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11215",
+      "name": "서울특별시 광진구",
+      "boundaryOsmId": "osm-relation-2419945",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8349529",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11230",
+      "name": "서울특별시 동대문구",
+      "boundaryOsmId": "osm-relation-2419941",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834328",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11260",
+      "name": "서울특별시 중랑구",
+      "boundaryOsmId": "osm-relation-2419948",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8349530",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11290",
+      "name": "서울특별시 성북구",
+      "boundaryOsmId": "osm-relation-2419952",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8349532",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11305",
+      "name": "서울특별시 강북구",
+      "boundaryOsmId": "osm-relation-2419943",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1836339",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11320",
+      "name": "서울특별시 도봉구",
+      "boundaryOsmId": "osm-relation-2419940",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834758",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11350",
+      "name": "서울특별시 노원구",
+      "boundaryOsmId": "osm-relation-2419950",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8349531",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11380",
+      "name": "서울특별시 은평구",
+      "boundaryOsmId": "osm-relation-2419942",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1833594",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11410",
+      "name": "서울특별시 서대문구",
+      "boundaryOsmId": "osm-relation-2419951",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1836701",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11440",
+      "name": "서울특별시 마포구",
+      "boundaryOsmId": "osm-relation-2419949",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1841277",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11470",
+      "name": "서울특별시 양천구",
+      "boundaryOsmId": "osm-relation-2414780",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8349533",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11500",
+      "name": "서울특별시 강서구",
+      "boundaryOsmId": "osm-relation-2414775",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1843128",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11530",
+      "name": "서울특별시 구로구",
+      "boundaryOsmId": "osm-relation-2414777",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1841986",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11545",
+      "name": "서울특별시 금천구",
+      "boundaryOsmId": "osm-relation-2414776",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8349534",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11560",
+      "name": "서울특별시 영등포구",
+      "boundaryOsmId": "osm-relation-2414781",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832536",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11590",
+      "name": "서울특별시 동작구",
+      "boundaryOsmId": "osm-relation-2414774",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834245",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11620",
+      "name": "서울특별시 관악구",
+      "boundaryOsmId": "osm-relation-2414778",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1841893",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11650",
+      "name": "서울특별시 서초구",
+      "boundaryOsmId": "osm-relation-2414779",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8349535",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11680",
+      "name": "서울특별시 강남구",
+      "boundaryOsmId": "osm-relation-2410520",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1843140",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11710",
+      "name": "서울특별시 송파구",
+      "boundaryOsmId": "osm-relation-2419954",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8349536",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "11740",
+      "name": "서울특별시 강동구",
+      "boundaryOsmId": "osm-relation-2419944",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1836279",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12110",
+      "name": "전남광주통합특별시 목포시",
+      "boundaryOsmId": "osm-relation-7812645",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1841063",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12130",
+      "name": "전남광주통합특별시 여수시",
+      "boundaryOsmId": "osm-relation-7689289",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832757",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12150",
+      "name": "전남광주통합특별시 순천시",
+      "boundaryOsmId": "osm-relation-7680384",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1835646",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12170",
+      "name": "전남광주통합특별시 나주시",
+      "boundaryOsmId": "osm-relation-7624183",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1840535",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12190",
+      "name": "전남광주통합특별시 광양시",
+      "boundaryOsmId": "osm-relation-7680385",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1841773",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12210",
+      "name": "전남광주통합특별시 동구",
+      "boundaryOsmId": "osm-relation-4162635",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8462137",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12240",
+      "name": "전남광주통합특별시 서구",
+      "boundaryOsmId": "osm-relation-7348759",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8462134",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12270",
+      "name": "전남광주통합특별시 남구",
+      "boundaryOsmId": "osm-relation-7348741",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8462135",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12300",
+      "name": "전남광주통합특별시 북구",
+      "boundaryOsmId": "osm-relation-7348583",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8462136",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12330",
+      "name": "전남광주통합특별시 광산구",
+      "boundaryOsmId": "osm-relation-7348758",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1841791",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12710",
+      "name": "전남광주통합특별시 담양군",
+      "boundaryOsmId": "osm-relation-7680388",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834945",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12720",
+      "name": "전남광주통합특별시 곡성군",
+      "boundaryOsmId": "osm-relation-7680387",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842714",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12730",
+      "name": "전남광주통합특별시 구례군",
+      "boundaryOsmId": "osm-relation-7680386",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1841975",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12740",
+      "name": "전남광주통합특별시 고흥군",
+      "boundaryOsmId": "osm-relation-7689290",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842780",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12750",
+      "name": "전남광주통합특별시 보성군",
+      "boundaryOsmId": "osm-relation-7689291",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1838737",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12760",
+      "name": "전남광주통합특별시 화순군",
+      "boundaryOsmId": "osm-relation-7684734",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1843839",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12770",
+      "name": "전남광주통합특별시 장흥군",
+      "boundaryOsmId": "osm-relation-7689294",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846543",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12780",
+      "name": "전남광주통합특별시 강진군",
+      "boundaryOsmId": "osm-relation-7689295",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1843154",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12790",
+      "name": "전남광주통합특별시 해남군",
+      "boundaryOsmId": "osm-relation-7689296",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1844751",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12800",
+      "name": "전남광주통합특별시 영암군",
+      "boundaryOsmId": "osm-relation-7684733",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/11762608",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12810",
+      "name": "전남광주통합특별시 무안군",
+      "boundaryOsmId": "osm-relation-7624184",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1840979",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12820",
+      "name": "전남광주통합특별시 함평군",
+      "boundaryOsmId": "osm-relation-7624185",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1844537",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12830",
+      "name": "전남광주통합특별시 영광군",
+      "boundaryOsmId": "osm-relation-7624187",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832500",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12840",
+      "name": "전남광주통합특별시 장성군",
+      "boundaryOsmId": "osm-relation-7680389",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846368",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12850",
+      "name": "전남광주통합특별시 완도군",
+      "boundaryOsmId": "osm-relation-7689292",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1833493",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12860",
+      "name": "전남광주통합특별시 진도군",
+      "boundaryOsmId": "osm-relation-7689293",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846089",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "12870",
+      "name": "전남광주통합특별시 신안군",
+      "boundaryOsmId": "osm-relation-5403755",
+      "boundaryMatchMethod": "MOIS historical-to-current same-name code crosswalk + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1837286",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26110",
+      "name": "부산광역시 중구",
+      "boundaryOsmId": "osm-relation-3987205",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845069",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26140",
+      "name": "부산광역시 서구",
+      "boundaryOsmId": "osm-relation-4000722",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1836645",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26170",
+      "name": "부산광역시 동구",
+      "boundaryOsmId": "osm-relation-3972401",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834284",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26200",
+      "name": "부산광역시 영도구",
+      "boundaryOsmId": "osm-relation-3972384",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832581",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26230",
+      "name": "부산광역시 부산진구",
+      "boundaryOsmId": "osm-relation-4114426",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8604807",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26260",
+      "name": "부산광역시 동래구",
+      "boundaryOsmId": "osm-relation-4110492",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834199",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26290",
+      "name": "부산광역시 남구",
+      "boundaryOsmId": "osm-relation-4068408",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8616850",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26320",
+      "name": "부산광역시 북구",
+      "boundaryOsmId": "osm-relation-4061473",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8616848",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26350",
+      "name": "부산광역시 해운대구",
+      "boundaryOsmId": "osm-relation-4062934",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8462808",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26380",
+      "name": "부산광역시 사하구",
+      "boundaryOsmId": "osm-relation-4055199",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1979341",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26410",
+      "name": "부산광역시 금정구",
+      "boundaryOsmId": "osm-relation-4064527",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8462814",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26440",
+      "name": "부산광역시 강서구",
+      "boundaryOsmId": "osm-relation-3972378",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8462812",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26470",
+      "name": "부산광역시 연제구",
+      "boundaryOsmId": "osm-relation-4112499",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8462807",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26500",
+      "name": "부산광역시 수영구",
+      "boundaryOsmId": "osm-relation-4010740",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8541971",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26530",
+      "name": "부산광역시 사상구",
+      "boundaryOsmId": "osm-relation-4010399",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8462803",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "26710",
+      "name": "부산광역시 기장군",
+      "boundaryOsmId": "osm-relation-3972379",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8462815",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "27110",
+      "name": "대구광역시 중구",
+      "boundaryOsmId": "osm-relation-3966394",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419827",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "27140",
+      "name": "대구광역시 동구",
+      "boundaryOsmId": "osm-relation-3891544",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419829",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "27170",
+      "name": "대구광역시 서구",
+      "boundaryOsmId": "osm-relation-3969938",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419825",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "27200",
+      "name": "대구광역시 남구",
+      "boundaryOsmId": "osm-relation-3972089",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419826",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "27230",
+      "name": "대구광역시 북구",
+      "boundaryOsmId": "osm-relation-3966426",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419828",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "27260",
+      "name": "대구광역시 수성구",
+      "boundaryOsmId": "osm-relation-3959027",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419830",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "27290",
+      "name": "대구광역시 달서구",
+      "boundaryOsmId": "osm-relation-3970414",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419824",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "27710",
+      "name": "대구광역시 달성군",
+      "boundaryOsmId": "osm-relation-3972253",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834970",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "27720",
+      "name": "대구광역시 군위군",
+      "boundaryOsmId": "osm-relation-7816959",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/7816959",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28125",
+      "name": "인천광역시 제물포구",
+      "boundaryOsmId": "osm-relation-14550622",
+      "boundaryMatchMethod": "Identical official name + admin level + point within current province polygon",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/14550622",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28155",
+      "name": "인천광역시 영종구",
+      "boundaryOsmId": "osm-relation-13349474",
+      "boundaryMatchMethod": "Identical official name + admin level + point within current province polygon",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/13349474",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28177",
+      "name": "인천광역시 미추홀구",
+      "boundaryOsmId": "osm-relation-2505207",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8604983",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28185",
+      "name": "인천광역시 연수구",
+      "boundaryOsmId": "osm-relation-2505211",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8417654",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28200",
+      "name": "인천광역시 남동구",
+      "boundaryOsmId": "osm-relation-2505208",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8417651",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28237",
+      "name": "인천광역시 부평구",
+      "boundaryOsmId": "osm-relation-2503127",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8417647",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28245",
+      "name": "인천광역시 계양구",
+      "boundaryOsmId": "osm-relation-2503128",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8417631",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28275",
+      "name": "인천광역시 서해구",
+      "boundaryOsmId": "osm-relation-19416425",
+      "boundaryMatchMethod": "Identical official name + admin level + point within current province polygon",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/19416425",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28290",
+      "name": "인천광역시 검단구",
+      "boundaryOsmId": "osm-relation-15864779",
+      "boundaryMatchMethod": "Identical official name + admin level + point within current province polygon",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/15864779",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28710",
+      "name": "인천광역시 강화군",
+      "boundaryOsmId": "osm-relation-2505205",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1843160",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "28720",
+      "name": "인천광역시 옹진군",
+      "boundaryOsmId": "osm-relation-2505209",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8541499",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "30110",
+      "name": "대전광역시 동구",
+      "boundaryOsmId": "osm-relation-3889016",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419687",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "30140",
+      "name": "대전광역시 중구",
+      "boundaryOsmId": "osm-relation-3889109",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419686",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "30170",
+      "name": "대전광역시 서구",
+      "boundaryOsmId": "osm-relation-3890427",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419685",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "30200",
+      "name": "대전광역시 유성구",
+      "boundaryOsmId": "osm-relation-3890428",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419684",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "30230",
+      "name": "대전광역시 대덕구",
+      "boundaryOsmId": "osm-relation-3888601",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1835409",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "31110",
+      "name": "울산광역시 중구",
+      "boundaryOsmId": "osm-relation-8127816",
+      "boundaryMatchMethod": "Identical official name + admin level + point within current province polygon",
+      "coordinateSourceUrl": "https://www.geonames.org/8605097",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "31140",
+      "name": "울산광역시 남구",
+      "boundaryOsmId": "osm-relation-8127814",
+      "boundaryMatchMethod": "Identical official name + admin level + point within current province polygon",
+      "coordinateSourceUrl": "https://www.geonames.org/8605089",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "31170",
+      "name": "울산광역시 동구",
+      "boundaryOsmId": "osm-relation-8127813",
+      "boundaryMatchMethod": "Identical official name + admin level + point within current province polygon",
+      "coordinateSourceUrl": "https://www.geonames.org/8605090",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "31200",
+      "name": "울산광역시 북구",
+      "boundaryOsmId": "osm-relation-8127817",
+      "boundaryMatchMethod": "Identical official name + admin level + point within current province polygon",
+      "coordinateSourceUrl": "https://www.geonames.org/8605100",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "31710",
+      "name": "울산광역시 울주군",
+      "boundaryOsmId": "osm-relation-8127815",
+      "boundaryMatchMethod": "Identical official name + admin level + point within current province polygon",
+      "coordinateSourceUrl": "https://www.geonames.org/1833760",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "36110",
+      "name": "세종특별자치시",
+      "boundaryOsmId": "osm-relation-2349795",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8394437",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41110",
+      "name": "경기도 수원시",
+      "boundaryOsmId": "osm-relation-2409182",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1835551",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41111",
+      "name": "경기도 수원시 장안구",
+      "boundaryOsmId": "osm-relation-8125122",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/8125122",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41113",
+      "name": "경기도 수원시 권선구",
+      "boundaryOsmId": "osm-relation-8125119",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/8125119",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41115",
+      "name": "경기도 수원시 팔달구",
+      "boundaryOsmId": "osm-relation-8125120",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/8125120",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41117",
+      "name": "경기도 수원시 영통구",
+      "boundaryOsmId": "osm-relation-8125121",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/8125121",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41130",
+      "name": "경기도 성남시",
+      "boundaryOsmId": "osm-relation-2409180",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1836091",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41131",
+      "name": "경기도 성남시 수정구",
+      "boundaryOsmId": "osm-relation-5423192",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/5423192",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41133",
+      "name": "경기도 성남시 중원구",
+      "boundaryOsmId": "osm-relation-5423193",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/5423193",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41135",
+      "name": "경기도 성남시 분당구",
+      "boundaryOsmId": "osm-relation-5423194",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659235",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41150",
+      "name": "경기도 의정부시",
+      "boundaryOsmId": "osm-relation-2409183",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1833787",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41170",
+      "name": "경기도 안양시",
+      "boundaryOsmId": "osm-relation-2409161",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846894",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41171",
+      "name": "경기도 안양시 만안구",
+      "boundaryOsmId": "osm-relation-5374802",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/5374802",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41173",
+      "name": "경기도 안양시 동안구",
+      "boundaryOsmId": "osm-relation-5374803",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/5374803",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41190",
+      "name": "경기도 부천시",
+      "boundaryOsmId": "osm-relation-2409162",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1838715",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41192",
+      "name": "경기도 부천시 원미구",
+      "boundaryOsmId": "osm-relation-16924946",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/6364149",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41194",
+      "name": "경기도 부천시 소사구",
+      "boundaryOsmId": "osm-relation-16924945",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/16924945",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41196",
+      "name": "경기도 부천시 오정구",
+      "boundaryOsmId": "osm-relation-16924947",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8617128",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41210",
+      "name": "경기도 광명시",
+      "boundaryOsmId": "osm-relation-2409171",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393794",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41220",
+      "name": "경기도 평택시",
+      "boundaryOsmId": "osm-relation-2409179",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1838341",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41250",
+      "name": "경기도 동두천시",
+      "boundaryOsmId": "osm-relation-2409163",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834308",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41270",
+      "name": "경기도 안산시",
+      "boundaryOsmId": "osm-relation-2409159",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393792",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41271",
+      "name": "경기도 안산시 상록구",
+      "boundaryOsmId": "osm-relation-5374952",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/5374952",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41273",
+      "name": "경기도 안산시 단원구",
+      "boundaryOsmId": "osm-relation-5374953",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/5374953",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41280",
+      "name": "경기도 고양시",
+      "boundaryOsmId": "osm-relation-2409166",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842486",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41281",
+      "name": "경기도 고양시 덕양구",
+      "boundaryOsmId": "osm-relation-8125012",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/8125012",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41285",
+      "name": "경기도 고양시 일산동구",
+      "boundaryOsmId": "osm-relation-8125011",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659226",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41287",
+      "name": "경기도 고양시 일산서구",
+      "boundaryOsmId": "osm-relation-8530819",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659225",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41290",
+      "name": "경기도 과천시",
+      "boundaryOsmId": "osm-relation-2409169",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393798",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41310",
+      "name": "경기도 구리시",
+      "boundaryOsmId": "osm-relation-2409168",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393803",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41360",
+      "name": "경기도 남양주시",
+      "boundaryOsmId": "osm-relation-2409175",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1840374",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41370",
+      "name": "경기도 오산시",
+      "boundaryOsmId": "osm-relation-2409176",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393795",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41390",
+      "name": "경기도 시흥시",
+      "boundaryOsmId": "osm-relation-2409181",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1837364",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41410",
+      "name": "경기도 군포시",
+      "boundaryOsmId": "osm-relation-2409167",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393793",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41430",
+      "name": "경기도 의왕시",
+      "boundaryOsmId": "osm-relation-2409184",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393796",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41450",
+      "name": "경기도 하남시",
+      "boundaryOsmId": "osm-relation-2409172",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393790",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41460",
+      "name": "경기도 용인시",
+      "boundaryOsmId": "osm-relation-2409189",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832426",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41461",
+      "name": "경기도 용인시 처인구",
+      "boundaryOsmId": "osm-relation-8127736",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/8127736",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41463",
+      "name": "경기도 용인시 기흥구",
+      "boundaryOsmId": "osm-relation-8127738",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659223",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41465",
+      "name": "경기도 용인시 수지구",
+      "boundaryOsmId": "osm-relation-8127737",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/8127737",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41480",
+      "name": "경기도 파주시",
+      "boundaryOsmId": "osm-relation-2409177",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1839430",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41500",
+      "name": "경기도 이천시",
+      "boundaryOsmId": "osm-relation-2409174",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1843700",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41550",
+      "name": "경기도 안성시",
+      "boundaryOsmId": "osm-relation-2409160",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846909",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41570",
+      "name": "경기도 김포시",
+      "boundaryOsmId": "osm-relation-2409165",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842170",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41590",
+      "name": "경기도 화성시",
+      "boundaryOsmId": "osm-relation-2409173",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8604734",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41591",
+      "name": "경기도 화성시 만세구",
+      "boundaryOsmId": "osm-relation-20186496",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/20186496",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41593",
+      "name": "경기도 화성시 효행구",
+      "boundaryOsmId": "osm-relation-20186290",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/20186290",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41595",
+      "name": "경기도 화성시 병점구",
+      "boundaryOsmId": "osm-relation-20186288",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/20186288",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41597",
+      "name": "경기도 화성시 동탄구",
+      "boundaryOsmId": "osm-relation-13354995",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/13354995",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41610",
+      "name": "경기도 광주시",
+      "boundaryOsmId": "osm-relation-2409170",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1841809",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41630",
+      "name": "경기도 양주시",
+      "boundaryOsmId": "osm-relation-2409185",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393804",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41650",
+      "name": "경기도 포천시",
+      "boundaryOsmId": "osm-relation-2409178",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1839102",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41670",
+      "name": "경기도 여주시",
+      "boundaryOsmId": "osm-relation-2409187",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832742",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41800",
+      "name": "경기도 연천군",
+      "boundaryOsmId": "osm-relation-2409188",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832697",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41820",
+      "name": "경기도 가평군",
+      "boundaryOsmId": "osm-relation-2409164",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8604790",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "41830",
+      "name": "경기도 양평군",
+      "boundaryOsmId": "osm-relation-2409186",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832832",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43110",
+      "name": "충청북도 청주시",
+      "boundaryOsmId": "osm-relation-2541043",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845599",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43111",
+      "name": "충청북도 청주시 상당구",
+      "boundaryOsmId": "osm-relation-2541042",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659221",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43112",
+      "name": "충청북도 청주시 서원구",
+      "boundaryOsmId": "osm-relation-9842460",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/12041368",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43113",
+      "name": "충청북도 청주시 흥덕구",
+      "boundaryOsmId": "osm-relation-2541041",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659220",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43114",
+      "name": "충청북도 청주시 청원구",
+      "boundaryOsmId": "osm-relation-9842461",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/12041369",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43130",
+      "name": "충청북도 충주시",
+      "boundaryOsmId": "osm-relation-2538331",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845032",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43150",
+      "name": "충청북도 제천시",
+      "boundaryOsmId": "osm-relation-2538334",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846277",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43720",
+      "name": "충청북도 보은군",
+      "boundaryOsmId": "osm-relation-2541037",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1838730",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43730",
+      "name": "충청북도 옥천군",
+      "boundaryOsmId": "osm-relation-2541039",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1839869",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43740",
+      "name": "충청북도 영동군",
+      "boundaryOsmId": "osm-relation-2541040",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832561",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43745",
+      "name": "충청북도 증평군",
+      "boundaryOsmId": "osm-relation-2539139",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419683",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43750",
+      "name": "충청북도 진천군",
+      "boundaryOsmId": "osm-relation-2538513",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846093",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43760",
+      "name": "충청북도 괴산군",
+      "boundaryOsmId": "osm-relation-2539138",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842799",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43770",
+      "name": "충청북도 음성군",
+      "boundaryOsmId": "osm-relation-2538333",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1833704",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "43800",
+      "name": "충청북도 단양군",
+      "boundaryOsmId": "osm-relation-2538332",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834820",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44130",
+      "name": "충청남도 천안시",
+      "boundaryOsmId": "osm-relation-2474718",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845757",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44131",
+      "name": "충청남도 천안시 동남구",
+      "boundaryOsmId": "osm-relation-2508098",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659219",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44133",
+      "name": "충청남도 천안시 서북구",
+      "boundaryOsmId": "osm-relation-2474723",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659218",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44150",
+      "name": "충청남도 공주시",
+      "boundaryOsmId": "osm-relation-7578884",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842615",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44180",
+      "name": "충청남도 보령시",
+      "boundaryOsmId": "osm-relation-7618926",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1838749",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44200",
+      "name": "충청남도 아산시",
+      "boundaryOsmId": "osm-relation-2546883",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846848",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44210",
+      "name": "충청남도 서산시",
+      "boundaryOsmId": "osm-relation-7502370",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1835889",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44230",
+      "name": "충청남도 논산시",
+      "boundaryOsmId": "osm-relation-7580853",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1840209",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44250",
+      "name": "충청남도 계룡시",
+      "boundaryOsmId": "osm-relation-7580846",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419251",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44270",
+      "name": "충청남도 당진시",
+      "boundaryOsmId": "osm-relation-2546884",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834884",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44710",
+      "name": "충청남도 금산군",
+      "boundaryOsmId": "osm-relation-2538512",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842149",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44760",
+      "name": "충청남도 부여군",
+      "boundaryOsmId": "osm-relation-7578882",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1838507",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44770",
+      "name": "충청남도 서천군",
+      "boundaryOsmId": "osm-relation-7619551",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1836710",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44790",
+      "name": "충청남도 청양군",
+      "boundaryOsmId": "osm-relation-7619553",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845490",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44800",
+      "name": "충청남도 홍성군",
+      "boundaryOsmId": "osm-relation-7619555",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1844173",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44810",
+      "name": "충청남도 예산군",
+      "boundaryOsmId": "osm-relation-7578859",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832770",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "44825",
+      "name": "충청남도 태안군",
+      "boundaryOsmId": "osm-relation-7618927",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419249",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47110",
+      "name": "경상북도 포항시",
+      "boundaryOsmId": "osm-relation-7740687",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1839068",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47111",
+      "name": "경상북도 포항시 남구",
+      "boundaryOsmId": "osm-relation-7740685",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/7740685",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47113",
+      "name": "경상북도 포항시 북구",
+      "boundaryOsmId": "osm-relation-7740686",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/7740686",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47130",
+      "name": "경상북도 경주시",
+      "boundaryOsmId": "osm-relation-7740688",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1833276",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47150",
+      "name": "경상북도 김천시",
+      "boundaryOsmId": "osm-relation-7715625",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8604733",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47170",
+      "name": "경상북도 안동시",
+      "boundaryOsmId": "osm-relation-7721487",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846980",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47190",
+      "name": "경상북도 구미시",
+      "boundaryOsmId": "osm-relation-7816731",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842218",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47210",
+      "name": "경상북도 영주시",
+      "boundaryOsmId": "osm-relation-7764032",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1844834",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47230",
+      "name": "경상북도 영천시",
+      "boundaryOsmId": "osm-relation-7741681",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832611",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47250",
+      "name": "경상북도 상주시",
+      "boundaryOsmId": "osm-relation-7715629",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1837700",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47280",
+      "name": "경상북도 문경시",
+      "boundaryOsmId": "osm-relation-7715631",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8604735",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47290",
+      "name": "경상북도 경산시",
+      "boundaryOsmId": "osm-relation-7741682",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1841596",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47730",
+      "name": "경상북도 의성군",
+      "boundaryOsmId": "osm-relation-7817014",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1833775",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47750",
+      "name": "경상북도 청송군",
+      "boundaryOsmId": "osm-relation-7817173",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8604789",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47760",
+      "name": "경상북도 영양군",
+      "boundaryOsmId": "osm-relation-7817332",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8419823",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47770",
+      "name": "경상북도 영덕군",
+      "boundaryOsmId": "osm-relation-7029833",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832577",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47820",
+      "name": "경상북도 청도군",
+      "boundaryOsmId": "osm-relation-7741683",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845685",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47830",
+      "name": "경상북도 고령군",
+      "boundaryOsmId": "osm-relation-7817657",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842555",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47840",
+      "name": "경상북도 성주군",
+      "boundaryOsmId": "osm-relation-7817880",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1836130",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47850",
+      "name": "경상북도 칠곡군",
+      "boundaryOsmId": "osm-relation-7817883",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846148",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47900",
+      "name": "경상북도 예천군",
+      "boundaryOsmId": "osm-relation-7741680",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832797",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47920",
+      "name": "경상북도 봉화군",
+      "boundaryOsmId": "osm-relation-7817889",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1838893",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47930",
+      "name": "경상북도 울진군",
+      "boundaryOsmId": "osm-relation-7002834",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1833762",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "47940",
+      "name": "경상북도 울릉군",
+      "boundaryOsmId": "osm-relation-7715627",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1833753",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48120",
+      "name": "경상남도 창원시",
+      "boundaryOsmId": "osm-relation-7224484",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846322",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48121",
+      "name": "경상남도 창원시 의창구",
+      "boundaryOsmId": "osm-relation-7224483",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659213",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48123",
+      "name": "경상남도 창원시 성산구",
+      "boundaryOsmId": "osm-relation-7224482",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659212",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48125",
+      "name": "경상남도 창원시 마산합포구",
+      "boundaryOsmId": "osm-relation-7224481",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659211",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48127",
+      "name": "경상남도 창원시 마산회원구",
+      "boundaryOsmId": "osm-relation-7224480",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659210",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48129",
+      "name": "경상남도 창원시 진해구",
+      "boundaryOsmId": "osm-relation-7224479",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8659209",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48170",
+      "name": "경상남도 진주시",
+      "boundaryOsmId": "osm-relation-7820650",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846050",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48220",
+      "name": "경상남도 통영시",
+      "boundaryOsmId": "osm-relation-7831215",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845017",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48240",
+      "name": "경상남도 사천시",
+      "boundaryOsmId": "osm-relation-7830933",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8604736",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48250",
+      "name": "경상남도 김해시",
+      "boundaryOsmId": "osm-relation-7224485",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842942",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48270",
+      "name": "경상남도 밀양시",
+      "boundaryOsmId": "osm-relation-7224486",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1841147",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48310",
+      "name": "경상남도 거제시",
+      "boundaryOsmId": "osm-relation-7831149",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842752",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48330",
+      "name": "경상남도 양산시",
+      "boundaryOsmId": "osm-relation-7224487",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832824",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48720",
+      "name": "경상남도 의령군",
+      "boundaryOsmId": "osm-relation-7825714",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1833782",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48730",
+      "name": "경상남도 함안군",
+      "boundaryOsmId": "osm-relation-7828253",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1844557",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48740",
+      "name": "경상남도 창녕군",
+      "boundaryOsmId": "osm-relation-7825897",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846444",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48820",
+      "name": "경상남도 고성군",
+      "boundaryOsmId": "osm-relation-7831031",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842515",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48840",
+      "name": "경상남도 남해군",
+      "boundaryOsmId": "osm-relation-7584473",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1840450",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48850",
+      "name": "경상남도 하동군",
+      "boundaryOsmId": "osm-relation-7830999",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1844784",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48860",
+      "name": "경상남도 산청군",
+      "boundaryOsmId": "osm-relation-7825606",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1837894",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48870",
+      "name": "경상남도 함양군",
+      "boundaryOsmId": "osm-relation-7833356",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1844532",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48880",
+      "name": "경상남도 거창군",
+      "boundaryOsmId": "osm-relation-7828117",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842853",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "48890",
+      "name": "경상남도 합천군",
+      "boundaryOsmId": "osm-relation-7828150",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1844410",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "50110",
+      "name": "제주특별자치도 제주시",
+      "boundaryOsmId": "osm-relation-5523589",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846261",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "50130",
+      "name": "제주특별자치도 서귀포시",
+      "boundaryOsmId": "osm-relation-5524156",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1836630",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51110",
+      "name": "강원특별자치도 춘천시",
+      "boundaryOsmId": "osm-relation-2517796",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845134",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51130",
+      "name": "강원특별자치도 원주시",
+      "boundaryOsmId": "osm-relation-2529086",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1833099",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51150",
+      "name": "강원특별자치도 강릉시",
+      "boundaryOsmId": "osm-relation-2537817",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1843136",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51170",
+      "name": "강원특별자치도 동해시",
+      "boundaryOsmId": "osm-relation-2537816",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1834262",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51190",
+      "name": "강원특별자치도 태백시",
+      "boundaryOsmId": "osm-relation-2537819",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393711",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51210",
+      "name": "강원특별자치도 속초시",
+      "boundaryOsmId": "osm-relation-2517798",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1836534",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51230",
+      "name": "강원특별자치도 삼척시",
+      "boundaryOsmId": "osm-relation-2537818",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8604737",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51720",
+      "name": "강원특별자치도 홍천군",
+      "boundaryOsmId": "osm-relation-2526324",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1844190",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51730",
+      "name": "강원특별자치도 횡성군",
+      "boundaryOsmId": "osm-relation-2529083",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1844239",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51750",
+      "name": "강원특별자치도 영월군",
+      "boundaryOsmId": "osm-relation-2537820",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832256",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51760",
+      "name": "강원특별자치도 평창군",
+      "boundaryOsmId": "osm-relation-2529085",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1838467",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51770",
+      "name": "강원특별자치도 정선군",
+      "boundaryOsmId": "osm-relation-2529084",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845515",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51780",
+      "name": "강원특별자치도 철원군",
+      "boundaryOsmId": "osm-relation-2505634",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845344",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51790",
+      "name": "강원특별자치도 화천군",
+      "boundaryOsmId": "osm-relation-2517797",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8393538",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51800",
+      "name": "강원특별자치도 양구군",
+      "boundaryOsmId": "osm-relation-2505637",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832908",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51810",
+      "name": "강원특별자치도 인제군",
+      "boundaryOsmId": "osm-relation-2505636",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1843543",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51820",
+      "name": "강원특별자치도 고성군",
+      "boundaryOsmId": "osm-relation-2505635",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842514",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "51830",
+      "name": "강원특별자치도 양양군",
+      "boundaryOsmId": "osm-relation-2517799",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1832808",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52110",
+      "name": "전북특별자치도 전주시",
+      "boundaryOsmId": "osm-relation-7619919",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845453",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52111",
+      "name": "전북특별자치도 전주시 완산구",
+      "boundaryOsmId": "osm-relation-8132846",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/8132846",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52113",
+      "name": "전북특별자치도 전주시 덕진구",
+      "boundaryOsmId": "osm-relation-8132847",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/8132847",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52130",
+      "name": "전북특별자치도 군산시",
+      "boundaryOsmId": "osm-relation-7619922",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842023",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52140",
+      "name": "전북특별자치도 익산시",
+      "boundaryOsmId": "osm-relation-7619924",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1843663",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52180",
+      "name": "전북특별자치도 정읍시",
+      "boundaryOsmId": "osm-relation-7621808",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1845501",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52190",
+      "name": "전북특별자치도 남원시",
+      "boundaryOsmId": "osm-relation-7621810",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1840378",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52210",
+      "name": "전북특별자치도 김제시",
+      "boundaryOsmId": "osm-relation-7619923",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842211",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52710",
+      "name": "전북특별자치도 완주군",
+      "boundaryOsmId": "osm-relation-7621813",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/8604787",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52720",
+      "name": "전북특별자치도 진안군",
+      "boundaryOsmId": "osm-relation-7621812",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846111",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52730",
+      "name": "전북특별자치도 무주군",
+      "boundaryOsmId": "osm-relation-7621811",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1840941",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52740",
+      "name": "전북특별자치도 장수군",
+      "boundaryOsmId": "osm-relation-7812364",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1846351",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52750",
+      "name": "전북특별자치도 임실군",
+      "boundaryOsmId": "osm-relation-7621807",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1843583",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52770",
+      "name": "전북특별자치도 순창군",
+      "boundaryOsmId": "osm-relation-7621809",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1835649",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52790",
+      "name": "전북특별자치도 고창군",
+      "boundaryOsmId": "osm-relation-7624186",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1842854",
+      "coordinateStatus": "verified-representative"
+    },
+    {
+      "adminCode": "52800",
+      "name": "전북특별자치도 부안군",
+      "boundaryOsmId": "osm-relation-7619921",
+      "boundaryMatchMethod": "MOIS current legal code + identical official name",
+      "coordinateSourceUrl": "https://www.geonames.org/1838721",
+      "coordinateStatus": "verified-representative"
+    }
+  ]
+}

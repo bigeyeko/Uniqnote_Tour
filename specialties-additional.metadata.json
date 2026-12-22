@@ -1,0 +1,103 @@
+{
+  "title": "경북 특산품 추가 보강",
+  "researchedDate": "2026-12-12",
+  "sourceUrl": "https://www.gb.go.kr/page/13416/12173.do",
+  "sourceTitle": "경상북도 귀농귀촌종합지원센터 · 대표농특산물",
+  "sourceRef": "turn454520165view0",
+  "sourceSection": "주요 농특산물 표",
+  "notes": [
+    "기존 특산품에 연결되지 않았던 경북 10개 시·군을 공식 대표농특산물 표로 보강했습니다.",
+    "표의 사실 정보인 시군명과 품목명만 사용했습니다. 이미지나 설명 문구는 복제하지 않았습니다.",
+    "행정구역 코드는 national-admin.json의 현재 코드를 사용합니다. 군위군은 경북으로 편입하지 않습니다.",
+    "특정 시군의 모든 지역이 해당 품목의 생산지라는 뜻은 아닙니다. 게임 내 수집품이며 실물 지급이 아닙니다."
+  ],
+  "counts": {
+    "additionalCards": 10,
+    "mergedRealCards": 142,
+    "coveredAdministrativeNodesAfterMerge": 110,
+    "coveredAutonomousMunicipalitiesAfterMerge": 94,
+    "gyeongbukMunicipalitiesCovered": 22
+  },
+  "items": [
+    {
+      "id": "loot-gyeongbuk-gyeongju-cherry",
+      "name": "경주 체리",
+      "adminCodes": [
+        "47130"
+      ],
+      "sourceCommodity": "체리"
+    },
+    {
+      "id": "loot-gyeongbuk-gumi-melon",
+      "name": "구미 멜론",
+      "adminCodes": [
+        "47190"
+      ],
+      "sourceCommodity": "멜론"
+    },
+    {
+      "id": "loot-gyeongbuk-yeongju-punggi-rayon",
+      "name": "영주 풍기인견",
+      "adminCodes": [
+        "47210"
+      ],
+      "sourceCommodity": "풍기인견"
+    },
+    {
+      "id": "loot-gyeongbuk-sangju-driedpersimmon",
+      "name": "상주 곶감",
+      "adminCodes": [
+        "47250"
+      ],
+      "sourceCommodity": "곶감"
+    },
+    {
+      "id": "loot-gyeongbuk-mungyeong-omija",
+      "name": "문경 오미자",
+      "adminCodes": [
+        "47280"
+      ],
+      "sourceCommodity": "오미자"
+    },
+    {
+      "id": "loot-gyeongbuk-gyeongsan-jujube",
+      "name": "경산 대추",
+      "adminCodes": [
+        "47290"
+      ],
+      "sourceCommodity": "대추"
+    },
+    {
+      "id": "loot-gyeongbuk-yeongdeok-peach",
+      "name": "영덕 복숭아",
+      "adminCodes": [
+        "47770"
+      ],
+      "sourceCommodity": "복숭아"
+    },
+    {
+      "id": "loot-gyeongbuk-chilgok-honey",
+      "name": "칠곡 꿀",
+      "adminCodes": [
+        "47850"
+      ],
+      "sourceCommodity": "꿀"
+    },
+    {
+      "id": "loot-gyeongbuk-bonghwa-pinemushroom",
+      "name": "봉화 송이버섯",
+      "adminCodes": [
+        "47920"
+      ],
+      "sourceCommodity": "송이버섯"
+    },
+    {
+      "id": "loot-gyeongbuk-uljin-mountainginseng",
+      "name": "울진 산양삼",
+      "adminCodes": [
+        "47930"
+      ],
+      "sourceCommodity": "산양삼"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "totalPlaces": 6789,
+  "administrativeEntries": 269,
+  "pois": 3105,
+  "legacyLocalities": 9,
+  "priorIdsPreserved": 3546,
+  "allParentIdsValid": true,
+  "mapped": 6765,
+  "specialties": 142,
+  "gameCards": 134,
+  "kinds": {
+    "inhabited": 484,
+    "main": 1,
+    "uninhabited": 2904,
+    "region": 17,
+    "locality": 9,
+    "city": 269,
+    "poi": 1844,
+    "village": 1261
+  },
+  "islandsWithoutDistrictParent": 1,
+  "sha256": "e5f987c0e738478c2751e2753da6ab07b92c02cd28af043eab895283f4c7e832",
+  "htmlBytes": 13827792
+}

@@ -1,0 +1,57 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+
+// Recreate the game from editable sources, even in a clean checkout.
+// No browser records are copied into the distributed HTML.
+let html=await readFile(new URL('template.html',import.meta.url),'utf8');
+function setJSON(name,value){
+  const placeholder='window.'+name+'={}';
+  if(!html.includes(placeholder))throw new Error('Missing data placeholder: '+name);
+  html=html.replace(placeholder,()=> 'window.'+name+'='+JSON.stringify(value).replace(/</g,'\\u003c'));
+}
+const image=async name=>'data:image/'+name.split('.').pop()+';base64,'+(await readFile(new URL('art/'+name,import.meta.url))).toString('base64');
+const logo=await image('logo.webp');
+setJSON('APP_LOGO',logo);
+setJSON('GAME_ASSETS',{standing:await image('standing.png'),playing:await image('playing.png'),logo});
+for(const [name,file] of [['TRAVEL_REGIONS','data/travel-regions.geojson'],['BASEMAP_DATA','data/basemap-data.geojson'],['COAST_DATA','data/coast-data.geojson'],['ISLAND_DATA','data/places.json'],['GAME_LOOT','game-loot-expanded.json'],['APP_METADATA','app-game-metadata.json'],['ADMIN_BOUNDARIES','national-admin-boundaries-integrated.geojson'],['TOUR_SYNC_CONFIG','sync-config.json']])setJSON(name,JSON.parse(await readFile(new URL(file,import.meta.url),'utf8')));
+const art=[];
+for(const [varName,filename] of [['world-art','world'],['concert-art','seaside'],['concert-art-inland','hanok'],['concert-art-city','seoul']]){
+  const bytes=await readFile(new URL('art/'+filename+'.webp',import.meta.url));
+  art.push('--'+varName+':url("data:image/webp;base64,'+bytes.toString('base64')+'");');
+}
+html=html.replace(/<style id="tour-art">[\s\S]*?<\/style>\s*/g,'').replace('</head>',()=>'<style id="tour-art">:root{'+art.join('')+'}</style>\n</head>');
+for(const [tag,id,file] of [['script','application-runtime','app-game.js'],['script','stage-runtime','game-stage.js'],['script','souvenir-card-runtime','loot-card-renderer.js'],['style','uniqnote-ui-clean','ui-clean.css'],['style','uniqnote-region-explorer','region-explorer.css'],['style','uniqnote-national-navigation','game-national-navigation.css'],['style','uniqnote-monochrome','game-monochrome.css'],['style','uniqnote-stamp-types','game-stamp-types.css'],['style','uniqnote-map-editorial','game-map-editorial.css'],['style','tour-detail','game-detail-map.css'],['style','tour-album','game-album.css'],['style','tour-stage','game-concert.css'],['style','tour-adventure','game-journey.css'],['style','tour-guide','game-guide.css'],['style','tour-food','game-food.css']]){
+  let source=await readFile(new URL(file,import.meta.url),'utf8');
+  if(id==='application-runtime'){
+    for(const m of source.matchAll(/\/\* @include ([\w.-]+\.inc\.js) \*\//g)){
+      const contents=await readFile(new URL(m[1],import.meta.url),'utf8');
+      source=source.replace(m[0],()=>contents);
+    }
+    const read=filename=>readFile(new URL(filename,import.meta.url));
+    const json=async filename=>JSON.parse(await read(filename));
+    const navy={};
+    for(const variant of ['symbol','lockup']){
+      const bytes=await read('art/navy-'+variant+'.webp');
+      navy[variant]='data:image/webp;base64,'+bytes.toString('base64');
+    }
+    source=source.replace('/* @navy_art */{}',()=>JSON.stringify(navy));
+    const facts=await json('data/guide-facts.json'),credits=await json('gallery/credits.json'),photos={};
+    for(const [id,pic] of Object.entries(credits)){
+      if(pic.file)pic.url='data:image/webp;base64,'+(await read('gallery/'+pic.file)).toString('base64');
+      photos[id]=[pic];
+    }
+    for(const [id,pic] of Object.entries(await json('data/kto-images.json')))(photos[id]??=[]).push(pic);
+    const sea=Object.fromEntries(Object.entries(await json('data/fishing-photos.json')).map(([id,pic])=>[id,pic.url]));
+    const atlas=(await read('data/local-atlas.json.gz')).toString('base64');
+    const guide=JSON.stringify({photos,facts,sea,atlas}).replace(/</g,'\\u003c');
+    source=source.replace('/* @guide_data */{}',()=>guide);
+    new Function(source);
+  }
+  const block=`<${tag} id="${id}">\n${source}\n</${tag}>`;
+  const pattern=new RegExp(`<${tag} id="${id}">[\\s\\S]*?</${tag}>`);
+  if(!pattern.test(html)){if(tag==='style'){html=html.replace('</head>',block+'\n</head>');continue;}throw new Error('Missing embedded section: '+id);}
+  html=html.replace(pattern,()=>block);
+}
+html=html.replace(/(<script id="initial-state" type="application\/json">)[\s\S]*?(<\/script>)/,'$1{}$2');
+await mkdir(new URL('dist/',import.meta.url),{recursive:true});
+await writeFile(new URL('dist/index.html',import.meta.url),html);
+console.log('Built standalone UNIQNOTE travel game');

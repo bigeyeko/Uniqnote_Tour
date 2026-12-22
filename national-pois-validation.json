@@ -1,0 +1,49 @@
+{
+  "status": "pass",
+  "count": 3105,
+  "uniqueIds": 3105,
+  "parentCodesDirect": 256,
+  "administrativeNodesIncludingAncestors": 269,
+  "autonomousMunicipalities": 227,
+  "missingParents": 0,
+  "outsideParentByMoreThan1Km": [],
+  "requiredExamples": {
+    "전주한옥마을": {
+      "id": "poi-highlight-jeonju-hanok-village",
+      "parentAdminCode": "52111",
+      "city": "전주시",
+      "district": "완산구",
+      "lat": 35.81825047,
+      "lon": 127.1536774,
+      "sourceUrl": "https://hanok.jeonju.go.kr/",
+      "coordinateSource": "전국관광안내소표준데이터 한옥마을 관광안내소의 공개 좌표",
+      "coordinateSourceUrl": "https://www.data.go.kr/data/15013112/standard.do"
+    },
+    "광한루원": {
+      "id": "poi-highlight-namwon-gwanghalluwon",
+      "parentAdminCode": "52190",
+      "city": "남원시",
+      "district": "",
+      "lat": 35.402798,
+      "lon": 127.3795394,
+      "sourceUrl": "https://access.visitkorea.or.kr/opentour/detail.do?cotId=db41c95c-ad42-461f-a9b1-e7d57568584d",
+      "coordinateSource": "OpenStreetMap 광한루원 실제 지형 내부 대표점",
+      "coordinateSourceUrl": "https://www.openstreetmap.org/relation/7802098"
+    },
+    "임실치즈테마파크": {
+      "id": "poi-highlight-imsil-cheese-theme-park",
+      "parentAdminCode": "52750",
+      "city": "임실군",
+      "district": "",
+      "lat": 35.63341090101269,
+      "lon": 127.3014355996813,
+      "sourceUrl": "https://www.imsil.go.kr/tour/board/view.imsil?boardId=BBS_0000050&categoryCode1=A03&dataSid=556&menuCd=DOM_000000202002000000&paging=ok&startPage=2",
+      "coordinateSource": "임실군 공식 관광페이지에 표시된 지도 좌표",
+      "coordinateSourceUrl": "https://www.imsil.go.kr/tour/board/view.imsil?boardId=BBS_0000050&categoryCode1=A03&dataSid=556&menuCd=DOM_000000202002000000&paging=ok&startPage=2"
+    }
+  },
+  "files": {
+    "national-pois.json": 3159706,
+    "national-pois-metadata.json": 21755
+  }
+}

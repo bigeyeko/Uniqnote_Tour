@@ -1,0 +1,3298 @@
+[
+  {
+    "id": "loot-gi-001",
+    "name": "보성녹차",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 보성군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "tea",
+    "adminCodes": [
+      "12750"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 보성녹차. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍵",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 1,
+    "registeredName": "보성녹차",
+    "registrationDate": "2002-01-25",
+    "sourceArea": "행정구역상 전라남도 보성군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-002",
+    "name": "하동녹차",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 하동군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "tea",
+    "adminCodes": [
+      "48850"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 하동녹차. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍵",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 2,
+    "registeredName": "하동녹차",
+    "registrationDate": "2003-05-02",
+    "sourceArea": "행정구역상 경상남도 하동군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-003",
+    "name": "고창복분자주",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 고창군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "52790"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 고창복분자주. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍶",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 3,
+    "registeredName": "고창복분자주",
+    "registrationDate": "2004-01-15",
+    "sourceArea": "행정구역상 전라북도 고창군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-005",
+    "name": "영양고춧가루",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 영양군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "47760"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영양고춧가루. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 5,
+    "registeredName": "영양고춧가루",
+    "registrationDate": "2005-03-05",
+    "sourceArea": "행정구역상 경상북도 영양군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-006",
+    "name": "의성마늘",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 의성군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "47730"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 의성마늘. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 6,
+    "registeredName": "의성마늘",
+    "registrationDate": "2005-07-18",
+    "sourceArea": "행정구역상 경상북도 의성군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-007",
+    "name": "괴산고추",
+    "region": "충북",
+    "regionId": "region-chungbuk",
+    "originLabel": "충북 괴산군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "43760"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 괴산고추. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 7,
+    "registeredName": "괴산고추",
+    "registrationDate": "2005-08-25",
+    "sourceArea": "행정구역상 충청북도 괴산군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-008",
+    "name": "순창전통고추장",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 순창군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "52770"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 순창전통고추장. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 8,
+    "registeredName": "순창전통고추장",
+    "registrationDate": "2005-10-14",
+    "sourceArea": "행정구역상 전라북도 순창군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-009",
+    "name": "괴산고춧가루",
+    "region": "충북",
+    "regionId": "region-chungbuk",
+    "originLabel": "충북 괴산군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "43760"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 괴산고춧가루. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 9,
+    "registeredName": "괴산고춧가루",
+    "registrationDate": "2015-07-08",
+    "sourceArea": "행정구역상 충청북도 괴산군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-010",
+    "name": "성주참외",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 성주군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47840"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 성주참외. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 10,
+    "registeredName": "성주참외",
+    "registrationDate": "2005-12-01",
+    "sourceArea": "행정구역상 경상북도 성주군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-011",
+    "name": "해남겨울배추",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 해남군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12790"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 해남겨울배추. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 11,
+    "registeredName": "해남겨울배추",
+    "registrationDate": "2005-12-26",
+    "sourceArea": "행정구역상 전라남도 해남군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gyeonggi-rice",
+    "name": "이천 쌀",
+    "region": "경기",
+    "regionId": "region-gyeonggi",
+    "originLabel": "경기 이천시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "41500"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 이천쌀. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 12,
+    "registeredName": "이천쌀",
+    "registrationDate": "2016-02-18",
+    "sourceArea": "이천시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-013",
+    "name": "철원쌀",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 철원군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51780"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 철원쌀. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 13,
+    "registeredName": "철원쌀",
+    "registrationDate": "2020-11-19",
+    "sourceArea": "강원도 철원군",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-014",
+    "name": "고흥유자",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 고흥군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "12740"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 고흥유자. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 14,
+    "registeredName": "고흥유자",
+    "registrationDate": "2006-05-08",
+    "sourceArea": "행정구역상 전라남도 고흥군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-015",
+    "name": "홍천찰옥수수",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 홍천군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51720"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 홍천찰옥수수. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 15,
+    "registeredName": "홍천찰옥수수",
+    "registrationDate": "2006-06-05",
+    "sourceArea": "행정구역상 강원도 홍천군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-016",
+    "name": "강화약쑥",
+    "region": "인천",
+    "regionId": "region-incheon",
+    "originLabel": "인천 강화군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "28710"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 강화약쑥. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 16,
+    "registeredName": "강화약쑥",
+    "registrationDate": "2006-08-07",
+    "sourceArea": "행정구역상 인천광역시 강화군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-017",
+    "name": "횡성한우고기",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 횡성군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51730"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 횡성한우고기. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 17,
+    "registeredName": "횡성한우고기",
+    "registrationDate": "2006-09-11",
+    "sourceArea": "행정구역상 강원도 횡성군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-018",
+    "name": "제주돼지고기",
+    "region": "제주",
+    "regionId": "region-jeju",
+    "originLabel": "제주특별자치도",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "50110",
+      "50130"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 제주돼지고기. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 18,
+    "registeredName": "제주돼지고기",
+    "registrationDate": "2006-09-19",
+    "sourceArea": "행정구역상 제주특별자치도 일원",
+    "adminMappingScope": "province-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-023",
+    "name": "충주사과",
+    "region": "충북",
+    "regionId": "region-chungbuk",
+    "originLabel": "충북 충주시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "43130"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 충주사과. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 23,
+    "registeredName": "충주사과",
+    "registrationDate": "2006-12-11",
+    "sourceArea": "행정구역상 충청북도 충주시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-024",
+    "name": "밀양얼음골사과",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 밀양시 산내면",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "48270"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 밀양얼음골사과. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 24,
+    "registeredName": "밀양얼음골사과",
+    "registrationDate": "2006-12-29",
+    "sourceArea": "행정구역상 경상남도 밀양시 산내면 일원",
+    "adminMappingScope": "municipality-containing-origin",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "mappingNote": "adminCodes는 공식 대상지역을 포함하는 시·군·구이며, 해당 행정구역의 모든 곳에서 생산한다는 뜻은 아닙니다."
+  },
+  {
+    "id": "loot-gi-025",
+    "name": "한산모시",
+    "region": "충남",
+    "regionId": "region-chungnam",
+    "originLabel": "충남 서천군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "craft",
+    "adminCodes": [
+      "44770"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 한산모시. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🧵",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 25,
+    "registeredName": "한산모시",
+    "registrationDate": "2006-12-29",
+    "sourceArea": "행정구역상 충청남도 서천군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-026",
+    "name": "진도홍주",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 진도군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12860"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 진도홍주. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 26,
+    "registeredName": "진도홍주",
+    "registrationDate": "2007-01-23",
+    "sourceArea": "행정구역상 전라남도 진도군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-027",
+    "name": "정선황기",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 정선군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51770"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 정선황기. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 27,
+    "registeredName": "정선황기",
+    "registrationDate": "2007-01-29",
+    "sourceArea": "행정구역상 강원도 정선군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-namhae-garlic",
+    "name": "남해 마늘",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 남해군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "48840"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 남해마늘. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 28,
+    "registeredName": "남해마늘",
+    "registrationDate": "2007-05-01",
+    "sourceArea": "행정구역상 경상남도 남해군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-029",
+    "name": "단양마늘",
+    "region": "충북",
+    "regionId": "region-chungbuk",
+    "originLabel": "충북 단양군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "43800"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 단양마늘. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 29,
+    "registeredName": "단양마늘",
+    "registrationDate": "2007-05-04",
+    "sourceArea": "행정구역상 충청북도 단양군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-030",
+    "name": "창녕양파",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 창녕군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "48740"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 창녕양파. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 30,
+    "registeredName": "창녕양파",
+    "registrationDate": "2007-06-05",
+    "sourceArea": "행정구역상 경상남도 창녕군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-031",
+    "name": "무안양파",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 무안군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12810"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 무안양파. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 31,
+    "registeredName": "무안양파",
+    "registrationDate": "2007-07-02",
+    "sourceArea": "행정구역상 전라남도 무안군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-032",
+    "name": "여주쌀",
+    "region": "경기",
+    "regionId": "region-gyeonggi",
+    "originLabel": "경기 여주시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "41670"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 여주쌀. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 32,
+    "registeredName": "여주쌀",
+    "registrationDate": "2021-04-08",
+    "sourceArea": "행정구역상 경기도 여주시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-035",
+    "name": "고창복분자",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 고창군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "52790"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 고창복분자. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 35,
+    "registeredName": "고창복분자",
+    "registrationDate": "2007-08-27",
+    "sourceArea": "행정구역상 전라북도 고창군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-036",
+    "name": "광양매실",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 광양시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "12190"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 광양매실. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 36,
+    "registeredName": "광양매실",
+    "registrationDate": "2007-08-27",
+    "sourceArea": "행정구역상 전라남도 광양시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-037",
+    "name": "정선찰옥수수",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 정선군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51770"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 정선찰옥수수. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 37,
+    "registeredName": "정선찰옥수수",
+    "registrationDate": "2007-08-27",
+    "sourceArea": "행정구역상 강원도 정선군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-038",
+    "name": "진부당귀",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 평창군 진부면 등 지정지역",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51760"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 진부당귀. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 38,
+    "registeredName": "진부당귀",
+    "registrationDate": "2007-10-01",
+    "sourceArea": "행정구역상 강원도 평창군 진부면, 용평면 일원, 도암면 서부지역, 봉평면 동부지역, 대화면 북부지역의 해발 400m 이상지역",
+    "adminMappingScope": "municipality-containing-origin",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "mappingNote": "adminCodes는 공식 대상지역을 포함하는 시·군·구이며, 해당 행정구역의 모든 곳에서 생산한다는 뜻은 아닙니다.",
+    "sourceTextNote": "공식 CSV의 도암면 등 원문 지명을 보존했습니다. 현재 행정구역 연결은 강원 평창군입니다."
+  },
+  {
+    "id": "loot-gi-040",
+    "name": "청양고추",
+    "region": "충남",
+    "regionId": "region-chungnam",
+    "originLabel": "충남 청양군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "44790"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 청양고추. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 40,
+    "registeredName": "청양고추",
+    "registrationDate": "2007-12-20",
+    "sourceArea": "행정구역상 충청남도 청양군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-042",
+    "name": "해남고구마",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 해남군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12790"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 해남고구마. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 42,
+    "registeredName": "해남고구마",
+    "registrationDate": "2008-01-30",
+    "sourceArea": "행정구역상 전라남도 해남군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-043",
+    "name": "영암무화과",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 영암군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "12800"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영암무화과. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 43,
+    "registeredName": "영암무화과",
+    "registrationDate": "2008-01-30",
+    "sourceArea": "행정구역상 전라남도 영암군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-046",
+    "name": "함안수박",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 함안군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "48730"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 함안수박. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 46,
+    "registeredName": "함안수박",
+    "registrationDate": "2008-04-07",
+    "sourceArea": "행정구역상 경상남도 함안군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-050",
+    "name": "제주녹차",
+    "region": "제주",
+    "regionId": "region-jeju",
+    "originLabel": "제주특별자치도",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "tea",
+    "adminCodes": [
+      "50110",
+      "50130"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 제주녹차. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍵",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 50,
+    "registeredName": "제주녹차",
+    "registrationDate": "2008-10-16",
+    "sourceArea": "행정구역상 제주특별자치도 일원",
+    "adminMappingScope": "province-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-051",
+    "name": "홍천한우",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 홍천군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51720"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 홍천한우. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 51,
+    "registeredName": "홍천한우",
+    "registrationDate": "2008-10-16",
+    "sourceArea": "행정구역상 강원도 홍천군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-052",
+    "name": "영월고추",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 영월군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51750"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영월고추. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 52,
+    "registeredName": "영월고추",
+    "registrationDate": "2008-12-19",
+    "sourceArea": "행정구역상 강원도 영월군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-053",
+    "name": "영천포도",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 영천시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47230"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영천포도. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 53,
+    "registeredName": "영천포도",
+    "registrationDate": "2009-01-22",
+    "sourceArea": "행정구역상 경상북도 영천시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-056",
+    "name": "무주사과",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 무주군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "52730"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 무주사과. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 56,
+    "registeredName": "무주사과",
+    "registrationDate": "2009-04-03",
+    "sourceArea": "행정구역상 전라북도 무주군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-057",
+    "name": "함평한우",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 함평군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12820"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 함평한우. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 57,
+    "registeredName": "함평한우",
+    "registrationDate": "2009-09-14",
+    "sourceArea": "행정구역상 전라남도 함평군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-058",
+    "name": "삼척마늘",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 삼척시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51230"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 삼척마늘. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 58,
+    "registeredName": "삼척마늘",
+    "registrationDate": "2009-09-14",
+    "sourceArea": "행정구역상 강원도 삼척시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-059",
+    "name": "김천자두",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 김천시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47150"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 김천자두. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 59,
+    "registeredName": "김천자두",
+    "registrationDate": "2009-12-17",
+    "sourceArea": "행정구역상 경상북도 김천시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-060",
+    "name": "영동포도",
+    "region": "충북",
+    "regionId": "region-chungbuk",
+    "originLabel": "충북 영동군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "43740"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영동포도. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 60,
+    "registeredName": "영동포도",
+    "registrationDate": "2009-12-17",
+    "sourceArea": "행정구역상 충청북도 영동군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-061",
+    "name": "진도대파",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 진도군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12860"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 진도대파. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 61,
+    "registeredName": "진도대파",
+    "registrationDate": "2010-03-02",
+    "sourceArea": "행정구역상 전라남도 진도군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-062",
+    "name": "김천포도",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 김천시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47150"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 김천포도. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 62,
+    "registeredName": "김천포도",
+    "registrationDate": "2010-03-02",
+    "sourceArea": "행정구역상 경상북도 김천시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-063",
+    "name": "원주치악산복숭아",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 원주시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "51130"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 원주치악산복숭아. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 63,
+    "registeredName": "원주치악산복숭아",
+    "registrationDate": "2010-03-25",
+    "sourceArea": "행정구역상 강원도 원주시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-064",
+    "name": "영월고춧가루",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 영월군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51750"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영월고춧가루. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 64,
+    "registeredName": "영월고춧가루",
+    "registrationDate": "2010-03-25",
+    "sourceArea": "행정구역상 강원도 영월군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-065",
+    "name": "영광찰쌀보리쌀",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 영광군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12830"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영광찰쌀보리쌀. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 65,
+    "registeredName": "영광찰쌀보리쌀",
+    "registrationDate": "2010-03-25",
+    "sourceArea": "행정구역상 전라남도 영광군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-066",
+    "name": "예산사과",
+    "region": "충남",
+    "regionId": "region-chungnam",
+    "originLabel": "충남 예산군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "44810"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 예산사과. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 66,
+    "registeredName": "예산사과",
+    "registrationDate": "2010-03-25",
+    "sourceArea": "행정구역상 충청남도 예산군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-067",
+    "name": "여수돌산갓",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 여수시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12130"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 여수돌산갓. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 67,
+    "registeredName": "여수돌산갓",
+    "registrationDate": "2010-07-12",
+    "sourceArea": "행정구역상 전라남도 여수시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-068",
+    "name": "여수돌산갓김치",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 여수시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12130"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 여수돌산갓김치. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 68,
+    "registeredName": "여수돌산갓김치",
+    "registrationDate": "2010-07-12",
+    "sourceArea": "행정구역상 전라남도 여수시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-069",
+    "name": "청도한재미나리",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 청도군 청도읍 일부 지역",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "47820"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 청도한재미나리. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 69,
+    "registeredName": "청도한재미나리",
+    "registrationDate": "2010-08-24",
+    "sourceArea": "행정구역상 경상북도 청도군 청도읍 초현리, 음지리, 평양리, 상리 일원",
+    "adminMappingScope": "municipality-containing-origin",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "mappingNote": "adminCodes는 공식 대상지역을 포함하는 시·군·구이며, 해당 행정구역의 모든 곳에서 생산한다는 뜻은 아닙니다."
+  },
+  {
+    "id": "loot-gi-070",
+    "name": "담양딸기",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 담양군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "12710"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 담양딸기. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 70,
+    "registeredName": "담양딸기",
+    "registrationDate": "2010-11-08",
+    "sourceArea": "행정구역상 전라남도 담양군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-071",
+    "name": "보성웅치올벼쌀",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 보성군 웅치면",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12750"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 보성웅치올벼쌀. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 71,
+    "registeredName": "보성웅치올벼쌀",
+    "registrationDate": "2010-11-08",
+    "sourceArea": "행정구역상 전라남도 보성군 웅치면 일원",
+    "adminMappingScope": "municipality-containing-origin",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "mappingNote": "adminCodes는 공식 대상지역을 포함하는 시·군·구이며, 해당 행정구역의 모든 곳에서 생산한다는 뜻은 아닙니다."
+  },
+  {
+    "id": "loot-gi-072",
+    "name": "사천풋마늘",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 사천시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "48240"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 사천풋마늘. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 72,
+    "registeredName": "사천풋마늘",
+    "registrationDate": "2010-11-08",
+    "sourceArea": "행정구역상 경상남도 사천시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-073",
+    "name": "고령수박",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 고령군 우곡면 등 지정지역",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47830"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 고령수박. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 73,
+    "registeredName": "고령수박",
+    "registrationDate": "2011-03-02",
+    "sourceArea": "행정구역상 경상북도 고령군 우곡면, 개진명, 성산면 일원",
+    "adminMappingScope": "municipality-containing-origin",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "mappingNote": "adminCodes는 공식 대상지역을 포함하는 시·군·구이며, 해당 행정구역의 모든 곳에서 생산한다는 뜻은 아닙니다.",
+    "sourceTextNote": "공식 CSV의 대상지역 표기(개진명/경북북도)를 sourceArea에 그대로 보존했습니다. 행정구역 연결은 경상북도 고령군입니다."
+  },
+  {
+    "id": "loot-gi-074",
+    "name": "의령망개떡",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 의령군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "48720"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 의령망개떡. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 74,
+    "registeredName": "의령망개떡",
+    "registrationDate": "2021-03-05",
+    "sourceArea": "경남 의령군",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-076",
+    "name": "금산깻잎",
+    "region": "충남",
+    "regionId": "region-chungnam",
+    "originLabel": "충남 금산군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "44710"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 금산깻잎. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 76,
+    "registeredName": "금산깻잎",
+    "registrationDate": "2011-05-04",
+    "sourceArea": "행정구역상 충청남도 금산군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-077",
+    "name": "괴산찰옥수수",
+    "region": "충북",
+    "regionId": "region-chungbuk",
+    "originLabel": "충북 괴산군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "43760"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 괴산찰옥수수. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 77,
+    "registeredName": "괴산찰옥수수",
+    "registrationDate": "2011-05-04",
+    "sourceArea": "행정구역상 충청북도 괴산군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-078",
+    "name": "인제콩",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 인제군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51810"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 인제콩. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 78,
+    "registeredName": "인제콩",
+    "registrationDate": "2011-07-11",
+    "sourceArea": "행정구역상 강원도 인제군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-079",
+    "name": "김포쌀",
+    "region": "경기",
+    "regionId": "region-gyeonggi",
+    "originLabel": "경기 김포시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "41570"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 김포쌀. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 79,
+    "registeredName": "김포쌀",
+    "registrationDate": "2011-07-11",
+    "sourceArea": "행정구역상 경기도 김포시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-080",
+    "name": "영광한우",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 영광군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12830"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영광한우. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 80,
+    "registeredName": "영광한우",
+    "registrationDate": "2011-12-26",
+    "sourceArea": "행정구역상 전라남도 영광군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-081",
+    "name": "나주배",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 나주시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "12170"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 나주배. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 81,
+    "registeredName": "나주배",
+    "registrationDate": "2012-03-05",
+    "sourceArea": "행정구역상 전라남도 나주시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-082",
+    "name": "창녕마늘",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 창녕군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "48740"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 창녕마늘. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 82,
+    "registeredName": "창녕마늘",
+    "registrationDate": "2012-03-05",
+    "sourceArea": "행정구역상 경상남도 창녕군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-083",
+    "name": "고흥 한우",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 고흥군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12740"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 고흥 한우. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 83,
+    "registeredName": "고흥 한우",
+    "registrationDate": "2021-06-22",
+    "sourceArea": "전라남도 고흥군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-084",
+    "name": "진도검정쌀",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 진도군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12860"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 진도검정쌀. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 84,
+    "registeredName": "진도검정쌀",
+    "registrationDate": "2012-04-10",
+    "sourceArea": "행정구역상 전라남도 진도군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-085",
+    "name": "거문도쑥",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 여수시 삼산면·남면·화정면",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12130"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 거문도쑥. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 85,
+    "registeredName": "거문도쑥",
+    "registrationDate": "2012-07-30",
+    "sourceArea": "행정구역상 전라남도 여수시 삼산면, 남면, 화정면 일원",
+    "adminMappingScope": "municipality-containing-origin",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "mappingNote": "adminCodes는 공식 대상지역을 포함하는 시·군·구이며, 해당 행정구역의 모든 곳에서 생산한다는 뜻은 아닙니다."
+  },
+  {
+    "id": "loot-gi-086",
+    "name": "부산대저토마토",
+    "region": "부산",
+    "regionId": "region-busan",
+    "originLabel": "부산 강서구 대저동",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "26440"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 부산대저토마토. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 86,
+    "registeredName": "부산대저토마토",
+    "registrationDate": "2012-09-24",
+    "sourceArea": "부산광역시 강서구 대저동 일원",
+    "adminMappingScope": "municipality-containing-origin",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "mappingNote": "adminCodes는 공식 대상지역을 포함하는 시·군·구이며, 해당 행정구역의 모든 곳에서 생산한다는 뜻은 아닙니다."
+  },
+  {
+    "id": "loot-gi-087",
+    "name": "안성배",
+    "region": "경기",
+    "regionId": "region-gyeonggi",
+    "originLabel": "경기 안성시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "41550"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 안성배. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 87,
+    "registeredName": "안성배",
+    "registrationDate": "2013-02-07",
+    "sourceArea": "행정구역상 경기도 안성시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-088",
+    "name": "진영단감",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 김해시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "48250"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 진영단감. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 88,
+    "registeredName": "진영단감",
+    "registrationDate": "2013-08-27",
+    "sourceArea": "경상남도 김해시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-089",
+    "name": "서산팔봉산감자",
+    "region": "충남",
+    "regionId": "region-chungnam",
+    "originLabel": "충남 서산시 팔봉면",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "44210"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 서산팔봉산감자. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 89,
+    "registeredName": "서산팔봉산감자",
+    "registrationDate": "2013-11-13",
+    "sourceArea": "행정구역상 충청남도 서산시 팔봉면 일원",
+    "adminMappingScope": "municipality-containing-origin",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "mappingNote": "adminCodes는 공식 대상지역을 포함하는 시·군·구이며, 해당 행정구역의 모든 곳에서 생산한다는 뜻은 아닙니다."
+  },
+  {
+    "id": "loot-gi-090",
+    "name": "영광고추",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 영광군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12830"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영광고추. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 90,
+    "registeredName": "영광고추",
+    "registrationDate": "2013-12-10",
+    "sourceArea": "행정구역상 전라남도 영광군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-091",
+    "name": "영광고춧가루",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 영광군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12830"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영광고춧가루. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 91,
+    "registeredName": "영광고춧가루",
+    "registrationDate": "2013-12-10",
+    "sourceArea": "행정구역상 전라남도 영광군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-092",
+    "name": "천안배",
+    "region": "충남",
+    "regionId": "region-chungnam",
+    "originLabel": "충남 천안시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "44130",
+      "44131",
+      "44133"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 천안배. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 92,
+    "registeredName": "천안배",
+    "registrationDate": "2013-12-10",
+    "sourceArea": "행정구역상 충청남도 천안시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-093",
+    "name": "고령감자",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 고령군 개진면 등 지정지역",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "47830"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 고령감자. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 93,
+    "registeredName": "고령감자",
+    "registrationDate": "2013-12-10",
+    "sourceArea": "행정구역상 경북북도 고령군 개진면, 성산면, 우곡면 일원",
+    "adminMappingScope": "municipality-containing-origin",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "mappingNote": "adminCodes는 공식 대상지역을 포함하는 시·군·구이며, 해당 행정구역의 모든 곳에서 생산한다는 뜻은 아닙니다.",
+    "sourceTextNote": "공식 CSV의 대상지역 표기(개진명/경북북도)를 sourceArea에 그대로 보존했습니다. 행정구역 연결은 경상북도 고령군입니다."
+  },
+  {
+    "id": "loot-gi-094",
+    "name": "고흥석류",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 고흥군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "12740"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 고흥석류. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 94,
+    "registeredName": "고흥석류",
+    "registrationDate": "2014-02-06",
+    "sourceArea": "행정구역상 전라남도 고흥군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-jindo-turmeric",
+    "name": "진도 울금",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 진도군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12860"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 진도울금. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 95,
+    "registeredName": "진도울금",
+    "registrationDate": "2014-05-07",
+    "sourceArea": "행정구역상 전라남도 진도군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-096",
+    "name": "포항시금치 (포항초)",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 포항시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "47110",
+      "47111",
+      "47113"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 포항시금치 (포항초). 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 96,
+    "registeredName": "포항시금치 (포항초)",
+    "registrationDate": "2014-12-30",
+    "sourceArea": "경상북도 포항시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-098",
+    "name": "안성쌀",
+    "region": "경기",
+    "regionId": "region-gyeonggi",
+    "originLabel": "경기 안성시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "41550"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 안성쌀. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 98,
+    "registeredName": "안성쌀",
+    "registrationDate": "2015-03-30",
+    "sourceArea": "행정구역상 경기도 안성시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-099",
+    "name": "고흥마늘",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 고흥군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12740"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 고흥마늘. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 99,
+    "registeredName": "고흥마늘",
+    "registrationDate": "2015-03-30",
+    "sourceArea": "행정구역상 전라남도 고흥군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-100",
+    "name": "제주한라봉",
+    "region": "제주",
+    "regionId": "region-jeju",
+    "originLabel": "제주특별자치도",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "50110",
+      "50130"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 제주한라봉. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 100,
+    "registeredName": "제주한라봉",
+    "registrationDate": "2015-07-08",
+    "sourceArea": "행정구역상 제주특별자치도 일원",
+    "adminMappingScope": "province-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-101",
+    "name": "안성한우",
+    "region": "경기",
+    "regionId": "region-gyeonggi",
+    "originLabel": "경기 안성시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "41550"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 안성한우. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 101,
+    "registeredName": "안성한우",
+    "registrationDate": "2016-02-12",
+    "sourceArea": "안성시 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-104",
+    "name": "영광모싯잎송편",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 영광군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12830"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 영광모싯잎송편. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 104,
+    "registeredName": "영광모싯잎송편",
+    "registrationDate": "2017-05-11",
+    "sourceArea": "전라남도 영광군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-105",
+    "name": "기장쪽파",
+    "region": "부산",
+    "regionId": "region-busan",
+    "originLabel": "부산 기장군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "26710"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 기장쪽파. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 105,
+    "registeredName": "기장쪽파",
+    "registrationDate": "2018-03-19",
+    "sourceArea": "부산광역시 기장군",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-106",
+    "name": "태안달래",
+    "region": "충남",
+    "regionId": "region-chungnam",
+    "originLabel": "충남 태안군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "44825"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 태안달래. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 106,
+    "registeredName": "태안달래",
+    "registrationDate": "2018-05-28",
+    "sourceArea": "충청남도 태안군",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-107",
+    "name": "부안오디",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 부안군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "52800"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 부안오디. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 107,
+    "registeredName": "부안오디",
+    "registrationDate": "2019-09-17",
+    "sourceArea": "전라북도 부안군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-108",
+    "name": "곡성토란",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 곡성군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "12720"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 곡성토란. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 108,
+    "registeredName": "곡성토란",
+    "registrationDate": "2019-09-17",
+    "sourceArea": "전라남도 곡성군 일원",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-109",
+    "name": "양구시래기",
+    "region": "강원",
+    "regionId": "region-gangwon",
+    "originLabel": "강원 양구군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "51800"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 양구시래기. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 109,
+    "registeredName": "양구시래기",
+    "registrationDate": "2024-01-23",
+    "sourceArea": "양구군 일대",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-110",
+    "name": "서천한산소곡주",
+    "region": "충남",
+    "regionId": "region-chungnam",
+    "originLabel": "충남 서천군 한산면 등 지정지역",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "44770"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 서천한산소곡주. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 110,
+    "registeredName": "서천한산소곡주",
+    "registrationDate": "2021-09-13",
+    "sourceArea": "충남 서천군(한산면, 화양면, 기산면, 마산면)",
+    "adminMappingScope": "municipality-containing-origin",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "mappingNote": "adminCodes는 공식 대상지역을 포함하는 시·군·구이며, 해당 행정구역의 모든 곳에서 생산한다는 뜻은 아닙니다."
+  },
+  {
+    "id": "loot-gi-111",
+    "name": "보성키위",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 보성군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "12750"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 보성키위. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 111,
+    "registeredName": "보성키위",
+    "registrationDate": "2022-11-07",
+    "sourceArea": "전라남도 보성군 전역",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-112",
+    "name": "곡성멜론",
+    "region": "전남",
+    "regionId": "region-jeonnam",
+    "originLabel": "전남 곡성군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "12720"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 곡성멜론. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 112,
+    "registeredName": "곡성멜론",
+    "registrationDate": "2022-11-07",
+    "sourceArea": "전라남도 곡성군 전역",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-113",
+    "name": "청송사과",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 청송군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "47750"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 청송사과. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 113,
+    "registeredName": "청송사과",
+    "registrationDate": "2023-05-15",
+    "sourceArea": "경상북도 청송군 전역",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-114",
+    "name": "예천참기름",
+    "region": "경북",
+    "regionId": "region-gyeongbuk",
+    "originLabel": "경북 예천군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "47900"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 예천참기름. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 114,
+    "registeredName": "예천참기름",
+    "registrationDate": "2024-03-25",
+    "sourceArea": "행정구역상의 경상북도 예천군 전역",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-115",
+    "name": "일산열무",
+    "region": "경기",
+    "regionId": "region-gyeonggi",
+    "originLabel": "경기 고양시 일산 지역",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "41285",
+      "41287"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 일산열무. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍽️",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 115,
+    "registeredName": "일산열무",
+    "registrationDate": "2024-04-02",
+    "sourceArea": "경기도 고양시 일산 지역",
+    "adminMappingScope": "named-submunicipal-area",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false,
+    "catalogParentAdminCodes": [
+      "41280"
+    ]
+  },
+  {
+    "id": "loot-gi-116",
+    "name": "고창수박",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 고창군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "52790"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 고창수박. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 116,
+    "registeredName": "고창수박",
+    "registrationDate": "2024-09-20",
+    "sourceArea": "전북특별자치도 고창군 전역",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-117",
+    "name": "창원단감",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 창원시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "48120",
+      "48121",
+      "48123",
+      "48125",
+      "48127",
+      "48129"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 창원단감. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 117,
+    "registeredName": "창원단감",
+    "registrationDate": "2025-06-17",
+    "sourceArea": "경상남도 창원특례시 전역",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-gi-118",
+    "name": "밀양딸기",
+    "region": "경남",
+    "regionId": "region-gyeongnam",
+    "originLabel": "경남 밀양시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "48270"
+    ],
+    "sourceUrl": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+    "sourceTitle": "농림축산식품부 · 국립농산물품질관리원 지리적표시 등록현황 (2026-03-17)",
+    "shortDescription": "지리적표시 등록 목록에서 확인한 밀양딸기. 산지의 이름을 담은 수집 카드입니다.",
+    "icon": "🍎",
+    "sourceKind": "official-geographical-indication",
+    "sourceDate": "2026-03-17",
+    "sourceId": "naqs-gi-20260317",
+    "registrationNo": 118,
+    "registeredName": "밀양딸기",
+    "registrationDate": "2026-02-27",
+    "sourceArea": "경상남도 밀양시 전역",
+    "adminMappingScope": "municipality-wide",
+    "tags": [
+      "지역특산품",
+      "지리적표시"
+    ],
+    "regionDefault": false
+  },
+  {
+    "id": "loot-jeonbuk-hanji",
+    "name": "전주 한지",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 전주시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "paper",
+    "adminCodes": [
+      "52110",
+      "52111",
+      "52113"
+    ],
+    "sourceUrl": "https://hanok.jeonju.go.kr/contents/exp1_b",
+    "sourceTitle": "전주시 · 전주한옥마을 전통공예 한지공예",
+    "shortDescription": "전주의 한지 공예 문화를 담은 종이 기념 카드입니다.",
+    "icon": "📜",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jeonju-hanji",
+    "sourceArea": "전북 전주시",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-gunsan-barley",
+    "name": "군산 흰찰쌀보리",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 군산시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "52130"
+    ],
+    "sourceUrl": "https://www.jbares.go.kr/index.jbares?menuCd=DOM_000000105001001000",
+    "sourceTitle": "전북특별자치도 농업기술원 · 지역별 특산물",
+    "shortDescription": "군산의 지역 특산물로 소개되는 흰찰쌀보리를 담았습니다.",
+    "icon": "🌾",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jbares-specialties",
+    "sourceArea": "전북 군산시",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-iksan-sweetpotato",
+    "name": "익산 고구마",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 익산시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "52140"
+    ],
+    "sourceUrl": "https://www.jbares.go.kr/index.jbares?menuCd=DOM_000000105001001000",
+    "sourceTitle": "전북특별자치도 농업기술원 · 지역별 특산물",
+    "shortDescription": "익산의 지역 특산물로 소개되는 고구마를 담았습니다.",
+    "icon": "🍠",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jbares-specialties",
+    "sourceArea": "전북 익산시",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-jeongeup-oats",
+    "name": "정읍 귀리",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 정읍시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "52180"
+    ],
+    "sourceUrl": "https://www.jbares.go.kr/index.jbares?menuCd=DOM_000000105001001000",
+    "sourceTitle": "전북특별자치도 농업기술원 · 지역별 특산물",
+    "shortDescription": "정읍의 지역 특산물로 소개되는 귀리를 담았습니다.",
+    "icon": "🌾",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jbares-specialties",
+    "sourceArea": "전북 정읍시",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-namwon-woodcraft",
+    "name": "남원 목기",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 남원시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "craft",
+    "adminCodes": [
+      "52190"
+    ],
+    "sourceUrl": "https://encykorea.aks.ac.kr/Article/E0018603",
+    "sourceTitle": "한국학중앙연구원 · 한국민족문화대백과사전 목기장",
+    "shortDescription": "남원의 목공예 전통을 담은 목기 기념 카드입니다.",
+    "icon": "🥣",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "namwon-woodcraft",
+    "sourceArea": "전북 남원시",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-gimje-rice",
+    "name": "김제 쌀",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 김제시",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "52210"
+    ],
+    "sourceUrl": "https://www.jbares.go.kr/index.jbares?menuCd=DOM_000000105001001000",
+    "sourceTitle": "전북특별자치도 농업기술원 · 지역별 특산물",
+    "shortDescription": "김제의 지역 특산물로 소개되는 쌀을 담았습니다.",
+    "icon": "🌾",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jbares-specialties",
+    "sourceArea": "전북 김제시",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-wanju-ginger",
+    "name": "완주 생강",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 완주군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "52710"
+    ],
+    "sourceUrl": "https://www.jbares.go.kr/index.jbares?menuCd=DOM_000000105001001000",
+    "sourceTitle": "전북특별자치도 농업기술원 · 지역별 특산물",
+    "shortDescription": "완주의 지역 특산물로 소개되는 생강을 담았습니다.",
+    "icon": "🫚",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jbares-specialties",
+    "sourceArea": "전북 완주군",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-jinan-redginseng",
+    "name": "진안 홍삼",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 진안군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "52720"
+    ],
+    "sourceUrl": "https://www.jbares.go.kr/index.jbares?menuCd=DOM_000000105001001000",
+    "sourceTitle": "전북특별자치도 농업기술원 · 지역별 특산물",
+    "shortDescription": "진안의 지역 특산물로 소개되는 홍삼을 담았습니다.",
+    "icon": "🌱",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jbares-specialties",
+    "sourceArea": "전북 진안군",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-muju-wildgrape",
+    "name": "무주 머루",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 무주군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "52730"
+    ],
+    "sourceUrl": "https://www.jbares.go.kr/index.jbares?menuCd=DOM_000000105001001000",
+    "sourceTitle": "전북특별자치도 농업기술원 · 지역별 특산물",
+    "shortDescription": "무주의 지역 특산물로 소개되는 머루를 담았습니다.",
+    "icon": "🍇",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jbares-specialties",
+    "sourceArea": "전북 무주군",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-jangsu-apple",
+    "name": "장수 사과",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 장수군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "52740"
+    ],
+    "sourceUrl": "https://www.jbares.go.kr/index.jbares?menuCd=DOM_000000105001001000",
+    "sourceTitle": "전북특별자치도 농업기술원 · 지역별 특산물",
+    "shortDescription": "장수의 지역 특산물로 소개되는 사과를 담았습니다.",
+    "icon": "🍎",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jbares-specialties",
+    "sourceArea": "전북 장수군",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-imsil-cheese",
+    "name": "임실 치즈",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 임실군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "cheese",
+    "adminCodes": [
+      "52750"
+    ],
+    "sourceUrl": "https://www.imsil.go.kr/tour/index.imsil?menuCd=DOM_000000204003002000",
+    "sourceTitle": "임실군 문화관광 · 임실특산물",
+    "shortDescription": "임실의 치즈 문화를 담은 지역 기념 카드입니다.",
+    "icon": "🧀",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "imsil-cheese",
+    "sourceArea": "전북 임실군",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-sunchang-raspberry",
+    "name": "순창 복분자",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 순창군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "fruit",
+    "adminCodes": [
+      "52770"
+    ],
+    "sourceUrl": "https://www.jbares.go.kr/index.jbares?menuCd=DOM_000000105001001000",
+    "sourceTitle": "전북특별자치도 농업기술원 · 지역별 특산물",
+    "shortDescription": "순창의 지역 특산물로 소개되는 복분자를 담았습니다.",
+    "icon": "🫐",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jbares-specialties",
+    "sourceArea": "전북 순창군",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  },
+  {
+    "id": "loot-jeonbuk-buan-mulberry",
+    "name": "부안 참뽕",
+    "region": "전북",
+    "regionId": "region-jeonbuk",
+    "originLabel": "전북 부안군",
+    "scope": "local",
+    "scopeLabel": "지역 특산품",
+    "category": "food",
+    "adminCodes": [
+      "52800"
+    ],
+    "sourceUrl": "https://www.jbares.go.kr/index.jbares?menuCd=DOM_000000105001001000",
+    "sourceTitle": "전북특별자치도 농업기술원 · 지역별 특산물",
+    "shortDescription": "부안의 지역 특산물로 소개되는 참뽕을 담았습니다.",
+    "icon": "🌿",
+    "sourceKind": "official-local-specialty",
+    "sourceId": "jbares-specialties",
+    "sourceArea": "전북 부안군",
+    "adminMappingScope": "municipality-containing-origin",
+    "regionDefault": false,
+    "tags": [
+      "지역특산품"
+    ]
+  }
+]

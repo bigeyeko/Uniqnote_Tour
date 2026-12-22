@@ -1,0 +1,281 @@
+/* Quiet map typography. Load after every existing map/UI stylesheet.
+   Region/city icon contract: iconSize [24,24], iconAnchor [12,12], then
+   <span class="region-anchor" aria-hidden="true"></span>
+   <span class="region-label">…</span> (city: city-map-label).
+   #map.labels-visible exposes names without changing the marker hit areas.
+   .label-west/.label-east/.label-below are optional collision-aware placements.
+   Boundary tooltips: map-region-name / map-district-name / map-place-name.
+   Keep the existing map-stamp markup for recorded visits. */
+
+#map {
+  --map-label-ink: #292e2a;
+  --map-label-halo: 0 1px 1px #ffffff, 1px 0 1px #ffffffd9,
+    -1px 0 1px #ffffffd9, 0 -1px 1px #ffffffd9, 0 0 6px #ffffffdf;
+}
+
+#map :is(.region-map-icon, .city-map-icon) {
+  width: 24px;
+  height: 24px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  filter: none;
+  overflow: visible;
+  color: var(--map-label-ink);
+  font-family: var(--font);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Old decorative scenes never reappear in a saved/exported document. */
+#map .region-mini-scene,
+#map .region-progress-count {
+  display: none !important;
+}
+
+#map .region-anchor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 4px;
+  height: 4px;
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 0;
+  background: #52614cbf;
+  box-shadow: 0 0 0 1px #ffffffe6;
+  pointer-events: none;
+  transition: width 130ms ease, height 130ms ease, background 130ms ease;
+}
+
+#map .city-map-icon .region-anchor {
+  width: 3px;
+  height: 3px;
+}
+
+/* A recorded region keeps its actual visit stamp; its name still appears on hover. */
+#map .region-visit-stamp {
+  position:absolute;
+  left:50%; top:50%;
+  width:42px; height:42px;
+  transform:translate(-50%,-50%) rotate(-9deg);
+  border-width:1px; outline-offset:-3px;
+  pointer-events:none;
+}
+#map .region-visit-stamp img { width:24px; height:24px; }
+#map .region-visit-stamp .stamp-wordmark { font-size:9px; margin:2px 0 4px; letter-spacing:.04em; }
+#map .region-visit-stamp .stamp-date { font-size:5px; margin-top:-1px; }
+#map .region-visit-stamp .stamp-caption { display:none; }
+#map .has-visit-stamp :is(.region-label,.city-map-label) { margin-top:-9px; }
+#map .has-visit-stamp:is(.label-west,.label-east,.label-below) :is(.region-label,.city-map-label) { margin-top:0; }
+
+#map :is(.region-map-icon, .city-map-icon).completed .region-anchor {
+  background: #272b28;
+  outline: 1px solid #272b28;
+  outline-offset: 2px;
+}
+
+#map :is(.region-label, .city-map-label) {
+  position: absolute;
+  inset: auto;
+  top: 0;
+  left: 50%;
+  display: block;
+  width: max-content;
+  height: auto;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  translate: none;
+  transform: translate(-50%, calc(-100% - 4px));
+  border: 0 !important;
+  border-radius: 0;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none;
+  color: var(--map-label-ink);
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: .035em;
+  text-align: center;
+  text-shadow: var(--map-label-halo);
+  white-space: nowrap;
+  word-break: keep-all;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 150ms ease, visibility 150ms ease;
+}
+
+#map .city-map-label {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .015em;
+}
+
+#map .region-map-icon.completed .region-label::after {
+  content: none;
+}
+
+#map :is(.region-map-icon, .city-map-icon):is(:hover, :focus, :focus-within, .is-hovered),
+#map :is(.region-map-icon, .city-map-icon).chosen {
+  z-index: 1600 !important;
+  outline: none;
+}
+
+#map :is(.region-map-icon, .city-map-icon):is(:hover, :focus, :focus-within, .is-hovered, .chosen) :is(.region-label, .city-map-label),
+#map.labels-visible :is(.region-label, .city-map-label) {
+  color: var(--map-label-ink);
+  opacity: 1;
+  visibility: visible;
+}
+
+#map :is(.region-map-icon, .city-map-icon):is(:hover, :focus, .is-hovered) .region-anchor {
+  width: 6px;
+  height: 6px;
+  background: #262c27;
+}
+
+#map :is(.region-map-icon, .city-map-icon):focus-visible .region-anchor {
+  outline: 2px solid #262c27;
+  outline-offset: 4px;
+}
+
+#map :is(.region-map-icon, .city-map-icon).label-west :is(.region-label, .city-map-label) {
+  top: 50%;
+  left: 0;
+  transform: translate(calc(-100% - 5px), -50%);
+  text-align: right;
+}
+
+#map :is(.region-map-icon, .city-map-icon).label-east :is(.region-label, .city-map-label) {
+  top: 50%;
+  left: 100%;
+  transform: translate(5px, -50%);
+  text-align: left;
+}
+
+#map :is(.region-map-icon, .city-map-icon).label-below :is(.region-label, .city-map-label) {
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, 4px);
+}
+
+/* The region under the pointer can name itself anywhere inside its boundary. */
+#map .leaflet-tooltip:is(.map-region-name, .map-district-name, .map-place-name) {
+  padding: 0;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--map-label-ink);
+  box-shadow: none !important;
+  filter: none;
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: .035em;
+  text-shadow: var(--map-label-halo);
+  pointer-events: none;
+}
+
+#map .leaflet-tooltip.map-district-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .015em;
+}
+
+#map .leaflet-tooltip.map-place-name {
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+#map .leaflet-tooltip:is(.map-region-name, .map-district-name, .map-place-name)::before,
+#map .leaflet-tooltip:is(.map-region-name, .map-district-name, .map-place-name)::after {
+  display: none !important;
+}
+
+/* Optional companion button next to “전국 보기”. */
+.map-top-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  flex: 0 0 auto;
+  pointer-events: auto;
+}
+
+.map-label-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 43px;
+  padding: 10px 13px;
+  border: 1px solid #cecece;
+  border-radius: 0;
+  background: #ffffffed;
+  color: #535353;
+  box-shadow: none;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.map-label-toggle:hover {
+  background: #f4f4f4;
+}
+
+.map-label-toggle[aria-pressed="true"] {
+  background: #303030;
+  border-color: #303030;
+  color: #ffffff;
+}
+
+.map-label-toggle:focus-visible {
+  outline: 2px solid #353535;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  #map .region-label { font-size: 16px; }
+  #map .city-map-label { font-size: 14px; }
+  #map .leaflet-tooltip.map-region-name { font-size: 16px; }
+  #map .leaflet-tooltip.map-district-name { font-size: 14px; }
+  .map-top-actions { gap: 5px; }
+  .map-label-toggle { min-height: 43px; padding: 10px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #map .region-anchor,
+  #map :is(.region-label, .city-map-label) {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  #map :is(.region-label, .city-map-label),
+  #map .leaflet-tooltip:is(.map-region-name, .map-district-name, .map-place-name) {
+    color: CanvasText;
+    text-shadow: none;
+  }
+  #map .region-anchor { background: ButtonText; }
+}
+
+@media print {
+  .map-label-toggle { display: none !important; }
+  #map :is(.region-label, .city-map-label) { opacity: 1; visibility: visible; }
+}

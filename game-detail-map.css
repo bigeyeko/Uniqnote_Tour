@@ -1,0 +1,151 @@
+/* Geographic chapter: a coastal chart, with one small pennant for a town,
+   one note for a stop, a pair for neighbouring stops and the owner's seal. */
+#map.leaflet-container {
+  --map-label-ink: #112f44;
+  --map-label-halo: 0 1px 1px #fffde8, 0 -1px 1px #fffde8, 1px 0 1px #fffde8,
+    -1px 0 1px #fffde8, 0 0 5px #ffffffe6, 0 0 10px #ffffffe6;
+  background-color: #7acace !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='209' height='156' viewBox='0 0 209 156'%3E%3Cg fill='none' stroke='%23effffe' stroke-opacity='.44' stroke-linecap='round' stroke-width='1.35'%3E%3Cpath d='M13 36q6 4 12 0 6 4 12 0 6 4 12 0m-20 5h8M119 115q5 3 10 0 5 3 10 0m-9 4h3M174 18h10M48 126h13'/%3E%3Cpath d='m82 70 6 0m9-6h13m45 11h23m-14 4h5M12 96h8' stroke-opacity='.52'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 60% 38%,#b3ece0 0%,#92dbda 40%,#64b9cf 100%) !important;
+  background-size: 209px 156px,100% 100% !important;
+}
+#map .leaflet-atlas-pane canvas {
+  filter: saturate(1.25) drop-shadow(0 2px 0 #fde9ac) drop-shadow(0 3px 0 #497a76)
+    drop-shadow(0 2px 0 #fffff2be) drop-shadow(0 5px 5px #18486b30);
+}
+#map .leaflet-control-zoom {
+  border-color:#14354a !important;
+  box-shadow: 0 2px 0 #12314244 !important;
+}
+#map .leaflet-control-zoom a {
+  color:#ffe5a7 !important; background:#163548 !important;
+  border-color:#45606a !important; font-weight:500;
+}
+#map .leaflet-control-zoom a:hover,
+#map .leaflet-control-zoom a:focus-visible {
+  color:#19394b !important; background:#fff7dc !important;
+}
+#map .leaflet-control-zoom a.leaflet-disabled { color:#6b8190 !important; }
+#map .leaflet-control-attribution,
+#map .leaflet-control-attribution a { color:#345465 !important; }
+
+#map .tour-pin {
+  --pin:#18394f;
+  --note:#ffde87;
+  --cx:21px;
+  --cy:38px;
+  --up:36px;
+  --down:8px;
+  --side:20px;
+  --offset:-15px;
+  position:absolute;
+  border:none; outline:none; background:none; box-shadow:none;
+  -webkit-tap-highlight-color:transparent;
+  overflow:visible;
+  cursor:pointer;
+}
+#map .tour-pin.tour-gate { --cx:10px; --pin:#164764; }
+#map .tour-pin.tour-nearby { --pin:#15314b; }
+#map .tour-pin.tour-wish { --pin:#c7573c; --note:#fff2bd; }
+#map .tour-pin.tour-current { --pin:#ac4732; --note:#fff2bd; }
+#map .tour-pin.tour-sealed {
+  --cx:24px; --cy:24px; --up:30px; --down:29px; --side:31px; --offset:0px;
+}
+#map .tour-pin .tour-glyph {
+  position:absolute; inset:0;
+  display:block;
+  transform-origin:var(--cx) var(--cy);
+  transform:scale(.83);
+  transition:transform .16s cubic-bezier(.16,.72,.33,1.4);
+  filter:drop-shadow(0 2px 2px #00314f47);
+  pointer-events:none;
+}
+#map .tour-pin .tour-pin-art { display:block; overflow:visible; }
+#map .tour-stop .tour-glyph { transform:scale(.73); }
+#map .tour-sealed .tour-glyph { transform:none; }
+#map .tour-stop.tour-nearby .tour-glyph { transform:scale(.84); }
+#map .tour-stop.tour-current .tour-glyph { transform:scale(.98); }
+#map .tour-pin:is(:hover,:focus-visible) {
+  z-index:1800 !important;
+  --pin:#234f6e; --note:#fff7cc;
+}
+#map .tour-pin:is(:hover,:focus-visible) .tour-glyph {
+  transform:scale(1.02);
+  filter:drop-shadow(0 0 2px #fffffc) drop-shadow(0 3px 3px #02293865);
+}
+#map .tour-pin:focus-visible .tour-glyph {
+  outline:2px solid #102e4c;
+  outline-offset:2px;
+}
+#map .tour-pin .tour-stop-name {
+  position:absolute;
+  left:calc(var(--cx) + var(--name-shift,0px)); top:calc(var(--cy) - var(--up));
+  width:max-content;
+  max-width:min(222px,60vw);
+  transform:translate(-50%,-100%);
+  color:var(--map-label-ink);
+  text-shadow:var(--map-label-halo);
+  border:0; background:none; box-shadow:none;
+  letter-spacing:-.01em;
+  font:650 0.94rem/1.38 var(--font);
+  text-align:center;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  pointer-events:none;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity .14s,visibility .14s;
+}
+#map .tour-pin.tour-gate .tour-stop-name { font-size:1rem; }
+#map .tour-name-bottom .tour-stop-name {
+  top:calc(var(--cy) + var(--down)); transform:translate(-50%,0);
+}
+#map .tour-name-left .tour-stop-name, #map .tour-name-right .tour-stop-name {
+  top:calc(var(--cy) + var(--offset));
+  left:calc(var(--cx) - var(--side));
+  transform:translate(-100%,-50%);
+  text-align:right;
+}
+#map .tour-name-right .tour-stop-name {
+  left:calc(var(--cx) + var(--side));
+  transform:translate(0,-50%);
+  text-align:left;
+}
+#map.labels-visible .tour-pin.tour-labeled .tour-stop-name,
+#map .tour-pin:is(:hover,:focus-visible) .tour-stop-name { opacity:1; visibility:visible; }
+#map .tour-stop-count { display:none; color:#163344; font-size:.82rem; font-weight:550; }
+#map .tour-pin:is(:hover,:focus-visible) .tour-stop-count { display:block; }
+#map .tour-pin .tour-visit-seal {
+  width:48px; height:48px; box-sizing:border-box;
+  color:#15374a; border:1.5px solid #173a50;
+  outline:1px solid #b69346; outline-offset:-4px;
+  background:#fffbea;
+}
+#map .tour-pin .tour-visit-seal img { width:26px; height:26px; }
+#map .tour-pin .tour-visit-seal .stamp-caption { display:none; }
+#map .tour-pin .tour-visit-seal .stamp-date { font-size:6px; margin-top:-1px; line-height:1.1; }
+#map .tour-pin .tour-visit-seal .stamp-wordmark {
+  font-size:10px; margin:2px 0 3px; letter-spacing:.02em;
+}
+#map .tour-pin .tour-seal-stack {
+  position:absolute; right:-7px; top:-6px;
+  background:#15374a;
+  display:grid; place-items:center;
+  border:1px solid #ffdc87;
+  border-radius:50%;
+  width:22px; height:22px;
+}
+#map .tour-pin .tour-seal-stack svg { width:20px; height:20px; }
+#map.picking .tour-pin { cursor:crosshair; }
+#map .map-district-name { letter-spacing:.01em; }
+#map .leaflet-tooltip.map-region-name, #map .leaflet-tooltip.map-district-name {
+  text-shadow:var(--map-label-halo); color:var(--map-label-ink);
+}
+@media(prefers-reduced-motion:reduce) {
+  #map .tour-pin .tour-glyph,#map .tour-pin .tour-stop-name { transition:none; }
+}
+@media(forced-colors:active) {
+  #map .tour-pin .tour-stop-name { color:CanvasText; text-shadow:none; background:Canvas; }
+  #map .tour-pin .tour-glyph { forced-color-adjust:none; }
+}

@@ -1,0 +1,84 @@
+{
+  "version": "4.2.0",
+  "retrievedAt": "2026-12-12",
+  "gameUpdatedAt": "2026-12-22",
+  "referenceDate": "2025년 12월 31일",
+  "inhabitedCount": 484,
+  "uninhabitedCount": 2904,
+  "extraCount": 1,
+  "islandCount": 3389,
+  "regionCount": 17,
+  "cityCount": 269,
+  "lootCount": 276,
+  "totalCount": 6789,
+  "mappedCount": 6765,
+  "unmappedCount": 24,
+  "coordinateNote": "행정명·코드는 행정안전부 법정동 코드 배포본을 사용했어요. 시·군·구 경계는 OpenStreetMap의 게임용 단순화 경계이며 공식 경계 확정자료는 아니에요. 대표점은 해당 경계 안에서 대조했어요. 관광지·마을은 공공 표준자료와 공식 안내자료의 주소·좌표를 대조했고, 섬은 해양수산부·한국섬진흥원 명단과 공개 지형을 사용했어요. 기존 여행권역 배경은 2018 통계청 자료 기반의 게임용 구분이에요.",
+  "sources": [
+    {
+      "name": "한국섬진흥원",
+      "url": "https://kidi.re.kr/islandStatis",
+      "count": 484
+    },
+    {
+      "name": "해양수산부",
+      "url": "https://uii.mof.go.kr/UII/mn/repo/stt/view.do",
+      "count": 2904
+    },
+    {
+      "name": "OpenStreetMap / Geofabrik",
+      "url": "https://download.geofabrik.de/asia/south-korea.html",
+      "license": "ODbL 1.0"
+    },
+    {
+      "name": "GeoNames",
+      "url": "https://www.geonames.org/about.html",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license": "Public domain"
+    },
+    {
+      "name": "행정안전부 법정동 코드 전체자료",
+      "url": "https://www.code.go.kr/stdcode/regCodeL.do",
+      "count": 269,
+      "referenceDate": "2026-11-25"
+    },
+    {
+      "name": "전국관광지정보표준데이터",
+      "url": "https://www.data.go.kr/data/15021141/standard.do"
+    },
+    {
+      "name": "전국농어촌체험휴양마을표준데이터",
+      "url": "https://www.data.go.kr/data/15013113/standard.do"
+    },
+    {
+      "name": "전국박물관미술관정보표준데이터",
+      "url": "https://www.data.go.kr/data/15017323/standard.do"
+    },
+    {
+      "name": "국립농산물품질관리원 지리적표시 등록현황",
+      "url": "https://data.mafra.go.kr/opendata/data/indexOpenDataDetail.do?data_id=20220204000000001691",
+      "referenceDate": "2026-03-17"
+    }
+  ],
+  "administrativeCount": 269,
+  "poiCount": 3105,
+  "legacyLocalityCount": 9,
+  "adminSourceDate": "2026-11-25",
+  "autonomousMunicipalities": 227,
+  "nonAutonomousDistricts": 39,
+  "currentProvinceCount": 16,
+  "nationalCoverage": {
+    "officialAdministrativeEntries": 269,
+    "provinceCount": 16,
+    "travelRegions": 17,
+    "touristAndVillagePlaces": 3105,
+    "specialtyCards": 142,
+    "gameCards": 134,
+    "preservedPriorIds": 3546,
+    "poisAreExhaustive": false
+  }
+}

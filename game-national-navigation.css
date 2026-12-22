@@ -1,0 +1,24 @@
+/* Compact hierarchical exploration; loaded before the monochrome finish. */
+.region-breadcrumb{flex-wrap:wrap;gap:0 9px;margin-bottom:9px;font-size:12px}
+.region-breadcrumb .text-button{min-height:30px;font-size:12px;padding:4px 0}
+.region-breadcrumb>*:not(:first-child)::before{content:'/';display:inline-block;margin-right:9px;color:#999;font-weight:400}
+.region-breadcrumb>span{gap:0;white-space:normal;line-height:1.6}
+.region-explorer{padding-top:14px;padding-bottom:19px;margin-bottom:17px}
+.region-explorer h2{font-size:25px;margin-bottom:7px}
+.region-explorer-summary{word-break:keep-all;font-size:13px;line-height:1.7;margin-bottom:7px;color:#626262}
+.region-explorer-hint{font-size:13px;line-height:1.7}
+.region-explorer-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.region-explorer-actions button{min-height:39px;padding:9px 12px;font-size:12px;border-radius:0}
+.region-coverage-note{font-size:12px;line-height:1.7;color:#777;margin:12px 0 0}
+.place-group-title{color:#555}
+.district-loot-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:23px 0}
+.district-loot-preview article{padding:18px;border:1px solid #ddd;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center}
+.district-loot-preview .uq-object-art{width:124px;height:124px;color:#565656}
+.district-loot-preview h3{margin:12px 0 7px;font-size:18px;font-weight:600}
+.district-loot-preview p{font-size:13px;line-height:1.6;margin:0 0 9px;color:#737373}
+.district-loot-preview a{font-size:12px;margin-top:14px;color:#555;text-underline-offset:3px}
+.uq-stage-loot-icon .uq-object-art{width:115px;height:115px;max-width:100%;color:#444}
+.uq-stage-loot-icon:has(.uq-object-art){display:flex;justify-content:center;align-items:center;background:transparent!important;margin:12px auto 6px;width:120px;height:120px}
+.loot-toolbar .visually-hidden{position:absolute!important}
+@media(max-width:760px){.region-explorer{padding:13px 22px 17px}.region-explorer h2{font-size:23px}.region-explorer-actions button{min-height:42px;font-size:13px}.region-breadcrumb{font-size:12px}.district-loot-preview{grid-template-columns:1fr 1fr}.district-loot-preview article{padding:12px}.district-loot-preview h3{font-size:16px}}
+@media(max-height:700px){.region-explorer-hint{display:none}.region-explorer{padding-top:8px;padding-bottom:12px;margin-bottom:12px}.region-explorer h2{font-size:22px}.region-explorer-actions{margin-top:10px}}

@@ -1,0 +1,55 @@
+/* Two eras of travel, one saved passport. */
+.stamp-wordmark { display:block; font-size:22px; line-height:1.15; font-weight:750; letter-spacing:.12em; text-align:center; margin:6px 0 10px; }
+.stamp-navy img { filter:none; mix-blend-mode:multiply; }
+.stamp-navy .stamp-caption { font-size:7px; letter-spacing:.09em; }
+.map-stamp .stamp-wordmark { font-size:12px; letter-spacing:.07em; margin:3px 0 5px; }
+.stamp-card .stamp-wordmark { font-size:19px; margin:4px 0 8px; }
+.navy-row-wordmark { font-size:10px; font-weight:750; line-height:1.15; text-align:center; letter-spacing:.03em; color:#424242; }
+.island-icon img { filter:none; }
+.stamp-type-field { border:0; padding:0; margin:0 0 6px; min-width:0; }
+.stamp-type-field legend { padding:0; margin-bottom:10px; font-size:14px; font-weight:650; color:#343434; }
+.stamp-type-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.field .stamp-type-option { display:flex; gap:11px; align-items:center; padding:15px 13px; margin:0; border:1px solid #d8d8d8; background:#fff; cursor:pointer; }
+.field .stamp-type-option:has(input:checked) { border-color:#333; background:#f5f5f5; }
+.field .stamp-type-option:focus-within { outline:2px solid #333; outline-offset:3px; }
+.stamp-type-option input { appearance:none; -webkit-appearance:none; flex:0 0 15px; width:15px; height:15px; min-height:0; padding:0; margin:0; border:1px solid #9b9b9b; border-radius:0; background:#fff; box-shadow:none; }
+.stamp-type-option input:checked { border-color:#303030; background:#303030; box-shadow:inset 0 0 0 3px #fff; }
+.stamp-type-option strong { display:block; font-size:14px; font-weight:650; }
+.stamp-type-option small { display:block; font-size:11px; font-weight:400; color:#747474; line-height:1.5; margin-top:4px; }
+.stamp-selection-preview { display:flex; align-items:center; gap:20px; padding:17px 2px 8px; min-height:116px; }
+.stamp-selection-preview>.stamp-round { width:84px; height:84px; flex-shrink:0; outline-offset:-5px; }
+.stamp-selection-preview>.stamp-round img { width:46px; height:46px; }
+.stamp-selection-preview .stamp-wordmark { font-size:17px; margin:3px 0 6px; }
+.stamp-selection-preview .stamp-date { font-size:8px; }
+.stamp-selection-preview .stamp-caption { display:none; }
+.stamp-selection-preview strong { font-size:13px; font-weight:600; }
+.stamp-selection-preview p { margin:5px 0 6px; color:#777; font-size:12px; line-height:1.65; }
+.stamp-selection-preview .text-button { font-size:12px; text-decoration:underline; text-underline-offset:4px; }
+.stamp-logo-grid { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid #dedede; border-bottom:1px solid #dedede; margin:24px 0; }
+.stamp-logo-grid>section { display:flex; flex-direction:column; align-items:center; padding:20px 16px; text-align:center; }
+.stamp-logo-grid>section+section { border-left:1px solid #dedede; }
+.stamp-logo-grid h3 { font-size:16px; margin:0 0 22px; }
+.stamp-logo-grid p { font-size:12px; line-height:1.75; margin:18px 0 12px; color:#747474; }
+.stamp-logo-grid button { font-size:12px; }
+.stamp-logo-grid .text-button { margin-top:12px; }
+.visit-stamp-line { display:flex; align-items:center; gap:16px; padding:8px 0 17px; }
+.visit-stamp-line>span:last-child { font-size:13px; font-weight:600; color:#454545; }
+.visit-stamp-line small { display:block; margin-top:5px; font-size:9px; letter-spacing:.12em; font-weight:400; color:#888; }
+.visit-mini-stamp.stamp-round { width:62px; height:62px; flex:0 0 62px; border-width:1.2px; outline-offset:-4px; }
+.visit-mini-stamp img { width:33px; height:33px; }
+.visit-mini-stamp .stamp-date { font-size:7px; }
+.visit-mini-stamp .stamp-caption { display:none; }
+.visit-mini-stamp .stamp-wordmark { font-size:12px; margin:3px 0 5px; }
+.passport-stamp-types { display:flex; justify-content:center; flex-wrap:wrap; gap:6px 12px; margin:7px 0 0; font-size:10px; color:#818181; }
+.passport-stamp-types>span+span::before { content:'·'; margin-right:12px; }
+.uq-stage-flag b { white-space:pre-line; text-align:center; }
+.uq-stamp-navy .uq-stage-flag b { font-size:10px; letter-spacing:.04em; }
+.uq-stamp-navy .uq-stage-ground-stamp>b { font-size:10px; letter-spacing:.03em; }
+.uq-stamp-navy .uq-stage-logo { filter:none; object-fit:contain; mix-blend-mode:multiply; }
+@media(max-width:480px) {
+  .field .stamp-type-option { padding:12px 9px; gap:8px; }
+  .stamp-type-option strong { font-size:13px; }
+  .stamp-type-option small { font-size:10px; }
+  .stamp-logo-grid { grid-template-columns:1fr; }
+  .stamp-logo-grid>section+section { border-left:0; border-top:1px solid #dedede; }
+}

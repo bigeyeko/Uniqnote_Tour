@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "scope": "Final focused Node VM execution of unchanged application functions; no browser and no app mutation.",
+  "applicationSHA256": "b2fc115522f373537cf3d0a71af935965c6cb96600dd3c88f30fde1a8ef8221b",
+  "dataCount": 6789,
+  "administrativeCount": 269,
+  "lootCount": 276,
+  "executedFunctions": [
+    "today",
+    "validDate",
+    "cleanVisit",
+    "cleanStampImage",
+    "sanitizeState",
+    "rebuild",
+    "descendants",
+    "ancestry",
+    "record",
+    "lootOptions",
+    "lootFor"
+  ],
+  "checks": [
+    {
+      "name": "first-reward:poi-highlight-jeonju-hanok-village",
+      "pass": true,
+      "detail": {
+        "place": "전주한옥마을",
+        "expected": "전주 한지",
+        "actual": "전주 한지",
+        "actualId": "loot-jeonbuk-hanji",
+        "ancestry": [
+          {
+            "id": "poi-highlight-jeonju-hanok-village",
+            "name": "전주한옥마을",
+            "adminCode": "52111"
+          },
+          {
+            "id": "admin-sig-52111",
+            "name": "완산구",
+            "adminCode": "52111"
+          },
+          {
+            "id": "city-geonames-1845457",
+            "name": "전주시",
+            "adminCode": "52110"
+          },
+          {
+            "id": "region-jeonbuk",
+            "name": "전북",
+            "adminCode": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "first-reward:poi-highlight-namwon-gwanghalluwon",
+      "pass": true,
+      "detail": {
+        "place": "광한루원",
+        "expected": "남원 목기",
+        "actual": "남원 목기",
+        "actualId": "loot-jeonbuk-namwon-woodcraft",
+        "ancestry": [
+          {
+            "id": "poi-highlight-namwon-gwanghalluwon",
+            "name": "광한루원",
+            "adminCode": "52190"
+          },
+          {
+            "id": "city-geonames-1840378",
+            "name": "남원시",
+            "adminCode": "52190"
+          },
+          {
+            "id": "region-jeonbuk",
+            "name": "전북",
+            "adminCode": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "first-reward:poi-highlight-imsil-cheese-theme-park",
+      "pass": true,
+      "detail": {
+        "place": "임실치즈테마파크",
+        "expected": "임실 치즈",
+        "actual": "임실 치즈",
+        "actualId": "loot-jeonbuk-imsil-cheese",
+        "ancestry": [
+          {
+            "id": "poi-highlight-imsil-cheese-theme-park",
+            "name": "임실치즈테마파크",
+            "adminCode": "52750"
+          },
+          {
+            "id": "city-geonames-1843583",
+            "name": "임실군",
+            "adminCode": "52750"
+          },
+          {
+            "id": "region-jeonbuk",
+            "name": "전북",
+            "adminCode": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "tomato-not-seoul-gangseo",
+      "pass": true,
+      "detail": {
+        "seoulGangseo": [
+          "postcard-11500"
+        ],
+        "busanGangseo": [
+          "loot-gi-086"
+        ]
+      }
+    },
+    {
+      "name": "ilsan-yeolmu-not-deogyang",
+      "pass": true,
+      "detail": {
+        "deogyang": [
+          "postcard-41280"
+        ],
+        "ilsanEast": [
+          "loot-gi-115"
+        ],
+        "ilsanWest": [
+          "loot-gi-115"
+        ]
+      }
+    },
+    {
+      "name": "udo-peanut-only-explicit-island-ids",
+      "pass": true,
+      "detail": {
+        "allowedIds": [
+          "kidi-501101006"
+        ],
+        "actualRecipients": [
+          "kidi-501101006"
+        ],
+        "sameNameDifferentIdReceivesPeanut": false
+      }
+    },
+    {
+      "name": "269-admin-areas-have-destination-descendants",
+      "pass": true,
+      "detail": {
+        "administrativeCount": 269,
+        "areasWithPoiOrVillage": 269,
+        "areasWithStrictPoi": 263,
+        "minimumDestinationCount": 1,
+        "emptyAreas": []
+      }
+    },
+    {
+      "name": "all-prior-place-and-loot-ids-retained",
+      "pass": true,
+      "detail": {
+        "priorPlaceCount": 6789,
+        "priorLootCount": 276,
+        "missingPlaceIds": [],
+        "missingLootIds": []
+      }
+    },
+    {
+      "name": "sanitizeState-loads-all-prior-place-records-and-loot",
+      "pass": true,
+      "detail": {
+        "submittedRecords": 6789,
+        "acceptedRecords": 6789,
+        "acceptedLootKinds": 276,
+        "error": null
+      }
+    }
+  ]
+}

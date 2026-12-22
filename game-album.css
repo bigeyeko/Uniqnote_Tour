@@ -1,0 +1,291 @@
+/* Travel album: all rules scoped to the three journal views. */
+:is(#passportView,#lootView,#collectionsView) {
+  --ink:#112e42;
+  --album-text:#4d605f;
+  --album-paper:#fffdf6;
+  --album-seam:#d5c8ae;
+  --album-gold:#896028;
+  --album-serif: "Iowan Old Style","AppleMyungjo","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang",Georgia,serif;
+  --album-field:#f6f1e5;
+  background-color:var(--album-field);
+  background-image:linear-gradient(104deg,#fff7 0,transparent 60%), radial-gradient(#6048200e .45px,transparent .85px);
+  background-size:cover,5px 5px;
+  color:var(--ink);
+  padding:clamp(1.125rem,3vw,2.5rem) max(4vw,calc((100vw - 1210px)/2)) 6rem;
+  font-variant-numeric:tabular-nums;
+  scrollbar-color:var(--album-seam) transparent;
+}
+:is(#passportView,#lootView,#collectionsView) .page-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  min-height:11rem;
+  padding:clamp(1.3rem,2.8vw,2.25rem);
+  margin:0 0 1.5rem;
+  position:relative;
+  isolation:isolate;
+  background:var(--ink);
+  border-bottom:3px solid #c4a465;
+  overflow:hidden;
+}
+:is(#passportView,#lootView,#collectionsView) .page-heading::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:linear-gradient(90deg,#112e42 5%,#112e42f2 27%,#112e42b2 43%,#112e4215 72%),var(--world-art,none);
+  background-size:cover,92% auto;
+  background-position:center,right 49%;
+  background-repeat:no-repeat;
+}
+#passportView .page-heading::before { background-position:center,right 30%; }
+#lootView .page-heading::before { background-position:center,right 72%; }
+:is(#passportView,#lootView,#collectionsView) .page-heading::after {
+  content:""; position:absolute; inset:7px; border:1px solid #f4d69666;
+  z-index:-1; pointer-events:none;
+}
+:is(#passportView,#lootView,#collectionsView) .page-heading h1 {
+  font-family:var(--album-serif);
+  font-size:clamp(1.75rem,2.9vw,2.375rem);
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:-.045em;
+  margin:0 0 .5rem;
+  color:#fffdf5;
+  text-wrap:balance; word-break:keep-all;
+}
+:is(#passportView,#lootView,#collectionsView) .page-heading p {
+  font-size:1rem; letter-spacing:-.012em; color:#fcf8ef;
+  line-height:1.7; text-shadow:0 1px 4px #10283c; word-break:keep-all; text-wrap:balance;
+}
+:is(#passportView,#lootView,#collectionsView) .page-eyebrow {
+  display:flex; align-items:center; gap:.7rem;
+  letter-spacing:.16em; font-size:.75rem; font-weight:600; color:#f3d59b; margin:0 0 .875rem;
+}
+:is(#passportView,#lootView,#collectionsView) .page-eyebrow::before {
+  content:""; width:2.4rem; height:1px; background:currentColor; flex-shrink:0;
+}
+#passportView .owner-button, #collectionsView .album-tally {
+  display:inline-flex; align-items:center; gap:.6rem;
+  padding:.8rem 1.15rem; background:#0d293dee; border:1px solid #efd5a4;
+  color:#fffaf1; font-weight:550; font-size:.9375rem; letter-spacing:.02em;
+  margin:0; align-self:flex-end; white-space:pre-wrap;
+  word-break:keep-all; max-width:40%; overflow-wrap:anywhere;
+}
+#passportView .owner-button:hover { background:#18425a; }
+#passportView .owner-button svg { color:#e7bf7f; flex-shrink:0; }
+#passportView .passport-stats,#lootView .loot-summary {
+  display:flex; align-items:baseline; flex-wrap:wrap;
+  border:0; border-bottom:1px solid var(--album-seam); background:none;
+  padding:0 0 1.25rem; margin-bottom:1.6rem; gap:1rem 2rem; color:var(--album-text);
+}
+#lootView .loot-summary { gap:.45rem; }
+#passportView .passport-stats { align-items:center; min-height:0; }
+#passportView .passport-stats strong,#lootView .loot-summary strong {
+  font:600 2rem/1.1 Georgia,serif; letter-spacing:-.035em; color:var(--ink);
+}
+#passportView .passport-stats span,#lootView .loot-summary span { color:var(--album-text); font-size:.9375rem; }
+#passportView .passport-actions { gap:.625rem; border:0; padding-top:0; }
+#passportView .secondary,#lootView #lootMore {
+  background:var(--ink); color:var(--album-paper); border:1px solid var(--ink);
+  min-height:44px; font-size:.9375rem; padding:.72rem 1.2rem;
+}
+#passportView .secondary:hover,#lootView #lootMore:hover { background:#224e66; border-color:#224e66; }
+#passportView .passport-actions .secondary:last-child { background:none; color:var(--ink); border-color:#819092; }
+#passportView .passport-actions .secondary:last-child:hover {background:#fffaf0;}
+#passportView .passport-grid { gap:1.375rem; }
+#passportView .stamp-card {
+  background-color:var(--album-paper);
+  background-image:
+    linear-gradient(100deg,#f8f0dc71 0,transparent 28%),
+    repeating-linear-gradient(10deg,#f7f0db38 0 1px,transparent 1px 4px);
+  border:1px solid var(--album-seam); min-height:300px;
+  padding:1.1rem 1.35rem 1.45rem; text-align:center; align-content:start;
+  box-shadow:0 3px 0 -1px #e9dfca,0 8px 16px #1c342f09!important;
+  transition:border-color .2s,transform .2s;
+}
+#passportView .stamp-card:hover { border-color:#96713f; transform:translateY(-3px); }
+#passportView .stamp-card::after {
+  inset:2.9rem 0 auto; background:repeating-linear-gradient(to right,#cbbd9f 0 4px,transparent 4px 8px);
+}
+#passportView .stamp-card-top { font-size:.75rem; color:var(--album-gold); letter-spacing:.08em; margin-bottom:2.15rem; gap:.5rem; }
+#passportView .stamp-card-top>span:last-child { font-family:Georgia,serif; font-size:.875rem; }
+#passportView .stamp-card .stamp-round {
+  color:var(--ink); border-color:var(--ink); outline-color:var(--ink); background:transparent;
+  margin:0 auto 1.25rem;
+}
+#passportView .stamp-card:nth-child(even) .stamp-round { transform:rotate(6deg); }
+#passportView .stamp-card .stamp-navy { color:#235778; border-color:#235778; outline-color:#235778; }
+#passportView .stamp-card .stamp-date { font-size:.75rem; }
+#passportView .stamp-card .stamp-caption { margin-top:3px; letter-spacing:.07em; }
+#passportView .stamp-card h3 {
+  font-family:var(--album-serif); font-size:1.35rem; font-weight:700; color:var(--ink); word-break:keep-all;
+}
+#passportView .stamp-card p,#passportView .stamp-card .song-tag {font-size:.9rem; color:var(--album-text);}
+#passportView .stamp-card .song-tag {color:var(--album-gold);border-color:var(--album-seam);}
+#passportView .stamp-card .earned-stars { color:#956828; font-size:1rem; letter-spacing:.18em; line-height:1.5; }
+#passportView .passport-stamp-types { font-size:.8rem; color:var(--album-gold); }
+#passportView .passport-empty,#lootView .loot-empty {
+  position:relative; border:1px solid var(--album-seam); background:var(--album-paper);
+  padding:clamp(2rem,4vw,4rem) 1rem; color:var(--album-text); font-size:1rem; line-height:1.8;
+}
+#passportView .passport-empty::before { content:"";position:absolute; inset:.45rem; border:1px solid #ebdfc7; pointer-events:none; }
+#passportView .empty-icon {
+  width:12rem; height:6.75rem; background:none; color:var(--ink); border:0;
+  margin:0 auto 1.4rem;
+}
+#passportView .empty-icon svg { width:100%; height:auto; }
+#passportView .passport-empty h2,#lootView .loot-empty h2,#collectionsView .section-heading {
+  font-family:var(--album-serif); color:var(--ink); font-size:clamp(1.375rem,2.2vw,1.75rem); font-weight:700;
+}
+/* The front and back keep their existing button behavior and source links. */
+#lootView .collection-tip, #lootView .loot-results-count {font-size:.925rem; color:var(--album-text); line-height:1.65;}
+#lootView .loot-search,#lootView .loot-filter {
+  color:var(--ink); background-color:var(--album-paper); border-color:var(--album-seam); min-height:46px;
+}
+#lootView .loot-search::placeholder {color:var(--album-text);}
+#lootView .souvenir-card {
+  border:1px solid #c9b997; background:var(--album-paper); color:var(--ink);
+  box-shadow:0 3px 0 -1px #e5dac2,0 8px 18px #17323c08;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+#lootView .souvenir-front, #lootView .souvenir-back { background:var(--album-paper); color:var(--ink); }
+#lootView .souvenir-topline,#lootView .souvenir-back-top {
+  margin:0; padding:.8rem 1.2rem; min-height:3rem; border-bottom:1px solid var(--album-seam);
+}
+#lootView .souvenir-back-top {padding-inline:0; margin-bottom:1rem;}
+#lootView .souvenir-edition,#lootView .souvenir-number {color:var(--album-gold); font-weight:550;}
+#lootView .souvenir-number { font-family:Georgia,serif; font-size:1.075rem; }
+#lootView .souvenir-card:hover { border-color:#956e38; transform:translateY(-3px); box-shadow:0 9px 19px #17323c16; }
+#lootView .souvenir-art {
+  background:radial-gradient(ellipse at 50% 42%,#fffdf7ca 0%,#f7f0dd99 70%),
+    repeating-linear-gradient(38deg,#96865b19 0 1px,transparent 1px 4px);
+  margin:0; color:#334d52; overflow:hidden;
+}
+#lootView .souvenir-art::before {
+  content:""; position:absolute; inset:8px; border:1px solid #b898603d; pointer-events:none;
+}
+#lootView .uq-object-art {opacity:1; mix-blend-mode:multiply; transition:transform .25s;}
+#lootView .souvenir-front:hover .uq-object-art {transform:scale(1.05);}
+#lootView .souvenir-art-caption {color:#675839; margin-top:0; font-weight:550;}
+#lootView .souvenir-front-copy {padding-top:1.25rem; text-align:center; align-items:center;}
+#lootView .souvenir-origin,#lootView .souvenir-kind {color:var(--album-text);font-size:.875rem;}
+#lootView .souvenir-title,#lootView .souvenir-back-title {
+  font-family:var(--album-serif); font-size:1.35rem; color:var(--ink); font-weight:700; letter-spacing:-.03em;
+}
+#lootView .souvenir-front-meta { border-top:1px dashed var(--album-seam); color:var(--album-text); }
+#lootView .souvenir-front-footer { background:#f4efdf; color:var(--album-text); border-top-color:#e7dbc3; flex-wrap:wrap; }
+#lootView .souvenir-flip-hint,#lootView .souvenir-back-button,#lootView .souvenir-source-link { font-size:.875rem; color:#234e62; }
+#lootView :is(.souvenir-status,.souvenir-quantity,.souvenir-back-category,.souvenir-description,.souvenir-facts dt,.souvenir-facts dd,.souvenir-acquisitions time,.souvenir-acquisitions li,.souvenir-uncollected-note,.souvenir-scope-note,.souvenir-source-label) {color:var(--album-text);}
+#lootView .souvenir-facts,#lootView .souvenir-source {border-color:var(--album-seam);}
+#lootView .souvenir-card.is-collected { border-color:#b9904a; }
+#lootView .is-collected :is(.souvenir-topline,.souvenir-front-footer) {background:var(--ink); color:#fffdf8;}
+#lootView .is-collected :is(.souvenir-topline .souvenir-edition,.souvenir-number,.souvenir-flip-hint) {color:#f7d59a;}
+#lootView .is-collected .souvenir-status {color:#865819;font-weight:700;}
+#lootView .is-collected .souvenir-art {
+  background:radial-gradient(ellipse at 50% 42%,#fffcf3 14%,#f4e0b4a3 84%),
+    repeating-conic-gradient(from 0deg,#b79d6345 0 1deg,transparent 1deg 8deg);
+  color:#664627;
+}
+#lootView .is-collected .souvenir-art::before { border-color:#bb9858a8; }
+#lootView .is-reversed .souvenir-back {animation:album-card-turn .24s ease-out;}
+@keyframes album-card-turn {from{transform:perspective(720px) rotateY(-32deg);opacity:.45}to{transform:perspective(720px) rotateY(0);opacity:1}}
+/* The achievement page uses individually engraved icons and the real badge state. */
+#collectionsView .badges-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,206px),1fr)); gap:1rem;}
+#collectionsView .badge-card {
+  padding:1.375rem 1.2rem 1.15rem; background:var(--album-paper); border:1px solid var(--album-seam);
+  position:relative; opacity:1; display:flex; flex-direction:column; color:var(--ink);
+}
+#collectionsView .badge-emblem {
+  width:3.5rem; height:3.75rem; background:none; border:0; color:#5a6e72; margin-bottom:1.25rem;
+}
+#collectionsView .badge-emblem svg {width:100%; height:100%;}
+#collectionsView .badge-card h3 {
+  font-family:var(--album-serif); font-size:1.15rem; color:inherit; font-weight:700;
+  margin:0 0 .55rem; word-break:keep-all;
+}
+#collectionsView .badge-card p {color:var(--album-text);font-size:.9375rem;line-height:1.65;word-break:keep-all;flex:1;}
+#collectionsView .badge-status {color:var(--album-text);font-size:.8125rem;gap:.5rem;flex-wrap:wrap;}
+#collectionsView .badge-card.unlocked {
+  color:var(--album-paper); background:linear-gradient(140deg,#204d60,var(--ink) 85%); border-color:#b08849;
+  outline:1px solid #d2af7359; outline-offset:-6px;
+}
+#collectionsView .unlocked .badge-emblem { color:#f9ce81; }
+#collectionsView .unlocked .badge-status {color:#ffda98;}
+#collectionsView .unlocked p {color:#f7f4e8;}
+#collectionsView .progress {height:4px; background:#e8e0cd;}
+#collectionsView .progress>span {background:#a27a38;}
+#collectionsView .unlocked .progress>span {background:#eac681;}
+#collectionsView .region-progress { gap:0 1.6rem; }
+#collectionsView .region-card {
+  position:relative; background:transparent; border:0; border-top:1px solid var(--album-seam);
+  padding:1.25rem 2.25rem 1.25rem 0;
+}
+#collectionsView .region-card .region-top {gap:.5rem;flex-wrap:wrap;}
+#collectionsView .region-card h3 {color:var(--ink);font-size:1rem;}
+#collectionsView .region-top span {color:var(--album-text);font-size:.875rem;}
+#collectionsView .album-region-link {
+  display:flex; align-items:center; justify-content:flex-end; position:absolute; inset:0;
+  width:100%; height:100%; background:none; border:0; color:var(--album-gold); padding:0 .2rem;
+}
+#collectionsView .album-region-link:hover { background:#b98d3910;color:var(--ink); }
+:is(#passportView,#lootView,#collectionsView) :is(button,input,select,a):focus-visible {
+  outline:2px solid #a57017; outline-offset:2px;
+}
+#lootView .souvenir-front:focus-visible {outline-offset:-4px;}
+@media(max-width:850px){
+  :is(#passportView,#lootView,#collectionsView) .page-heading::before {
+    background-image:linear-gradient(90deg,#112e42f7 0%,#112e42d0 40%,#112e4252 100%),var(--world-art,none);
+    background-size:cover,cover;
+  }
+  #passportView .passport-stats { gap:1rem 1.2rem; }
+  #passportView .passport-actions { flex-basis:100%; margin-left:0; }
+  #passportView .passport-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,217px),1fr)); }
+  #collectionsView .badges-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #collectionsView .badge-card {padding:1.2rem 1rem;}
+}
+@media(max-width:640px){
+  :is(#passportView,#lootView,#collectionsView) .page-heading {
+    align-items:flex-start; flex-direction:column; justify-content:center; min-height:10rem; padding:1.6rem 1.25rem;
+  }
+  :is(#passportView,#lootView,#collectionsView) .page-eyebrow {letter-spacing:.09em;word-break:keep-all;}
+  :is(#passportView,#lootView,#collectionsView) .page-eyebrow::before { width:1.3rem; }
+  :is(#passportView,#lootView,#collectionsView) .page-heading p { font-size:.9375rem; }
+  #passportView .owner-button,#collectionsView .album-tally {align-self:flex-start; max-width:100%;font-size:.875rem;padding:.65rem .9rem;}
+  #passportView .passport-stats .stat { display:flex; flex-direction:column; gap:.3rem; }
+  #passportView .passport-stats { justify-content:space-around;gap:1rem .25rem; }
+  #passportView .passport-stats .stat span {font-size:.875rem;}
+  #passportView .passport-stats .stat strong {font-size:1.6rem;}
+  #passportView .passport-actions { justify-content:center; }
+  #passportView .passport-actions .secondary {padding-inline:.875rem; flex:1; white-space:nowrap; }
+  #passportView .passport-grid {gap:1rem;grid-template-columns:minmax(0,1fr);}
+  #passportView .stamp-card { min-height:0;}
+  #collectionsView .badges-grid {gap:.7rem;}
+  #collectionsView .badge-card {padding:1rem .85rem;}
+  #collectionsView .badge-card h3 {font-size:1.04rem;}
+  #collectionsView .badge-card p {font-size:.875rem;min-height:0;}
+  #collectionsView .badge-status {gap:.25rem;}
+  #collectionsView .badge-status>span:last-child {font-weight:650;}
+  #lootView .loot-search,#lootView .loot-filter { font-size:1rem; }
+  #lootView .loot-toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #lootView .loot-toolbar #lootOwned {grid-column:1/-1;}
+}
+@media(max-width:365px){
+  #collectionsView .badges-grid { grid-template-columns:1fr; }
+  #lootView .loot-toolbar {grid-template-columns:minmax(0,1fr);}
+}
+@media(prefers-reduced-motion:reduce){
+  #passportView .stamp-card,#lootView .souvenir-card,#lootView .uq-object-art,#lootView .is-reversed .souvenir-back {
+    transition:none; animation:none; transform:none!important;
+  }
+}
+@media print {
+  #passportView .page-heading {background:#fff;min-height:0;padding:0 0 1rem;border-bottom:1px solid #ccc;}
+  #passportView .page-heading::before,#passportView .page-heading::after {display:none;}
+  #passportView .page-heading :is(h1,p,.page-eyebrow) {color:#222;text-shadow:none;}
+  #passportView .passport-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm;}
+  #passportView .stamp-card {padding:.8rem; box-shadow:none!important; background:#fff;}
+  #passportView .stamp-card h3 {font-size:1.1rem;}
+  #passportView .stamp-card-top {font-size:.75rem;letter-spacing:0;}
+}
