@@ -4,6 +4,8 @@ import {runInNewContext} from 'node:vm';
 
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8');
 const json=file=>JSON.parse(read(file)), all=json('data/places.json'), byId=new Map(all.map(p=>[p.id,p]));
+const controls=read('map-controls.inc.js');
+const layerCode=controls.split('  function layerMenu(')[0];
 const regionData={
   TRAVEL_REGIONS:json('data/travel-regions.geojson'),
   BASEMAP_DATA:json('data/basemap-data.geojson'),
@@ -28,18 +30,18 @@ function makeChart(width,height){
     [[0,0,width,104],[0,height-223,width,height],[width-46,height*.48-133,width,height*.48+74]]:
     [[0,0,300,128],[735,0,width,92],[0,height-300,390,height],[915,height-126,width,height],[width-90,height*.5-168,width,height*.5+96]];
   const $$=q=>q==='#tourStops button'?stops:hud.map(([left,top,right,bottom])=>({getBoundingClientRect:()=>({left,top,right,bottom})}));
-  const api=runInNewContext(read('journey.inc.js')+`
-    worldMode=true;
+  const api=runInNewContext(layerCode+read('journey.inc.js')+`
+    worldMode=true;mapLayers.sights=mapLayers.outings=true;
     ({
       artStops,uqSeas,chartBlend,chartCandidates,chartLayout,bindTravelDrag,shiftPicture,
       artZoom,openChartPlace,mapPosition,
-      sights(value){showSights=value;shiftPicture();},
+      sights(value){mapLayers.sights=mapLayers.outings=value;chartPlaces=null;shiftPicture();},
       reset(){scale=1;shiftPicture(true);},
       jump(id,z){spotlight=id;scale=z;shiftPicture(true);},
       get view(){return paintedView},
       get regions(){return chartPaths.regions}
     })`,{
-      $, $$,all,byId,showSights:true,record:()=>({}),REGIONS:all.filter(p=>p.kind==='region'),featured:['우도','백령도'],
+      $, $$,all,byId,record:()=>({}),REGIONS:all.filter(p=>p.kind==='region'),featured:['우도','백령도'],
       document:{createElement:shape},window:{...shape(),...regionData},
       Path2D:class {moveTo(){}lineTo(){}closePath(){}},visited:()=>false,
       performance:{now:()=>500},matchMedia:()=>({matches:true}),
@@ -105,17 +107,23 @@ for(const [width,height] of [[1280,720],[375,812],[320,660]]){
 // Quiet mode suppresses unsaved sightseeing suggestions before clustering.
 {
   const code=read('map-detail-runtime.inc.js').split('  function detailGlyph(')[0];
-  const test=runInNewContext(code+`
-    on=>{showSights=on;return detailPinsForView({places,area:'서울',depth:'district',zoom:12,width:720,height:640,explicit:false,
+  const test=runInNewContext(layerCode+code+`
+    options=>{Object.assign(mapLayers,options);return detailPinsForView({places,area:'서울',depth:'district',zoom:12,width:1024,height:640,explicit:false,
       pointOf:p=>({x:80+places.indexOf(p)*80,y:100})}).flatMap(g=>g.marks.map(m=>m.place.id))}
-    `,{featured:[],showSights:false,selected:'selected',isDestination:p=>['poi','village','locality'].includes(p.kind),
-       visited:id=>id==='stamp',record:id=>({wishlist:id==='wish'}),
-       places:['poi','village','stamp','wish','selected','custom','city'].map(id=>({
-         id,lat:37.5,lon:127,kind:['custom','village','city'].includes(id)?id:'poi',isAdministrative:id==='city'
+    `,{featured:[],selected:'selected',isDestination:p=>['poi','village','locality'].includes(p.kind),
+       visited:id=>id==='stamp'||id.startsWith('custom-'),record:id=>({wishlist:id==='wish'}),
+       places:['poi','village','stamp','wish','selected','custom','city','restaurant','custom-uniqnote-tour-2026-12-05'].map(id=>({
+         id,lat:37.5,lon:127,kind:id.startsWith('custom-')||id==='restaurant'?'custom':['custom','village','city'].includes(id)?id:'poi',
+         category:id==='restaurant'?'restaurant':'',isAdministrative:id==='city'
        }))});
-  assert.deepEqual([...test(false)].sort(),['city','custom','selected','stamp','wish']);
-  assert.equal(test(true).length,7);
-  const controls=read('map-controls.inc.js');
+  const tour='custom-uniqnote-tour-2026-12-05';
+  assert.deepEqual([...test({})].sort(),['city','custom',tour,'restaurant','stamp','wish']);
+  assert.equal(test({sights:true,outings:true}).length,9);
+  assert.deepEqual([...test({sights:false,outings:false,food:false,districts:false,saved:false,wishes:false})].sort(),[tour,'stamp']);
+  assert.equal(test({stamps:false}).length,0);
+  assert.deepEqual([...test({outings:true})],['village']);
+  assert(!test({sights:true,saved:true}).includes(tour));
+  assert.deepEqual([...test({outings:false,sights:false,saved:false,food:true})],['restaurant']);
   for(const asset of ['korea','seoul']){
     assert.ok(controls.includes("name:'"+asset+"'"));
     const file=readFileSync(new URL('dist/relief/'+asset+'.webp',import.meta.url));

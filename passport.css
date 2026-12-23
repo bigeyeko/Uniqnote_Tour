@@ -21,7 +21,7 @@
 #journey .tour-zoom button[data-tour]:is(:hover,:focus-visible)::after{opacity:1;transform:translate(0,-50%)}
 #journey .tour-zoom #tourZoomOut:disabled::after{content:"지도 축소 · 가장 작게 보는 중"}
 #journey .tour-zoom #tourZoomIn:disabled::after{content:"지도 확대 · 가장 크게 보는 중"}
-@media(max-height:550px){#journey .tour-zoom button[data-tour=names]::after{right:calc(100% + 60px)}}
+@media(max-height:550px){#journey .tour-zoom button[data-tour=layers]::after{right:calc(100% + 60px)}}
 #journey #uqEast[hidden]{display:none}
 #journey #uqEast{position:absolute;z-index:4;right:var(--inset);bottom:27%;font-size:12px;line-height:1.2;font-weight:700;color:#fff4d7;text-shadow:0 1px 2px #001827,0 1px 6px #001827;display:flex;align-items:center;gap:1px;padding:5px 4px 6px 9px;background:#062844c4;border-radius:6px;border:1px solid #ecdb9d80}
 #journey #uqEast svg{width:16px;height:18px;color:#ffdb8c}

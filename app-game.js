@@ -108,7 +108,7 @@
   let passportFilter='all';
   let lootLimit=36,lootFilters={q:'',region:'all',kind:'all',owned:'all'};
   const childIds=new Map(),descendantsCache=new Map(),lootById=new Map(LOOT.map(l=>[l.id,l]));
-  const regionLayers=new Map();let districtLayer=null,labelsVisible=false;
+  const regionLayers=new Map();let districtLayer=null;
   /* @include journey.inc.js */
   /* @include game-album.inc.js */
   /* @include guide.inc.js */
@@ -136,7 +136,7 @@
   function dateLabel(v,short=false){if(!v||!v.date||v.precision==='unknown')return '날짜 미상';if(short)return v.date.replaceAll('-','.');const a=v.date.split('-');return a[0]+'년'+(a[1]?' '+Number(a[1])+'월':'')+(a[2]?' '+Number(a[2])+'일':'');}
   function newestVisit(visits){return [...visits].sort((a,b)=>(b.date || '').localeCompare(a.date || '') || b.createdAt.localeCompare(a.createdAt))[0];}
   function lastVisit(id){return newestVisit(record(id).visits);}
-  function kindLabel(i){if(isRestaurant(i))return '식당';return i.kind==='region'?'여행권역':i.isAdministrative?(i.administrativeType||'시·군·구'):i.kind==='village'?(i.categoryLabel||'마을'):i.kind==='poi'?(i.categoryLabel||'관광지'):i.kind==='locality'?'기존 여행 거점':i.kind==='city'?'도시':i.kind==='inhabited'?'유인섬':i.kind==='uninhabited'?'무인도서':i.kind==='main'?'제주 본도':i.kind==='custom'?'나만의 장소':'공개 지형';}
+  function kindLabel(i){if(isRestaurant(i))return '식당';if(tourVenue(i))return '공연 기록';return i.kind==='region'?'여행권역':i.isAdministrative?(i.administrativeType||'시·군·구'):i.kind==='village'?(i.categoryLabel||'마을'):i.kind==='poi'?(i.categoryLabel||'관광지'):i.kind==='locality'?'기존 여행 거점':i.kind==='city'?'도시':i.kind==='inhabited'?'유인섬':i.kind==='uninhabited'?'무인도서':i.kind==='main'?'제주 본도':i.kind==='custom'?'나만의 장소':'공개 지형';}
   function placeLabel(i){if(isRestaurant(i))return foodAreaLabel(i);return [i.province,i.city].filter(Boolean).join(' ')||'지역 미확인';}
   function shortRegion(i){return i.region || '기타';}
   function areaLabel(v){if(!v)return '자료 없음';return v>=1000000?(v/1000000).toLocaleString('ko-KR',{maximumFractionDigits:2})+' ㎢':fmt(Math.round(v))+' ㎡';}
@@ -246,9 +246,9 @@
         if(i.isAdministrative&&i.parentAdminCode&&i.parentId!==activeDistrict)return false;
         if(!activeDistrict&&isDestination(i))return false;
       }
-      return !q||normal([i.name,i.fullAdministrativeName,i.province,i.city,i.address,i.cuisine,i.menu,i.managementNo,...(i.aliases||[])].join(' ')).includes(q);
+      return !q||normal([i.name,...(tourVenue(i)?record(i.id).visits.map(v=>v.memo):[]),i.fullAdministrativeName,i.province,i.city,i.address,i.cuisine,i.menu,i.managementNo,...(i.aliases||[])].join(' ')).includes(q);
     });
-    const rank=i=>i.kind==='region'?0:i.isAdministrative?1:i.kind==='poi'?2:i.kind==='village'?3:isIsland(i)?4:5;
+    const rank=i=>i.kind==='region'?0:i.isAdministrative?1:i.kind==='poi'?2:i.kind==='village'?3:isIsland(i)?4:tourVenue(i)?5:isRestaurant(i)?6:7;
     filtered.sort((a,b)=>{
       if(q){const ae=normal(a.name)===q||normal(a.shortName)===q,be=normal(b.name)===q||normal(b.shortName)===q;if(ae!==be)return ae?-1:1;}
       if(statusFilter==='visited')return (lastVisit(b.id)?.date||'').localeCompare(lastVisit(a.id)?.date||'')||a.name.localeCompare(b.name,'ko');
@@ -262,7 +262,7 @@
   }
   function renderList(){
     $('#resultsCount').textContent=fmt(filtered.length)+'개의 장소';
-    const region=$('#regionFilter').value,groupFor=i=>isRestaurant(i)?'식당':i.isAdministrative?'시·군·구':i.kind==='poi'?'관광지·문화공간':i.kind==='village'?'마을':isIsland(i)?'섬':i.kind==='region'?'여행권역':'나의 장소';
+    const region=$('#regionFilter').value,groupFor=i=>isRestaurant(i)?'식당':tourVenue(i)?'공연 기록':i.isAdministrative?'시·군·구':i.kind==='poi'?'관광지·문화공간':i.kind==='village'?'마을':isIsland(i)?'섬':i.kind==='region'?'여행권역':'나의 장소';
     const counts=new Map();for(const i of filtered){const key=groupFor(i);counts.set(key,(counts.get(key)||0)+1);}let group='';
     const cityIcon='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21V9h7v12M10 21V3h11v18M1 21h22M6 12v2m0 3v2M14 7h3m-3 4h3m-3 4h3"/></svg>';
     const spotIcon='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 10h16M5 10v10m4-10v10m6-10v10m4-10v10M3 21h18M3 9l9-6 9 6"/></svg>';

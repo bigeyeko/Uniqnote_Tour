@@ -8,11 +8,12 @@
     const cells=Math.max(12,Math.min(46,width*height/23000));
     for(const place of places){
       if(!Number.isFinite(place.lat)||!Number.isFinite(place.lon))continue;
-      const seen=visited(place.id),wish=record(place.id).wishlist,chosen=selected===place.id;
+      const {base,seen,wish,layer}=pinLayers(place),chosen=selected===place.id;
       const gate=place.kind==='region'||place.isAdministrative;
       const special=hero.has(place.name)&&place.kind!=='uninhabited';
       const sight=isDestination(place);
-      if(!showSights&&sight&&!explicit&&!seen&&!wish&&!chosen)continue;
+      // Region flags remain navigation targets even when their names are off.
+      if(!base&&!seen&&!wish&&layer!=='regions')continue;
       if(!sight&&!explicit&&!seen&&!wish&&!chosen&&place.kind!=='custom'){
         if(overview){
           // Keep the national silhouette clear, even on large retina displays.
@@ -29,7 +30,7 @@
       const offscreen=x<0||x>width||y<0||y>height;
       // Respect the result list's existing search ranking within each tier.
       const tier=offscreen?9:chosen&&place.category==='restaurant'?-1:seen?0:chosen?1:wish?2:place.kind==='custom'?3:gate?4:special?5:place.kind==='uninhabited'?8:6;
-      marks.push({place,x,y,gate,seen,wish,chosen,tier});
+      marks.push({place,x,y,gate,seen,wish,chosen,tier,named:base});
     }
     marks.sort((a,b)=>a.tier-b.tier);
     const density=Math.max(1,Math.min(2.6,Math.sqrt(marks.length/cells)));
@@ -72,7 +73,8 @@
     const used=groups.map(({lead})=>[lead.x-19,lead.y-(lead.seen?25:33),lead.x+19,lead.y+(lead.seen?25:4)]);
     for(const group of groups){
       const {lead,marks}=group,{x,y,seen}=lead;
-      const names=marks.map(m=>m.place.administrativeName||m.place.name);
+      const names=lead.named?[...new Set(marks.filter(m=>m.named).map(m=>m.place.administrativeName||m.place.name))]:[];
+      if(!names.length){group.name='';group.side='top';continue;}
       group.name=names.length===1?names[0]:names.length===2?names.join(' · '):names[0]+' 일대';
       const w=Math.min(222,Math.ceil(group.name.length*15)+9);
       const above=seen?30:36,below=seen?29:8,side=seen?31:20,cy=y-(seen?0:15);
@@ -118,7 +120,7 @@
       const expanded=new Map(filtered.map(i=>[i.id,i]));
       // Panning straight into a town should also reveal its stages, even
       // when the explorer still lists the administrative parent.
-      if(showSights&&!activeDistrict){
+      if((mapLayers.sights||mapLayers.outings)&&!activeDistrict){
         const bounds=map.getBounds().pad(.15);
         for(const i of all){
           if((area&&i.region!==area)||!isDestination(i))continue;
@@ -145,13 +147,15 @@
         (many?' tour-nearby':'')+(wish?' tour-wish':'')+(chosen?' tour-current':'')+
         (group.show?' tour-labeled':'')+' tour-name-'+group.side;
       const count=many?`<span class="tour-stop-count">${marks.length}곳 함께 보기</span>`:'';
-      const name=`<span class="tour-stop-name" style="--name-shift:${group.nudge}px">${h(group.name)}${count}</span>`;
-      const label=many?group.name+' · 가까운 장소 '+marks.length+'곳 보기':i.name+' · '+placeLabel(i);
+      const name=group.name?`<span class="tour-stop-name" style="--name-shift:${group.nudge}px">${h(group.name)}${count}</span>`:'';
+      const label=many?(group.name||i.region)+' · 가까운 장소 '+marks.length+'곳 보기':
+        tourVenue(i)?placeLabel(i)+' 공연':i.name+' · '+placeLabel(i);
       const icon=L.divIcon({className:style,html:`<span class="tour-glyph">${detailGlyph(lead,many&&!flag)}</span>`+name,
         iconSize:seen?[48,48]:[42,42],iconAnchor:seen?[24,24]:flag?[10,38]:[21,38]});
       const marker=L.marker([i.lat,i.lon],{icon,keyboard:true,alt:label,zIndexOffset:seen?300:chosen?250:0,riseOnHover:true}).addTo(markers);
       const el=marker.getElement();
       if(el){
+        el.dataset.layer=lead.seen?'stamps':lead.wish?'wishes':placeLayer(i);
         el.setAttribute('aria-label',label+(seen?' · '+stampSpec(lastVisit(i.id)).label+' 방문 도장':''));
         el.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();e.stopPropagation();el.click();}});
       }
