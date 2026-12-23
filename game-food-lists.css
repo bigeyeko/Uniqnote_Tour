@@ -82,6 +82,9 @@
 #foodBook .dn-photo img,.dine-info .dn-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#eceae3}
 #foodBook .dn-picks .dn-photo{width:100%;height:auto;aspect-ratio:1.5}
 #foodBook .dn-card .dn-photo{width:70px;height:70px;align-self:center}
+#foodBook .dn-mementos{display:grid;place-items:center;align-content:center;gap:10px}
+#foodBook .dn-mementos>svg{width:32px;height:32px;color:#a4864c}
+#foodBook .dn-mementos:has(.stamp-round) .dn-photo:not(:has(img)){display:none}
 .dine-info .dn-venue{margin:0;width:100%}
 .dine-info .dn-venue .dn-photo{width:100%;height:154px;border-radius:10px}
 .dine-info .dn-venue figcaption{display:block;text-align:right;margin:4px 0 0;font-size:10px}
@@ -167,8 +170,10 @@
 #foodBook .dn-selection svg {width:15px;height:15px}
 #foodBook .dn-selection .dn-photo svg {width:32px;height:32px}
 #foodBook .dn-linked {color:#455e6a;font-size:12px;line-height:1.5;margin:8px 2px}
-#foodBook .dn-selection .dn-photo:has(img) {width:106px}
-#foodBook .dn-selection .dn-photo:not(:has(img)) {display:none}
+#foodBook .dn-selection figure {margin:0;flex:0 0 36%;min-width:0}
+#foodBook .dn-selection figure:not(:has(img)) {display:none}
+#foodBook .dn-selection figure .dn-photo {width:100%;height:auto;aspect-ratio:3/2;border-radius:10px}
+#foodBook .dn-selection figcaption {font:400 11px/1.4 var(--font);color:#526873;text-align:right;margin:5px 0 0}
 #foodBook #dnChoices:not(:empty){display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 #foodBook #dnChoices button{
   max-width:100%;min-height:33px;padding:6px 11px;border:1px solid #51738347;border-radius:18px;
@@ -178,7 +183,8 @@
 #foodBook .dn-naver-bar .dn-dark {flex:none;white-space:nowrap}
 @media(max-width:540px){
   #foodBook .dn-selection {padding:12px;gap:10px}
-  #foodBook .dn-selection .dn-photo:has(img) {width:72px;height:72px}
+  #foodBook .dn-selection:has(img) {display:grid;gap:7px}
+  #foodBook .dn-selection figure .dn-photo {max-height:155px}
   #foodBook .dn-selection strong {font-size:18px}
   #foodBook .dn-naver-bar .dn-dark {font-size:13px;padding-inline:10px}
   #foodBook #dnNaverQuery {min-width:0}

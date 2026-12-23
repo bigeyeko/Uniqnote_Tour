@@ -20,19 +20,44 @@
   }
   let diningIndex,photoIndex,seoulMenus,seoulOptions;
   function foodPhotoKey(p){return foodPin(p.lat,p.lon)?[foodToken(p.name),p.lat.toFixed(5),p.lon.toFixed(5)].join('|'):'';}
+  function indexDiningPhoto(name,address,lat,lon,path){
+    const token=foodToken(name);
+    if(!token||!foodPin(lat,lon)||!/^\d{2}\/\d+_image[0-9_]+\.(?:jpe?g|png|gif|bmp)$/i.test(path))return '';
+    const url='https://tong.visitkorea.or.kr/cms/resource/'+path;
+    if(!photoIndex.has(token))photoIndex.set(token,[]);
+    photoIndex.get(token).push({address,lat,lon,url});
+    return url;
+  }
   function diningRows(){
     if(!diningIndex){
       photoIndex=new Map();
       diningIndex=(diningData.stops||[]).map(([code,name,address,lat,lon,category,menu,path])=>{
-        const photo=/^\d{2}\/\d+_image[0-9_]+\.(?:jpe?g|png|gif|bmp)$/i.test(path)?'https://tong.visitkorea.or.kr/cms/resource/'+path:'';
+        const photo=indexDiningPhoto(name,address,lat,lon,path);
         const cuisine=category||cuisineFor(name,menu);
         const item={name,address,lat,lon,menu,cuisine,photo,code,inferred:!!cuisine&&!category};
-        if(photo)photoIndex.set(foodPhotoKey(item),photo);
         const title=foodToken(name);
         return {title,item,all:title+' '+foodToken(address)+' '+foodToken(menu)+' '+foodToken(cuisine)};
       });
+      for(const row of diningData.photos||[])indexDiningPhoto(...row);
     }
     return diningIndex;
+  }
+  // Resolve against public location data at render time. Never put a remote
+  // photo URL or the live search response into a shared passport record.
+  function diningPhotoFor(place){
+    if(!place?.name||!foodPin(place.lat,place.lon))return '';
+    diningRows();
+    const token=foodToken(place.name);
+    const rows=photoIndex.get(token);
+    if(!rows?.length)return '';
+    const road=shopStreet(place.address),urls=new Set();
+    for(const row of rows){
+      const other=shopStreet(row.address);
+      if(road&&other&&road!==other)continue;
+      const metres=Math.hypot((row.lat-place.lat)*111195,(row.lon-place.lon)*89000);
+      if(metres<=(road&&other?100:20))urls.add(row.url);
+    }
+    return urls.size===1?[...urls][0]:'';
   }
   function diningFind(term){
     const tokens=term.trim().split(/\s+/).map(foodToken).filter(Boolean);
@@ -85,19 +110,26 @@
     return {...item,name:branch||item.name,menu,cuisine:item.cuisine||cuisineFor(item.name,menu),
       menuChoices:menu?[]:options[key]?.[1]||[]};
   }
-  function diningPhoto(photo,name){
-    return `<span class="dn-photo" aria-hidden="true">${diningIcon('food')}${photo?`<img src="${h(photo)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${h(name)} 대표 사진" title="한국관광공사 · TourAPI">`:''}</span>`;
+  function diningPhoto(photo,name,large=false){
+    // TourAPI's firstImage and firstImage2 pair is checked in the photo packer.
+    const src=large&&photo?photo.replace('_image3_','_image2_'):photo;
+    const fallback=src!==photo?` data-thumbnail="${h(photo)}"`:'';
+    return `<span class="dn-photo"${large?'':' aria-hidden="true"'}>${diningIcon('food')}${src?`<img src="${h(src)}"${fallback} referrerpolicy="no-referrer" loading="${large?'eager':'lazy'}" decoding="async" alt="${h(name)} 대표 사진" title="한국관광공사 · TourAPI">`:''}</span>`;
   }
   function foodPhotoFailed(e){
-    const img=e.target;if(img?.tagName==='IMG'&&img.parentElement?.classList.contains('dn-photo'))img.remove();
+    const img=e.target;
+    if(img?.tagName!=='IMG'||!img.parentElement?.classList.contains('dn-photo'))return;
+    if(img.dataset?.thumbnail){
+      const url=img.dataset.thumbnail;
+      delete img.dataset.thumbnail;
+      img.src=url;
+    }else img.remove();
   }
   window.addEventListener?.('error',foodPhotoFailed,true);
   function foodSavedPhoto(p,large=false){
-    if(!foodPin(p.lat,p.lon))return '';
-    diningRows();
-    const url=photoIndex.get(foodPhotoKey(p));
+    const url=diningPhotoFor(p);
     if(!url)return '';
-    const picture=diningPhoto(url,p.name);
+    const picture=diningPhoto(url,p.name,large);
     return large?`<figure class="dn-venue">${picture}<figcaption><a href="${tourFoodCredit}" target="_blank" rel="noopener noreferrer">한국관광공사 · TourAPI</a></figcaption></figure>`:picture;
   }
   function diningPicks(){
@@ -188,15 +220,17 @@
     return {...(own||foodPlace({name:term.slice(0,100)})),mapUrl:safeFoodUrl(hit.mapUrl)};
   }
   function kakaoPreview(hit,source){
-    if(!hit)return '';
+    const photo=diningPhotoFor(source)||diningPhotoFor(hit);
+    if(!hit&&!photo)return '';
+    const place=hit||source;
     return `<div class="dn-selection">
-      ${diningPhoto(source?.photo,hit.name)}
-      <div><small>카카오맵 · ${h(hit.cuisine)}</small>
-      <strong>${h(hit.name)}</strong>
-      ${hit.address?`<span>${h(hit.address)}</span>`:''}
-      ${hit.phone?`<span>${h(hit.phone)}</span>`:''}
-      ${foodExternal(hit.mapUrl,'카카오맵에서 보기')}</div>
-    </div>${source?'':'<p class="dn-linked">카카오맵 링크와 아래에 적은 내용을 저장해요.</p>'}`;
+      ${photo?`<figure>${diningPhoto(photo,place.name,true)}<figcaption>사진 · 한국관광공사</figcaption></figure>`:''}
+      <div>${hit?`<small>카카오맵 · ${h(hit.cuisine)}</small>`:''}
+      <strong>${h(place.name)}</strong>
+      ${place.address?`<span>${h(place.address)}</span>`:''}
+      ${hit?.phone?`<span>${h(hit.phone)}</span>`:''}
+      ${hit?foodExternal(hit.mapUrl,photo?'카카오맵에서 보기':'카카오맵에서 사진 보기'):''}</div>
+    </div>${hit&&!source?'<p class="dn-linked">카카오맵 링크와 아래에 적은 내용을 저장해요.</p>':''}`;
   }
   let cancelDiningLookup;
   function bindRestaurantSearch({fill,fallback}={}){
@@ -224,7 +258,7 @@
         const source=sources[i];
         const exists=!fill&&foodList().some(p=>p.mapUrl===hit.mapUrl);
         return `<button type="button" class="dn-match" data-match="k${i}" data-pick="preview">
-          ${diningPhoto(source?.photo,hit.name)}
+          ${diningPhoto(diningPhotoFor(source)||diningPhotoFor(hit),hit.name)}
           <span class="dn-naver-item">
             <span class="dn-result-name"><strong>${h(hit.name)}</strong><span class="dn-category">${h(hit.cuisine)}</span></span>
             ${source?.menu?`<span class="dn-result-menu"><span>대표</span> ${h(source.menu)}</span>`:''}
@@ -239,7 +273,7 @@
         const label=fill?'정보 채우기':foodDuplicate(place)?'핀 보기':'선택';
         const category=it.cuisine?`<span class="dn-category" title="${it.inferred?'상호·메뉴 기준 분류':'음식 종류'}">${h(it.cuisine)}</span>`:'';
         return `<button type="button" class="dn-match" data-match="${i}" data-pick="preview">
-          ${diningPhoto(it.photo,place.name)}<span class="dn-naver-item">
+          ${diningPhoto(diningPhotoFor(it),place.name)}<span class="dn-naver-item">
             <span class="dn-result-name"><strong>${h(place.name)}</strong>${category}</span>
             ${place.menu?`<span class="dn-result-menu"><span>대표</span> ${h(place.menu)}</span>`:''}
             <small>${h(place.address||foodAreaLabel(place))}</small>

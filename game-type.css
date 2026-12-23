@@ -33,11 +33,9 @@
 #foodBook :is(.dn-copy,.dn-naver-item,.fl-option,.fl-heading),
 #fieldGuide .fg-cards :is(small,.fg-tag) { font-family:var(--font) }
 
-/* A place name is a heading even when its marker is clickable. */
-#journey #tourPlaces :is(.chart-city,.chart-district,.chart-isle),
-#journey #tourStops button .stop-label, #journey #tourStops button.uqSea span,
-#map :is(.region-label,.city-map-label), #map .leaflet-tooltip:is(.map-region-name,.map-district-name),
-#map .tour-pin .tour-stop-name,
+/* Keep the 17 region names and the current chapter title in the heading face. */
+#journey #tourStops button[data-stop^="region-"] .stop-label,
+#map .region-label, #map .leaflet-tooltip.map-region-name,
 #appDialog #dialogTitle, #appDialog #uqBook h3, #foodBook .dn-card h3, #foodBook .dine-head h2,
 #journey .tour-location h2, #journey .spot-sub, #regionExplorer h2, #detailPanel h2,
 .uq-stage-overlay .uq-stage-header h2, .uq-stage-reward-card h3, .celebration-card h2 {
@@ -50,6 +48,15 @@ button, .app-header .nav-button, .uq-stage-overlay button,
 #appDialog button, #foodBook :is(.fl-tab,.dn-btn,.dn-save-match),
 #lootView :is(.souvenir-back-button,#lootMore), #mapView .map-label-toggle {
   font-family:var(--tour-button);
+}
+/* Small geographic labels share a single Gothic face on both maps. */
+#journey #tourPlaces .chart-place,
+#journey #tourStops button[data-stop]:not([data-stop^="region-"]) .stop-label,
+#journey #tourStops button.uqSea span,
+#map .city-map-label, #map .leaflet-tooltip:is(.map-district-name,.map-place-name),
+#map .tour-pin .tour-stop-name {
+  font-family:var(--tour-button);
+  font-weight:700;
 }
 /* Entire cards are clickable. Their paragraphs should still read as body copy. */
 #passportView button.stamp-card, #mapView .island-row, #appDialog .island-row,

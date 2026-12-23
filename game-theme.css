@@ -1,0 +1,192 @@
+/* Interface only. Keep the palette separate from terrain, artwork and stamp inks. */
+:root {
+  --ui-ink:#19181a;
+  --ui-dim:#615d5e;
+  --ui-white:#fffcf7;
+  --ui-rim:#ffffff40;
+  --ui-line:#28202229;
+  --ui-red:#bc182d;
+  --ui-wine:#991b30;
+  --ui-glass:linear-gradient(125deg,#212124e8,#0a0a0dd9);
+  --ui-panel:linear-gradient(116deg,#0d0d0ff7,#222225ef 78%,#2b2526ec);
+  --ui-key:linear-gradient(155deg,#d7283a,#b10e25 84%);
+  --ui-shadow:0 6px 18px #06050826,inset 0 1px #ffffff18;
+}
+
+/* World map controls */
+#journey {
+  --shadow:0 2px 6px #080809cf,0 1px 2px #080809;
+}
+#journey .tour-word h1 span,
+#journey .tour-stats button :is(b,svg),
+#journey :is(.tour-flagline,.tour-location button,#spotRecord,.tour-nav>button svg,.tour-tools button) {
+  color:var(--ui-white);
+}
+#journey .tour-word h1 span::before,#journey .tour-word h1 span::after {
+  background:linear-gradient(90deg,transparent,#ff525f);
+}
+#journey .tour-flagline i:first-child {background:#f13345;box-shadow:0 0 9px #a41129a6}
+#journey .tour-flagline i:last-child {background:linear-gradient(90deg,#ff5965,transparent);box-shadow:none}
+#journey .tour-tools {border-color:#ffffff75}
+#journey :is(.tour-nav>button,.tour-tools,.tour-finder) svg {filter:drop-shadow(0 1px 3px #070708db)}
+#journey .tour-nav>button:is(:hover,:focus-visible) svg,
+#journey :is(.tour-location,.tour-tools) button:is(:hover,:focus-visible) {color:#ff8991}
+#journey .tour-zoom,#journey .tour-actions button,#journey .tour-finder button {
+  background:var(--ui-glass);color:var(--ui-white);border-color:var(--ui-rim);
+  box-shadow:var(--ui-shadow);text-shadow:0 1px 3px #0004;
+}
+#journey .tour-zoom button+button {border-color:#ffffff24}
+#journey .tour-zoom button[data-tour]::after {background:#121215f5;color:var(--ui-white);border-color:var(--ui-rim)}
+#journey .tour-zoom button[aria-pressed=true],#journey .tour-zoom #worldSights[aria-pressed=true],
+#journey #uqMusicToggle[aria-expanded=true] {background:var(--ui-key);color:white}
+#journey .tour-actions button {border-radius:10px!important}
+#journey .tour-finder button:first-child {border-radius:10px 0 0 10px!important}
+#journey .tour-finder button:last-child {border-radius:0 10px 10px 0!important}
+#journey #uqEast {background:var(--ui-glass);border-color:var(--ui-rim);color:white;border-radius:9px!important}
+#journey #uqEast svg {color:white}
+@media (max-aspect-ratio:87/100) {
+  /* Only the scrim behind the top navigation and the bottom controls. */
+  #journey .sea-shade {
+    background:linear-gradient(180deg,#101012,#111114d6 9%,transparent 23%,transparent 67%,#111114cc 82%,#101012 93%);
+  }
+  #journey .tour-finder button:is(:first-child,:last-child) {border-radius:10px!important;border-color:var(--ui-rim)}
+}
+#journey #areaButton:hover,#journey .tour-finder button:hover {background:#28272aef;border-color:#ffffff82}
+#journey .tour-actions #playButton {
+  background:var(--ui-key);color:white;border-color:#ffffff4a;
+  box-shadow:0 5px 18px #18010536,inset 0 1px #ffffff26;
+}
+#journey .tour-actions #playButton:before {content:none}
+#journey .tour-actions #playButton:hover {background:linear-gradient(150deg,#e43143,#bf1429)}
+#journey #tourPlaces .chart-place {color:var(--ui-white);text-shadow:0 1px 3px #0008}
+#journey #tourPlaces .chart-place::after {background:#151518dc;border-color:var(--ui-rim);box-shadow:0 2px 6px #0002}
+#journey #tourPlaces .chart-place:is(:hover,:focus-visible) {color:white}
+#journey #tourPlaces .chart-place:is(:hover,:focus-visible)::after {background:var(--ui-red)}
+#journey #tourPlaces .chart-place:is(:hover,:focus-visible)::before {background:white}
+
+/* Navigation and detailed map */
+.app-header {background:#101012!important;border-bottom-color:#ffffff26!important}
+.app-header :is(.brand-name,.brand-sub,.nav-button,.manage-button) {color:var(--ui-white)}
+.app-header .brand-sub {color:#d1ccca}
+.app-header .main-nav .nav-button:is(.active,:hover),.app-header .manage-button:hover {
+  background:#ffffff0c!important;border-color:transparent!important;color:white!important;
+  box-shadow:inset 0 -2px #e83044!important;
+}
+#mapView {--chart-ink:var(--ui-ink)}
+#mapView #mapScope,#sidebar .island-row :is(.island-name,.row-status) {color:var(--ui-ink)}
+#mapView .map-title-pill svg,#sidebar .island-icon {color:var(--ui-wine)}
+#sidebar .island-row:is(:hover,.selected) {background:#f7eceb;border-color:#e5cecc}
+#sidebar .sidebar-intro .progress span {background:#ed3647}
+#mapView .atlas-actions.atlas-glass {
+  background:var(--ui-glass)!important;border-color:var(--ui-rim)!important;color:var(--ui-white);
+}
+#mapView .atlas-actions button svg {color:var(--ui-white)}
+#mapView .atlas-glass button[aria-pressed=true] i {background:var(--ui-red)}
+#mapView .atlas-glass :focus-visible,#mapView #fitKorea:focus-visible {outline-color:var(--ui-red)}
+#sidebar .sidebar-intro,#sidebar #regionExplorer,#appDialog .visit-ticket-head {
+  background-image:linear-gradient(98deg,#101012f2,#101012a8 60%,#10101235),var(--world-art);
+  border-bottom-color:var(--ui-red);
+}
+#sidebar #regionExplorer :is(.browse-guide,.text-button) {color:var(--ui-white);text-shadow:0 1px 3px #000b}
+#sidebar .status-tabs .status-tab {color:var(--ui-dim)}
+#sidebar .status-tabs .status-tab.active {background:var(--ui-ink);color:white}
+#sidebar .status-tabs .status-tab.active:hover {background:#323034}
+#sidebar,#mapView .detail-panel,#appDialog,.dialog-body {color:var(--ui-ink);--tour-ink:var(--ui-ink)}
+#sidebar #regionExplorer .primary,#sidebar .primary,#appDialog .primary,.detail-panel .detail-actions .primary,
+#uqBook .ub-foot button:last-child,#uqMusicDock form button[type=submit] {
+  background:var(--ui-key);border-color:transparent;color:white;border-radius:9px!important;
+}
+#sidebar #regionExplorer .primary:hover,#sidebar .primary:hover,#appDialog .primary:hover,
+.detail-panel .detail-actions .primary:hover {background:var(--ui-wine)}
+
+/* Albums, forms and field guide */
+:is(#passportView,#lootView,#collectionsView) {
+  --ink:var(--ui-ink);--album-text:var(--ui-dim);--album-gold:var(--ui-wine);
+  --album-seam:#d9d2c9;--album-paper:#fffdf9;--album-field:#f6f3ee;
+}
+:is(#passportView,#lootView,#collectionsView) .page-heading {border-bottom-color:var(--ui-red)}
+:is(#passportView,#lootView,#collectionsView) .page-heading::before {
+  background-image:linear-gradient(90deg,#111113 5%,#111113f2 27%,#111113b2 43%,#11111315 72%),var(--world-art,none);
+}
+:is(#passportView,#lootView,#collectionsView) .page-heading::after {border-color:#ffffff38}
+:is(#passportView,#lootView,#collectionsView) .page-eyebrow {color:var(--ui-white)}
+:is(#passportView,#lootView,#collectionsView) .page-eyebrow::before {background:#e83243}
+#passportView .owner-button,#collectionsView .album-tally {background:var(--ui-glass);border-color:var(--ui-rim);color:white}
+#passportView .owner-button svg {color:white}
+#passportView :is(.secondary,.owner-button),#lootView #lootMore {border-radius:9px!important}
+#collectionsView .badge-card.unlocked {background:var(--ui-panel);border-color:#383335}
+#collectionsView .unlocked .badge-status {color:var(--ui-white)}
+#collectionsView .progress>span {background:var(--ui-red)}
+#collectionsView .unlocked .progress>span {background:#f14557}
+#passportView .secondary,#lootView #lootMore {background:var(--ui-ink);color:white;border-color:var(--ui-ink)}
+#passportView .owner-button:hover,#passportView .secondary:hover,#lootView #lootMore:hover {background:var(--ui-wine);border-color:var(--ui-wine)}
+#appDialog {border-color:var(--ui-line);box-shadow:0 22px 84px #07050652!important}
+#appDialog::backdrop,#fieldGuide::backdrop {background:#0b0a0c9c}
+#appDialog .page-eyebrow {color:var(--ui-wine)}
+#appDialog .visit-ticket-head .page-eyebrow {color:var(--ui-white)}
+#appDialog:has(#visitForm) #closeDialog,#appDialog:has(#foodBook) #closeDialog {
+  background:#14141699;color:white;border-color:var(--ui-rim);border-radius:50%!important;
+}
+#appDialog .secondary {border-radius:9px!important;border-color:var(--ui-line)}
+#appDialog .secondary:hover {background:#f3eeea}
+#appDialog:has(:is(#visitForm,#foodBook)) {border-radius:18px!important}
+#visitForm .field label,#visitForm .field :is(input:not([type=radio]),select,textarea) {color:var(--ui-ink)}
+#visitForm .field :is(input:not([type=radio]),select,textarea) {border-color:var(--ui-line);border-radius:9px!important}
+#visitForm .ticket-caption button,#visitForm summary {color:var(--ui-wine)}
+#visitForm .travel-stamps:is(div)>:is(button,label) {border-radius:11px!important;background:#faf8f5;border-color:var(--ui-line)}
+#appDialog .stamp-type-option:has(input:checked),
+#visitForm .travel-stamps:is(div)>:is(button,label):is(:hover,:focus-visible,:has(input:checked)) {
+  background:#fff1f0;border-color:var(--ui-red);
+}
+#visitForm .travel-stamps label input,#foodBook .fl-option input[type=checkbox] {accent-color:var(--ui-red)}
+#appDialog:has(#uqBook) {--leather:#221e20;--pen:var(--ui-ink);--rust:var(--ui-wine)}
+#uqBook nav button[aria-pressed=true] {background:var(--ui-ink);color:white}
+#fieldGuide {--ink:var(--ui-ink);--dim:var(--ui-dim);--metal:var(--ui-wine)}
+#fieldGuide .fg-cta [data-fg=stamp] {background:var(--ui-key);color:white;border-radius:9px!important}
+#fieldGuide .fg-cta [data-fg=stamp]:hover {background:var(--ui-wine)}
+#fieldGuide .fg-bar,#uqMusicDock,#foodBook .dine-head {
+  background:var(--ui-panel);color:var(--ui-white);border-color:var(--ui-red);
+}
+#uqMusicDock {border-color:var(--ui-rim);box-shadow:0 8px 30px #0604074d,inset 0 2px var(--ui-red)}
+#uqMusicDock :is(.um-head span,.um-foot,.um-head .um-play,.um-head .um-skip,.um-status) {color:var(--ui-white)}
+
+/* Dining journal */
+#appDialog:has(#foodBook) {box-shadow:0 26px 85px #09070850!important;scrollbar-color:#918989 transparent}
+#appDialog:has(#foodBook)::backdrop {background:#0c0b0e52}
+#foodBook {--ink:var(--ui-ink);--line:var(--ui-line);--paper:#fffdfa}
+#foodBook .dine-head {box-shadow:inset 0 -2px var(--ui-red)}
+#foodBook .dine-head>span {color:#e8e3df}
+#foodBook .dine-head>span svg {color:#ff6470}
+#foodBook .dine-head .dn-light {color:white;border-color:var(--ui-rim);border-radius:20px!important}
+#foodBook .dn-main {background:linear-gradient(132deg,#fffdfaf7,#f6f4f2ea)}
+#foodBook .dn-naver-bar>svg,#foodBook #dnNaverQuery::placeholder,#foodBook #dnNaverStatus {color:var(--ui-dim)}
+#foodBook :is(input,textarea,select):not([type=checkbox]) {color:var(--ui-ink);border-radius:9px!important}
+#foodBook :focus-visible {outline-color:var(--ui-red)}
+#foodBook .dn-naver-bar:focus-within {border-color:var(--ui-red);box-shadow:0 0 0 3px #bc182d14}
+#foodBook .dn-btn,#foodBook .fl-tab,#foodBook .dn-naver-bar .dn-dark {border-radius:10px!important}
+#foodBook .dn-btn.dn-dark,#foodBook .dn-naver-bar .dn-dark {color:white;background:var(--ui-key);border-color:transparent}
+#foodBook .dn-btn.dn-dark:hover,#foodBook .dn-naver-bar .dn-dark:hover {background:var(--ui-wine)}
+#foodBook .dn-btn.dn-outline {border-color:var(--ui-line);color:var(--ui-ink)}
+#foodBook .fl-tab[aria-pressed=true] {background:var(--ui-ink);color:white}
+#foodBook .fl-tab[aria-pressed=true] small {color:#ffbcc1}
+#foodBook .fl-tab:not([aria-pressed=true]):hover,#foodBook .fl-option:has(input:checked),#foodBook .dn-btn.dn-outline:hover {background:#f7eceb}
+#foodBook .dn-match .dn-save-match {border-color:#bc182d29;background:#fff0f0;color:var(--ui-wine)}
+#foodBook .dn-match:is(:hover,:focus-visible) .dn-save-match {background:var(--ui-red);color:white}
+#foodBook :is(.dn-source-title,.dn-selection,.dn-result-menu),#foodBook #dnChoices button {color:var(--ui-ink)}
+#foodBook .dn-selection {border-color:var(--ui-line)}
+#foodBook .dn-selection span:not(.dn-photo),#foodBook .dn-naver-item small,#foodBook .dn-linked {color:var(--ui-dim)}
+#foodBook .dn-selection :is(small,a),#foodBook #foodLists .dn-btn,#foodBook .dn-result-menu>span,
+#foodBook .dn-picks button>span:not(.dn-photo),#foodBook .fl-tab:not([aria-pressed=true]) small {color:var(--ui-wine)}
+#foodBook #dnChoices button:is(:hover,:focus-visible) {background:#fff1f0;border-color:var(--ui-red)}
+
+/* Performance controls, separate from the scene and its stamps */
+.uq-stage-overlay .uq-stage-footer {background:#121214;border-color:var(--ui-red)}
+.uq-stage-overlay .uq-stage-tools button,.uq-stage-overlay .uq-stage-footer .uq-stage-secondary {
+  background:var(--ui-glass);border-radius:9px!important;border-color:var(--ui-rim)!important;
+}
+.uq-stage-overlay .uq-stage-tools button:hover,.uq-stage-overlay .uq-stage-footer .uq-stage-secondary:hover {background:#303034}
+.uq-stage-overlay .uq-stage-primary,.uq-stage-overlay .uq-stage-reward .uq-stage-primary {
+  color:white;background:var(--ui-key);border-color:var(--ui-rim)!important;
+  border-radius:9px!important;box-shadow:var(--ui-shadow);
+}
+.uq-stage-overlay .uq-stage-primary:hover,.uq-stage-overlay .uq-stage-reward .uq-stage-primary:hover {background:var(--ui-wine)}

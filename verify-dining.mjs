@@ -7,6 +7,7 @@ const bytes=name=>readFileSync(new URL(name,import.meta.url));
 const read=name=>bytes(name).toString('utf8');
 const load=name=>JSON.parse(read(name));
 const stops=load('data/food-stops.json');
+const photos=load('data/food-photos.json');
 const seoul=bytes('data/seoul-menus.json.gz').toString('base64');
 const seoulOptions=bytes('data/seoul-options.json.gz').toString('base64');
 const places=load('data/places.json');
@@ -26,7 +27,7 @@ const controls=new Function('catalogue','DATA','window','$','fetch','setTimeout'
   ${search}
   return {diningRows,diningFind,diningPicks,foodPhotoKey,foodSavedPhoto,foodPhotoFailed,foodToken,
     restaurantResult,bindRestaurantSearch,openFoodSearch,seoulMenuBook,seoulMenu,mergeDiningResults,
-    kakaoMatch,kakaoDraft,seoulDetails};
+    kakaoMatch,kakaoDraft,seoulDetails,kakaoPreview,diningPhotoFor};
 `);
 function run(catalogue={stops,seoul},decompress=globalThis.DecompressionStream){
   const nodes={},requests=[],timers=new Set(),features=[];
@@ -39,7 +40,36 @@ function run(catalogue={stops,seoul},decompress=globalThis.DecompressionStream){
     fn=>{timers.add(fn);return fn;},fn=>timers.delete(fn),decompress??undefined);
   return {...api,$,requests,features,flush(){for(const fn of [...timers]){timers.delete(fn);fn();}}};
 }
-const local=run();
+const local=run({stops,photos,seoul});
+test('photos follow a selected branch across local search, live search, editing and an existing stamp',()=>{
+  const source=local.diningFind('진주회관')[0];
+  const saved={name:source.name,address:'서울 중구 세종대로11길 26',lat:37.56225,lon:126.97448};
+  const hit={...saved,mapUrl:'https://place.map.kakao.com/123',cuisine:'한식'};
+  for(const html of [local.kakaoPreview(null,source),local.kakaoPreview(hit,source),
+      local.kakaoPreview(null,saved),local.foodSavedPhoto(saved),local.foodSavedPhoto(saved,true)]){
+    assert.match(html,/tong\.visitkorea\.or\.kr\/cms\/resource\/05\/3109705_image2_1\.jpg/);
+  }
+  for(const address of ['세종대로11길 260','세종대로11길 26-1','세종대로1길 26']){
+    assert.equal(local.diningPhotoFor({...saved,address}),'');
+  }
+  assert.equal(local.diningPhotoFor({...saved,name:'진주회관 분점'}),'');
+  assert.equal(local.diningPhotoFor({...saved,lat:saved.lat+.01}),'');
+  assert.doesNotMatch(JSON.stringify(local.kakaoDraft('진주회관',hit,source)),/image2|\.jpg|visitkorea/);
+  const noPhoto={...hit,name:'새 식당',photo:'https://example.org/photo.jpg'};
+  const preview=local.kakaoPreview(noPhoto,noPhoto);
+  assert.doesNotMatch(preview,/<img|example\.org/);
+  assert.match(preview,/카카오맵에서 사진 보기/);
+});
+test('photo-only data does not create stores and ambiguous images remain hidden',()=>{
+  assert.ok(photos.length>2500);
+  const [name,address,lat,lon,path]=photos[0],place={name,address,lat,lon};
+  const api=run({photos});
+  assert.equal(api.diningRows().length,0);
+  assert.ok(api.diningPhotoFor(place).endsWith(path));
+  const second=[name,address,lat+.00003,lon,'12/11112_image3_1.jpg'];
+  assert.equal(run({photos:[photos[0],second]}).diningPhotoFor(place),'');
+  assert.equal(run({photos:[[name,address,lat,lon,'https://example.org/tracking.png']]}).diningPhotoFor(place),'');
+});
 test('public catalogue has national coverage, distinct TourAPI IDs, Korean pins and usable photo paths',()=>{
   const rows=local.diningRows();
   assert.equal(rows.length,stops.length);
@@ -81,6 +111,7 @@ test('name, area and menu search show categories, credits and the right photo af
   for(const key of ['photo','code','inferred'])assert.ok(!(key in pin));
   const figure=local.foodSavedPhoto(pin,true);
   assert.ok(figure.includes(shop.photo));
+  assert.ok(figure.includes('src="'+shop.photo.replace('_image3_','_image2_')+'"'));
   assert.match(figure,/referrerpolicy="no-referrer"/);
   assert.match(figure,/한국관광공사/);
   assert.equal(local.foodSavedPhoto({...pin,lat:pin.lat+0.01}),'');
@@ -113,6 +144,9 @@ test('untrusted photo locations and markup cannot create active HTML, failed ima
   assert.doesNotMatch(html,/<img|<script|<b>|example\.invalid/);
   let removed=0;
   const img={tagName:'IMG',remove(){removed++;},parentElement:{classList:{contains:c=>c==='dn-photo'}}};
+  const withThumb={...img,dataset:{thumbnail:'small'}};
+  api.foodPhotoFailed({target:withThumb});
+  assert.equal(withThumb.src,'small');assert.equal(withThumb.dataset.thumbnail,undefined);
   api.foodPhotoFailed({target:img});
   api.foodPhotoFailed({target:{...img,parentElement:null}});
   assert.equal(removed,1);

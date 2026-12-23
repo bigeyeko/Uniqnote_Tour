@@ -1,7 +1,7 @@
 {
   "passed": true,
   "scope": "Final focused Node VM execution of unchanged application functions; no browser and no app mutation.",
-  "applicationSHA256": "4fab7afd41d1f228fe1155c29f9177e794cc50efb4130cf90607c2dd863bdb52",
+  "applicationSHA256": "cc798aad23302c08c170bbd99a573ac4a0edaacd7f1326ad28e243411f5a5ff5",
   "dataCount": 6791,
   "administrativeCount": 269,
   "lootCount": 276,

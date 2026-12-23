@@ -138,13 +138,13 @@
       const picks=list.filter(p=>foodInActiveList(p)&&(!q||normal([p.name,p.address,p.cuisine,p.menu,p.region,p.province,p.city,...record(p.id).visits.map(v=>v.eatenMenu)].join(' ')).includes(q))&&(filter==='all'||!!mealVisits(p.id).length===(filter==='seen')));
       $('#dnCount').textContent=fmt(picks.length)+'곳';
       $('#dnCards').innerHTML=picks.slice(0,max).map(p=>{
-        const v=newestVisit(mealVisits(p.id)),location=foodAreaLabel(p);
+        const v=newestVisit(mealVisits(p.id)),location=foodAreaLabel(p),photo=foodSavedPhoto(p);
         return `<article class="dn-card"><div class="dn-copy">
           <small>${h(location)}${v?'　·　'+h(dateLabel(v)):'　·　도장 전'}</small>
           <h3>${h(p.name)}</h3>
           ${p.cuisine||p.menu?`<p class="dn-menu">${h([p.cuisine,p.menu].filter(Boolean).join(' · '))}</p>`:''}${v?.eatenMenu?`<p>먹은 메뉴　${h(v.eatenMenu)}</p>`:''}
           ${foodListsFor(p.id).length?`<p class="dn-memberships">${h(foodListsFor(p.id).join(' · '))}</p>`:''}${p.address?`<p>${h(p.address)}</p>`:''}
-          </div>${v?stamp(v,'visit-mini-stamp'):foodSavedPhoto(p)||wicon('food')}
+          </div><div class="dn-mementos">${photo}${v?stamp(v,'visit-mini-stamp'):photo?'':wicon('food')}</div>
           <div class="dn-controls">
             ${p.mapUrl?foodExternal(p.mapUrl,foodUrlLabel(p.mapUrl)):''}
             ${foodButton('lists','목록에 담기','dn-text',p.id)}
@@ -167,7 +167,7 @@
     const back=foodButton('list','내 식당','dn-light');
     foodPage(foodHeader(p.id?'식당 수정':'식당 추가',back)+`<form class="dn-main" id="dnForm" autocomplete="off">
       ${restaurantSearchBox()}
-      <div id="dnSelected">${kakaoPreview(selectedHit,selectedSource)}</div>
+      <div id="dnSelected">${kakaoPreview(selectedHit,selectedSource||(!selectedHit&&p))}</div>
       <label for="dnName">식당 이름</label>
       <input id="dnName" required maxlength="100" placeholder="상호만 입력해도 저장할 수 있어요" value="${h(p.name)}">
       <label for="dnCuisine">음식 종류 <small>선택</small></label><input id="dnCuisine" list="dnCuisineOptions" placeholder="한식, 이탈리아 요리, 카페 등" maxlength="60" value="${h(p.cuisine)}">

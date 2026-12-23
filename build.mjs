@@ -45,6 +45,7 @@ for(const [tag,id,file] of [['script','application-runtime','app-game.js'],['scr
     source=source.replace('<!-- @geography -->',()=>geography);
     // Only public restaurant facts. Photos are requested on demand, never sent to Wix.
     const dining={directory:await json('data/restaurant-directory.json'),stops:await json('data/food-stops.json'),
+      photos:await json('data/food-photos.json'),
       seoul:(await read('data/seoul-menus.json.gz')).toString('base64'),
       seoulOptions:(await read('data/seoul-options.json.gz')).toString('base64')};
     source=source.replace('/* @food_catalog */{}',()=>JSON.stringify(dining).replace(/</g,'\\u003c'));
@@ -75,7 +76,7 @@ for(const [role,file,weight,format] of [['Body','NEXON-Lv2-Gothic.otf',400,'open
   faces.push(`@font-face{font-family:"Tour ${role}";font-weight:${weight};font-display:swap;src:url("data:font/${file.split('.').pop()};base64,${bytes.toString('base64')}") format("${format}")}`);
 }
 const typography=`/* ${notices} */\n:root{--uq-logo:url("${await image('uniqnote-wordmark.png')}");--uq-map-logo:url("${await image('title-map.png')}")}\n${faces.join('\n')}\n${await text('game-type.css')}`;
-const styles = '<style id="passportStyle">'+await text('passport.css')+'</style><style id="uqIntroStyle">'+await text('intro.css')+'</style><style id="uqType">'+typography+'</style>';
+const styles = '<style id="passportStyle">'+await text('passport.css')+'</style><style id="uqIntroStyle">'+await text('intro.css')+'</style><style id="uqType">'+typography+'</style><style id="uqTheme">'+await text('game-theme.css')+'</style>';
 html=html.replace('</head>',()=>styles+'</head>').replace('<body class="opening-tour">',body=>body+intro+opening);
 if (!html.includes('id="uqIntro"')) throw Error('Missing opening');
 html=html.replace(/(<script id="initial-state" type="application\/json">)[\s\S]*?(<\/script>)/,'$1{}$2');
