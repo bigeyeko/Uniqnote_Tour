@@ -198,3 +198,32 @@ test('search, choose and review keep transient details separate and never auto-s
   q.value='두 번째';q.oninput();callbacks.shift()([noSource],'OK');await old;
   assert.doesNotMatch(box.innerHTML,/외부 식당/);
 });
+
+test('public directory only requests static tiles, resolves the branch, and rejects nearby lookalikes',async()=>{
+  const index=JSON.parse(read('data/restaurant-directory.json'));
+  assert.equal(index.tiles.reduce((n,t)=>n+t[5],0),index.count);
+  const calls=[];
+  const publicFetch=async (path,options)=>{
+    calls.push(path);
+    assert.match(path,/^shops\/\d{6}\/\d+\.bin$/);
+    assert.equal(options.credentials,'omit');
+    return new Response(readFileSync(new URL('dist/'+path,import.meta.url)));
+  };
+  const api=new Function('fetch','window',`
+    ${read('app-game.js').match(/  const normal = .*/)[0]}
+    ${read('food-search.inc.js').match(/  const foodToken=.*/)[0]}
+    ${read('food-kakao.inc.js')}
+    return {lookupShop,shopMatch};
+  `)(publicFetch,{location:{protocol:'https:'}});
+  const hit={name:'성심당 대전역점',address:'대전 동구 중앙로 215',lat:36.3345,lon:127.432,phone:'unrelated'};
+  const item=await api.lookupShop(hit,index);
+  assert.deepEqual(item,{name:hit.name,address:'대전광역시 동구 중앙로 215',lat:36.334418,lon:127.432103,cuisine:'베이커리'});
+  assert.ok(calls.length>0&&calls.length<6);
+  const before=calls.length;
+  assert.equal(await api.lookupShop({...hit,name:'성심당 다른지점'},index),null);
+  assert.equal(calls.length,before);
+  const row=['성심당','대전역점',item.address,item.lat,item.lon,item.cuisine];
+  assert.equal(api.shopMatch({...hit,address:'대전 동구 중앙로 215-1'},[[row]]),null);
+  assert.equal(api.shopMatch(hit,[[row],[row]]),null);
+  assert.equal(api.shopMatch({...hit,lat:36.4},[[row]]),null);
+});

@@ -130,7 +130,7 @@
     finally{clearTimeout(timer);}
   }
   function openMapCredit(){
-    return '<span class="dn-credits"><a class="dn-credit" href="'+tourFoodCredit+'" target="_blank" rel="noopener noreferrer">한국관광공사 · TourAPI</a><a class="dn-credit" href="https://www.data.go.kr/data/15084242/fileData.do" target="_blank" rel="noopener noreferrer">부산광역시</a><a class="dn-credit" href="https://www.data.go.kr/data/15098046/fileData.do" target="_blank" rel="noopener noreferrer">서울관광재단</a><a class="dn-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a></span>';
+    return '<span class="dn-credits"><a class="dn-credit" href="https://www.data.go.kr/data/15083033/fileData.do" target="_blank" rel="noopener noreferrer">소상공인시장진흥공단</a><a class="dn-credit" href="'+tourFoodCredit+'" target="_blank" rel="noopener noreferrer">한국관광공사 · TourAPI</a><a class="dn-credit" href="https://www.data.go.kr/data/15084242/fileData.do" target="_blank" rel="noopener noreferrer">부산광역시</a><a class="dn-credit" href="https://www.data.go.kr/data/15098046/fileData.do" target="_blank" rel="noopener noreferrer">서울관광재단</a><a class="dn-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a></span>';
   }
   function naverLiveResults(items){
     return items.map(item=>{
@@ -214,9 +214,9 @@
       box.innerHTML=title+liveRows+(liveRows&&items.length?'<div class="dn-source-title">다른 검색 결과</div>':'')+entries.slice(0,count).map((it,i)=>{
         const place=restaurantResult(it);
         if(!place)return '';
-        const label=fill?'정보 채우기':foodDuplicate(place)?'핀 보기':kakao?'선택':'핀 꽂기';
+        const label=fill?'정보 채우기':foodDuplicate(place)?'핀 보기':'선택';
         const category=it.cuisine?`<span class="dn-category" title="${it.inferred?'상호·메뉴 기준 분류':'음식 종류'}">${h(it.cuisine)}</span>`:'';
-        return `<button type="button" class="dn-match" data-match="${i}" data-pick="${fill?'fill':'save'}">
+        return `<button type="button" class="dn-match" data-match="${i}" data-pick="preview">
           ${diningPhoto(it.photo,place.name)}<span class="dn-naver-item">
             <span class="dn-result-name"><strong>${h(place.name)}</strong>${category}</span>
             ${place.menu?`<span class="dn-result-menu"><span>대표</span> ${h(place.menu)}</span>`:''}
@@ -285,39 +285,30 @@
       if(!local.length||items.length!==local.length)paint(items);
       manual(term);
     }
-    box.onclick=e=>{
+    box.onclick=async e=>{
       const b=e.target.closest('[data-match]');if(!b||b.disabled)return;
       if(b.dataset.match==='more'){count+=8;paint(entries);manual(last||q.value.trim());return;}
-      if(/^k\d+$/.test(b.dataset.match)){
-        const ix=Number(b.dataset.match.slice(1)),hit=kHits[ix],source=sources[ix];
-        if(!hit)return;
-        const item=kakaoDraft(last,hit,source);
-        const existing=fill?null:foodDuplicate(item);
-        reset();q.value='';
-        if(fill){fill(item,hit,source);return;}
-        if(existing){
-          if(foodAddToActiveList(existing.id))save();
-          showFoodPin(existing.id);return;
-        }
-        foodEdit(null,item,hit,source);
-        return;
+      const isLive=/^k\d+$/.test(b.dataset.match);
+      const ix=Number(isLive?b.dataset.match.slice(1):b.dataset.match);
+      const hit=isLive?kHits[ix]:null;
+      if(isLive?!hit:!entries[ix])return;
+      const id=++generation;
+      controller?.abort();clearTimeout(timer);
+      let source=isLive?sources[ix]:entries[ix];
+      if(hit&&!source&&diningData.directory){
+        status.textContent='식당 정보 확인 중…';
+        b.disabled=true;
+        try{source=await lookupShop(hit,diningData.directory);}catch{source=null;}
+        if(id!==generation||!q.isConnected)return;
       }
-      const chosen=entries[Number(b.dataset.match)];if(!chosen)return;
-      const item=restaurantResult(chosen);if(!item)return;
-      generation++;controller?.abort();go.disabled=false;if(live)live.disabled=false;
-      if(fill){fill(item);reset();q.value='';return;}
+      const item=hit?kakaoDraft(last,hit,source):restaurantResult(source);
+      if(!item)return;
+      reset();
+      if(fill){q.value='';fill(item,hit,source);return;}
+      // Merely opening a search result must never change the shared diary or a list.
       const existing=foodDuplicate(item);
-      b.disabled=true;
-      try{
-        if(existing){
-          if(foodAddToActiveList(existing.id))save();
-          showFoodPin(existing.id);
-          return;
-        }
-        if(kakao){foodEdit(null,item);return;}
-        if(foodCommit([item]))showFoodPin(item.id);
-        else foodHome(true,'기기 저장을 확인해 주세요.');
-      }catch(err){status.textContent=err.message;b.disabled=false;}
+      if(existing){showFoodPin(existing.id);return;}
+      foodEdit(null,item,hit,source);
     };
     go.onclick=()=>search();
     if(live)live.onclick=()=>search(true);

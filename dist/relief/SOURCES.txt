@@ -1,0 +1,18 @@
+UNIQNOTE WORLD TOUR · 지형과 물길
+
+전국과 서울의 그림자와 고도별 색은 실제 표고를 바탕으로 표현했습니다.
+서울을 더 확대하면 한강과 지류를 더 촘촘하게 그린 지도가 이어집니다.
+
+Mapzen Terrain Tiles / Terrarium
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+Global ETOPO1 terrain data from the U.S. National Oceanic and Atmospheric Administration.
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+
+© OpenStreetMap contributors · ODbL 1.0
+https://www.openstreetmap.org/copyright
+Coasts, rivers, lakes and islands from OpenStreetMap via Geofabrik.
+https://download.geofabrik.de/asia/south-korea/
+
+Rebuild with data/make-relief.py, data/local-atlas.json.gz and the
+2026-12-22 Geofabrik water polygon layer. Rendered in Web Mercator.

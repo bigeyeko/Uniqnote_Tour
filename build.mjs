@@ -21,7 +21,7 @@ const image=async name=>'data:image/'+name.split('.').pop()+';base64,'+(await re
 const logo=await image('logo.webp');
 setJSON('APP_LOGO',logo);
 setJSON('GAME_ASSETS',{standing:await image('standing.png'),playing:await image('playing.png'),logo,
-  uniqnoteStamp:await image('Uniqnote_Stamp.png'),navyStamp:await image('Navy_Stamp.png'),foodStamp:await image('Food_Tour_Stamp.png')});
+  uniqnoteStamp:await image('Uniqnote_Stamp.png'),navyStamp:await image('Navy_Stamp.png'),foodStamp:await image('uniqtaste.png')});
 for(const [name,file] of [['TRAVEL_REGIONS','data/travel-regions.geojson'],['BASEMAP_DATA','data/basemap-data.geojson'],['COAST_DATA','data/coast-data.geojson'],['ISLAND_DATA','data/places.json'],['GAME_LOOT','game-loot-expanded.json'],['APP_METADATA','app-game-metadata.json'],['ADMIN_BOUNDARIES','national-admin-boundaries-integrated.geojson'],['TOUR_SYNC_CONFIG','sync-config.json']])setJSON(name,JSON.parse(await readFile(new URL(file,import.meta.url),'utf8')));
 const art=[];
 for(const [varName,filename] of [['world-art','world'],['concert-art','seaside'],['concert-art-inland','hanok'],['concert-art-city','seoul']]){
@@ -44,7 +44,7 @@ for(const [tag,id,file] of [['script','application-runtime','app-game.js'],['scr
     for (const key of ['north','jeju','dokdo','yeonpyeong']) geography=geography.replace('{{'+key+'}}',await image(key+'.webp'));
     source=source.replace('<!-- @geography -->',()=>geography);
     // Only public restaurant facts. Photos are requested on demand, never sent to Wix.
-    const dining={stops:await json('data/food-stops.json'),seoul:(await read('data/seoul-menus.json.gz')).toString('base64')};
+    const dining={directory:await json('data/restaurant-directory.json'),stops:await json('data/food-stops.json'),seoul:(await read('data/seoul-menus.json.gz')).toString('base64')};
     source=source.replace('/* @food_catalog */{}',()=>JSON.stringify(dining).replace(/</g,'\\u003c'));
     const facts=await json('data/guide-facts.json'),credits=await json('gallery/credits.json'),photos={};
     for(const [id,pic] of Object.entries(credits)){

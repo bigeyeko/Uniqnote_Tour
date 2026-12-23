@@ -149,3 +149,105 @@
   #map .tour-pin .tour-stop-name { color:CanvasText; text-shadow:none; background:Canvas; }
   #map .tour-pin .tour-glyph { forced-color-adjust:none; }
 }
+
+/* Quiet, translucent controls for the geographic atlas. */
+#mapView {
+  --chart-ink:#123449;
+  --chart-glass:rgba(255,254,248,.83);
+  --chart-shadow:0 4px 15px #243f451c,0 1px 3px #243f4514;
+  --chart-glow:blur(17px) saturate(135%);
+  --chart-gap:clamp(14px,1.65vw,24px);
+}
+#mapView .map-top{inset:var(--chart-gap) var(--chart-gap) auto;display:block}
+#mapView :is(.atlas-glass,.map-title-pill),#mapView #map .leaflet-control-zoom,
+#mapView .map-top #fitKorea {
+  padding:4px;border-radius:18px!important;border:1px solid #ffffffc9!important;
+  background:var(--chart-glass)!important;color:var(--chart-ink);box-shadow:var(--chart-shadow)!important;
+  -webkit-backdrop-filter:var(--chart-glow);backdrop-filter:var(--chart-glow);
+}
+#mapView .map-top .map-title-pill{min-height:46px;padding:0 16px;font-size:14px;max-width:calc(100% - 166px);gap:7px}
+#mapView .map-title-pill svg{color:#38756e;flex:none}
+#mapView #mapScope{color:#143447;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mapView .atlas-tools,#mapView .atlas-actions{
+  display:flex;align-items:center;position:absolute;top:0;right:0;gap:1px;pointer-events:auto;
+}
+#mapView .atlas-glass button,#mapView .map-top #fitKorea{
+  display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;
+  min-height:38px;padding:0 11px;font:inherit;font-weight:600;font-size:14px;line-height:1.2;
+  color:inherit;border:0;box-shadow:none;background:transparent;border-radius:13px!important;
+}
+#mapView .atlas-glass svg{width:18px;height:18px;flex:none}
+#mapView .atlas-glass button:hover,#mapView .atlas-glass button[aria-expanded=true]{background:#1f536015}
+#mapView .atlas-glass :focus-visible,#mapView #fitKorea:focus-visible{outline:2px solid #ac6920;outline-offset:1px}
+#mapView .atlas-tools #atlasSettings{width:40px;padding:0}
+#mapView .atlas-glass button i{display:block;width:27px;height:16px;border-radius:10px;background:#829699;position:relative}
+#mapView .atlas-glass button i:before{content:"";position:absolute;left:2px;top:2px;border-radius:50%;height:12px;width:12px;background:#fff;box-shadow:0 1px 3px #0c2f4055}
+#mapView .atlas-glass button[aria-pressed=true] i{background:#17665f}
+#mapView .atlas-glass button[aria-pressed=true] i:before{transform:translateX(11px)}
+#mapView #atlasOptions:not([hidden]){display:grid;position:absolute;right:0;top:56px;pointer-events:auto;width:180px;padding:6px}
+#mapView #atlasOptions .atlas-option{min-height:42px;justify-content:start;color:var(--chart-ink)}
+#mapView #atlasOptions .atlas-option:not(:hover){background:transparent}
+#mapView #atlasOptions i{margin-left:auto}
+#mapView .map-top #fitKorea{position:absolute;left:0;right:auto;top:58px;color:var(--chart-ink);min-height:42px;padding:0 13px;font-size:13px}
+#mapView .map-top #fitKorea:hover{background:#fff!important}
+#mapView #map .leaflet-top.leaflet-left{inset:calc(var(--chart-gap) + 112px) auto auto var(--chart-gap)}
+#mapView #map .leaflet-control-zoom{overflow:hidden;margin:0;padding:0;border-radius:15px!important}
+#mapView #map .leaflet-control-zoom a{
+  color:var(--chart-ink)!important;background:transparent!important;border-color:#183d461c!important;
+  width:40px;height:40px;line-height:40px;font-size:22px;
+}
+#mapView #map .leaflet-control-zoom a:is(:hover,:focus-visible){background:#fff9!important}
+#mapView .atlas-actions.atlas-glass{
+  top:auto;bottom:48px;right:var(--chart-gap);z-index:545;gap:3px;
+  color:#fffdf6;background:#0b2d44cf!important;border-color:#ffffff4a!important;
+}
+#mapView .atlas-actions button{padding:0 14px;min-height:41px}
+#mapView .atlas-actions button svg{color:#ffdf9c}
+#mapView .atlas-actions button:hover{background:#ffffff21}
+#mapView .atlas-actions button+button{position:relative}
+#mapView .atlas-actions button+button:before{content:"";position:absolute;left:-2px;height:16px;width:1px;background:#ffffff36}
+#mapView:has(#detailPanel:not([hidden])) :is(.atlas-actions,.map-top){display:none}
+#mapView #map .leaflet-bottom.leaflet-right{bottom:0;max-width:100%}
+#mapView #map .leaflet-attribution-flag{display:none}
+#mapView #map .leaflet-control-attribution{background:#fffcf4b5;border-radius:8px 0 0 0;padding:1px 6px;font-size:10px;max-width:100%}
+#mapView #map .leaflet-atlas-pane canvas{filter:saturate(.8)}
+#mapView #map.leaflet-container{background-color:#a3d5df!important;background-image:none!important}
+#mapView #map .leaflet-relief-pane{pointer-events:none}
+#sidebar #regionExplorer .browse-guide{color:#ffe0a3;text-shadow:0 1px 3px #0c213b}
+#sidebar #regionExplorer .region-explorer-actions button{border-radius:12px!important;padding:0 16px;min-height:40px}
+#sidebar #regionExplorer .primary{background:#ffecbded}
+#sidebar .sidebar-filters{background:#f5f4ed}
+#sidebar .sidebar-filters :is(input,select){border-radius:11px!important;background-color:#ffffffba;border-color:#193c5024}
+#sidebar .status-tabs{border-radius:12px;background:#14344a0c;padding:3px;gap:1px}
+#sidebar .status-tabs .status-tab{border:0;border-radius:9px!important;min-height:34px;color:#53636b;background:none}
+#sidebar .status-tabs .status-tab.active{color:#163c4c;background:#fffef9;box-shadow:0 1px 5px #102c4017}
+.app-header .main-nav .nav-button,.app-header .header-actions .manage-button{border-radius:14px!important;border-color:transparent!important}
+.app-header .main-nav .nav-button:is(.active,:hover){background:#ffffff13!important;border-color:transparent!important}
+#journey .tour-zoom{border-radius:14px;border-color:#fff3d355;-webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px)}
+#journey .tour-zoom button[data-tour=names]{border-radius:13px 13px 0 0!important}
+#journey .tour-zoom button[data-tour=reset]{border-radius:0 0 13px 13px!important}
+#journey .tour-zoom #worldSights[aria-pressed=true]{color:#ffe2a4;background:#fff2}
+@media(max-width:900px){
+  #mapView .atlas-actions button{padding:0 10px}
+  #mapView .atlas-actions button span{display:none}
+  #mapView .atlas-actions button:last-child{width:40px}
+}
+@media(max-width:760px){
+  #mapView{--chart-gap:12px}
+  #mapView .map-top .map-title-pill{padding:0 10px;max-width:calc(100% - 150px);min-height:46px}
+  #mapView .atlas-tools button{padding:0 8px}
+  #mapView .atlas-actions.atlas-glass{bottom:52px}
+  #mapView .atlas-actions button{gap:5px;font-size:13px}
+  body:not(.mobile-list) #mapView #toggleList{bottom:52px;left:12px;min-height:51px;border-radius:18px!important;background:#fffef9e6;color:#10374d;border:1px solid #fffc;box-shadow:var(--chart-shadow);padding:0 12px}
+  #mapView #map .leaflet-control-attribution{font-size:9px;line-height:1.35}
+}
+@media(max-width:370px){
+  body:not(.mobile-list) #mapView #toggleList{padding:0 9px;font-size:12px}
+  body:not(.mobile-list) #mapView #toggleList svg{display:none}
+  #mapView .atlas-actions button{padding:0 8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #mapView .atlas-glass button i:before{transition:transform .18s}
+  #mapView .atlas-glass button,#mapView .atlas-glass button i{transition:background-color .18s}
+  #mapView #map:not(.leaflet-zoom-anim) .leaflet-relief-pane img{transition:opacity .38s}
+}

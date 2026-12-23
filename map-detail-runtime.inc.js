@@ -11,7 +11,9 @@
       const seen=visited(place.id),wish=record(place.id).wishlist,chosen=selected===place.id;
       const gate=place.kind==='region'||place.isAdministrative;
       const special=hero.has(place.name)&&place.kind!=='uninhabited';
-      if(!explicit&&!seen&&!wish&&!chosen&&place.kind!=='custom'){
+      const sight=isDestination(place);
+      if(!showSights&&sight&&!explicit&&!seen&&!wish&&!chosen)continue;
+      if(!sight&&!explicit&&!seen&&!wish&&!chosen&&place.kind!=='custom'){
         if(overview){
           // Keep the national silhouette clear, even on large retina displays.
           if(place.kind!=='region'&&!(place.kind==='inhabited'&&['울릉도','백령도','가거도'].includes(place.name)))continue;
@@ -116,10 +118,11 @@
       const expanded=new Map(filtered.map(i=>[i.id,i]));
       // Panning straight into a town should also reveal its stages, even
       // when the explorer still lists the administrative parent.
-      if(!activeDistrict&&zoom>=11){
+      if(showSights&&!activeDistrict){
         const bounds=map.getBounds().pad(.15);
         for(const i of all){
-          if((area&&i.region!==area)||!(i.kind==='poi'||i.kind==='village'))continue;
+          if((area&&i.region!==area)||!isDestination(i))continue;
+          if(!area&&zoom<10&&!i.id.startsWith('poi-highlight-'))continue;
           if(Number.isFinite(i.lat)&&Number.isFinite(i.lon)&&bounds.contains([i.lat,i.lon]))expanded.set(i.id,i);
         }
       }
@@ -137,14 +140,14 @@
     arrangeDetailNames(groups,width,height);
     for(const group of groups){
       const {lead,marks}=group,{place:i,gate,seen,wish,chosen}=lead,many=marks.length>1;
-      const style='tour-pin'+(seen?' tour-sealed':gate&&!many?' tour-gate':' tour-stop')+
+      const flag=gate&&!seen&&(!many||marks.every(mark=>mark.gate));
+      const style='tour-pin'+(seen?' tour-sealed':flag?' tour-gate':' tour-stop')+
         (many?' tour-nearby':'')+(wish?' tour-wish':'')+(chosen?' tour-current':'')+
         (group.show?' tour-labeled':'')+' tour-name-'+group.side;
       const count=many?`<span class="tour-stop-count">${marks.length}곳 함께 보기</span>`:'';
       const name=`<span class="tour-stop-name" style="--name-shift:${group.nudge}px">${h(group.name)}${count}</span>`;
       const label=many?group.name+' · 가까운 장소 '+marks.length+'곳 보기':i.name+' · '+placeLabel(i);
-      const flag=gate&&!many&&!seen;
-      const icon=L.divIcon({className:style,html:`<span class="tour-glyph">${detailGlyph(lead,many)}</span>`+name,
+      const icon=L.divIcon({className:style,html:`<span class="tour-glyph">${detailGlyph(lead,many&&!flag)}</span>`+name,
         iconSize:seen?[48,48]:[42,42],iconAnchor:seen?[24,24]:flag?[10,38]:[21,38]});
       const marker=L.marker([i.lat,i.lon],{icon,keyboard:true,alt:label,zIndexOffset:seen?300:chosen?250:0,riseOnHover:true}).addTo(markers);
       const el=marker.getElement();

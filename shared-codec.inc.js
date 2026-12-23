@@ -1,19 +1,42 @@
 // Run in the same closure as DATA. Preserve raw IDs in backups, encode only for the shared API.
 const sharedPlaceCodes = new Map(DATA.map((place,n) => [place.id,'p'+n]));
-// Wix v1 understands two concert stamp names. A dining visit is a restaurant
-// record with its own ID namespace, no performance and no souvenir. Keep the
-// same visit ID on both sides and adapt the legacy enum only at this boundary.
+// Wix v1 only accepts two stamp names. Keep unconverted visits byte-compatible.
+// Prefix only a reclassified ID on the wire. Never overload user text or loot.
+function diningVisitFormat(v,mode) {
+  // Backup restoration also runs at startup, before the module's constants.
+  if (typeof v?.id!=='string') return v;
+  const toDining='meal-v2-m-',toShow='tour-v2-s-';
+  const bornMeal=v.id.startsWith('meal-');
+  if (mode==='encode') {
+    if (v.stampType==='meal') return {...v,id:bornMeal?v.id:toDining+v.id,stampType:'uniqnote'};
+    if (v.stampType==='uniqnote'&&bornMeal) return {...v,id:toShow+v.id};
+  } else {
+    if (v.id.startsWith(toDining)) return {...v,id:v.id.slice(toDining.length),stampType:v.stampType==='uniqnote'?'meal':v.stampType};
+    if (v.id.startsWith(toShow+'meal-')) return {...v,id:v.id.slice(toShow.length)};
+    // Only the Wix wire format overloads a plain meal- ID. A local backup may
+    // legitimately contain this ID with a user-selected concert stamp.
+    if (mode==='decode'&&bornMeal&&v.stampType==='uniqnote'&&!v.performed&&!v.lootId) return {...v,stampType:'meal'};
+  }
+  return v;
+}
+function diningWireId(v) { return diningVisitFormat(v,'encode').id; }
+function checkDiningId(id,seen) {
+  if (typeof id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(id)||id in Object.prototype||seen.has(id))
+    throw Error('식당 기록 ID가 올바르지 않거나 중복돼요.');
+  seen.add(id);
+}
 function mealWireRecords(state) {
   if (!state.records || typeof state.records!=='object' || Array.isArray(state.records)) return state.records;
   const records = {...state.records};
   for (const place of state.customIslands) {
     if (place.kind!=='custom' || place.category!=='restaurant') continue;
     const row=records[place.id];
-    if (!row?.visits.some(v=>v.stampType==='meal')) continue;
+    if (!row) continue;
+    const seen=new Set();
     records[place.id]={...row,visits:row.visits.map(v=>{
-      if (v.stampType!=='meal') return v;
-      if (!v.id.startsWith('meal-') || v.performed!==false || v.lootId!=='') throw Error('식당 도장 정보가 올바르지 않아요.');
-      return {...v,stampType:'uniqnote'};
+      checkDiningId(v.id,seen);
+      if (v.stampType==='meal' && v.id.startsWith('meal-') && (v.performed!==false || v.lootId!=='')) throw Error('식당 도장 정보가 올바르지 않아요.');
+      return diningVisitFormat(v,'encode');
     })};
   }
   return records;
@@ -28,9 +51,14 @@ function decodeShared(wire) {
   const raw = validateShared(wire);
   for (const place of raw.customIslands) {
     if (place.category!=='restaurant') continue;
-    for (const v of raw.records[place.id]?.visits||[]) {
-      if (v.stampType==='uniqnote' && v.id.startsWith('meal-') && !v.performed && !v.lootId) v.stampType='meal';
-    }
+    const row=raw.records[place.id];
+    if (!row) continue;
+    const seen=new Set();
+    row.visits=row.visits.map(rawVisit=>{
+      const v=diningVisitFormat(rawVisit,'decode');
+      checkDiningId(v.id,seen);
+      return v;
+    });
   }
   const records = {};
   for (const [key,r] of Object.entries(raw.records)) records[key.startsWith('custom-') ? key : DATA[Number(key.slice(1))].id] = r;
@@ -85,7 +113,9 @@ function safe3wayMerge(base,local,latest) {
     const placeIds = [...new Set([...R,...L])].filter(id=>pick(B.has(id),L.has(id),R.has(id)));
     return {id:b.id,name,placeIds};
   }
-  const [b,l,r] = [base,local,latest].map(encodeShared);
+  // A change of stamp and an edit on another device refer to one canonical visit.
+  const canonical=state=>decodeShared(encodeShared(state));
+  const [b,l,r] = [base,local,latest].map(canonical);
   const owner = pick(b.owner,l.owner,r.owner);
   const customIslands = byId(b.customIslands,l.customIslands,r.customIslands,place);
   const custom = new Set(customIslands.map(i=>i.id));
@@ -102,5 +132,5 @@ function safe3wayMerge(base,local,latest) {
       records[key] = {wishlist,visits};
     }
   }
-  return decodeShared({owner,customIslands,records,foodLists});
+  return canonical({owner,customIslands,records,foodLists});
 }

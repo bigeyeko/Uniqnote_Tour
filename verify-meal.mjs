@@ -20,7 +20,7 @@ const load=new Function('window','document','crypto','localStorage','FormData',`
     ${slice('filterPassport','renderCollections')}
     function openDialog(html){document.dialog=html;}
     function closeDialog(){document.dialog='';}
-    function cloudEnabled(){return false;}
+    function cloudEnabled(){return !!document.cloud;}
     function refreshAll(){}
     function refreshStampPreviews(){}
     function openStageForPlace(){throw Error('unexpected stage');}
@@ -55,7 +55,7 @@ const shared=s=>({owner:s.owner,customIslands:s.customIslands,records:{...s.reco
 test('the three stamp URLs preserve the supplied PNGs byte for byte and are cached',async()=>{
   const assets={};
   const {app}=boot(null,assets);
-  for(const [stampType,key,file] of [['uniqnote','uniqnoteStamp','Uniqnote_Stamp'],['navy','navyStamp','Navy_Stamp'],['meal','foodStamp','Food_Tour_Stamp']]){
+  for(const [stampType,key,file] of [['uniqnote','uniqnoteStamp','Uniqnote_Stamp'],['navy','navyStamp','Navy_Stamp'],['meal','foodStamp','uniqtaste']]){
     const bytes=readFileSync(new URL('art/'+file+'.png',import.meta.url));
     assets[key]='data:image/png;base64,'+bytes.toString('base64');
     const {logo}=app.stampSpec({stampType});
@@ -90,7 +90,8 @@ test('restaurant visits use the food stamp, no performance, no souvenir, indepen
   assert.equal(doc.returned,null);
   app.visitForm(r.id,first.id);
   assert.match(doc.dialog,/기억 저장/);
-  assert.doesNotMatch(doc.dialog,/name="stampType"/);
+  assert.equal(doc.dialog.match(/name="stampType"/g).length,3);
+  assert.match(doc.dialog,/value="meal" checked/);
   submit({eatenMenu:'돌솥비빔밥'},'');
   assert.equal(app.mealVisits(r.id)[0].id,first.id);
   assert.equal(app.inventory().length,0);
@@ -111,6 +112,7 @@ test('mixed history keeps old performances, the chosen logo, venue rewards and a
   app.state.records[r.id].visits.push(past);
   app.visitForm(r.id,past.id);
   assert.match(doc.dialog,/value="navy" checked/);
+  assert.match(doc.dialog,/name="stampType" value="meal"/);
   submit({stampType:'navy',eatenMenu:'옛 기록',memo:'다시 가고 싶은 곳'},'');
   assert.equal(app.stats().shows.length,1);
   assert.equal(app.stats().tour.count,1);
@@ -132,6 +134,100 @@ test('mixed history keeps old performances, the chosen logo, venue rewards and a
   assert.match(doc.dialog,/해군홍보단 도장 찍기/);
   assert.doesNotMatch(doc.dialog,/식당 도장 찍기/);
   assert.equal(app.stampSpec({stampType:'uniqnote'}).logo,'piano');
+});
+test('editing a legacy restaurant stamp keeps all fields, rewards and original ID both ways',()=>{
+  const {app,doc,submit,local}=boot(),r=addFood(app);
+  const old={id:'first-gig',stampType:'navy',date:'2019-11-11',precision:'day',createdAt:'2020-05-03T00:00:00.000Z',
+    memo:'기억\n둘째 줄',with:'동행',song:'첫 곡',eatenMenu:'아침 세트',rating:4,performed:true,lootId:'memory-note'};
+  app.state.records[r.id]={wishlist:false,visits:[old]};
+  const base=structuredClone(shared(app.state));
+  app.visitForm(r.id,old.id);
+  assert.equal(doc.dialog.match(/name="stampType"/g).length,3);
+  for(const src of ['dining','piano','navy'])assert.ok(doc.dialog.includes('src="'+src+'"'));
+  submit({stampType:'meal',precision:old.precision,date:old.date},'');
+  const changed={...old,stampType:'meal'};
+  assert.deepEqual(app.mealVisits(r.id),[changed]);
+  assert.equal(app.stats().shows.length,0);
+  assert.equal(app.inventory()[0].id,old.lootId);
+  assert.deepEqual(boot(local.json).app.mealVisits(r.id),[changed]);
+  const packet=app.encodeShared(app.state);
+  assert.equal(packet.records[r.id].visits[0].lootId,old.lootId);
+  assert.deepEqual(app.decodeShared(packet).records[r.id].visits,[changed]);
+  const other=structuredClone(base);
+  other.records[r.id].visits[0].memo='다른 기기에서 추가';
+  assert.deepEqual(app.safe3wayMerge(base,shared(app.state),other).records[r.id].visits,[{...changed,memo:'다른 기기에서 추가'}]);
+  other.records[r.id].visits[0].stampType='uniqnote';
+  assert.throws(()=>app.safe3wayMerge(base,shared(app.state),other),{code:'CONFLICT'});
+  const collision=structuredClone(packet);
+  collision.records[r.id].visits.push(old);
+  assert.throws(()=>app.decodeShared(collision));
+  app.visitForm(r.id,old.id);
+  assert.match(doc.dialog,/value="meal" checked/);
+  assert.match(doc.dialog,/name="song"[^>]*value="첫 곡"/);
+  submit({stampType:'navy',precision:old.precision,date:old.date},'');
+  assert.deepEqual(app.state.records[r.id].visits,[old]);
+  assert.deepEqual(app.encodeShared(app.state).records[r.id].visits,[old]);
+  app.state.records[places[0].id]={wishlist:false,visits:[old]};
+  app.visitForm(places[0].id,old.id);
+  assert.equal(doc.dialog.match(/name="stampType"/g).length,2);
+  assert.doesNotMatch(doc.dialog,/value="meal"/);
+});
+test('switching meal-origin stamps awards nothing and never rewrites the backup ID',()=>{
+  const {app,submit}=boot(),r=addFood(app);
+  app.visitForm(r.id);submit({eatenMenu:'국수'});
+  const first=app.mealVisits(r.id)[0];
+  for(const stampType of ['uniqnote','navy','meal']){
+    app.visitForm(r.id,first.id);submit({stampType},'');
+    const expected={...first,stampType};
+    assert.deepEqual(app.state.records[r.id].visits,[expected]);
+    assert.deepEqual(app.decodeShared(app.encodeShared(app.state)).records[r.id].visits,[expected]);
+    assert.equal(app.inventory().length,0);
+  }
+});
+test('backups and drafts from older clients restore reclassified stamps before merging by ID',()=>{
+  const {app}=boot(),r=addFood(app);
+  const meal={id:'old-stage',stampType:'meal',date:'2019-09-21',precision:'day',createdAt:'2019-09-21T12:00:00.000Z',
+    memo:'처음',with:'친구',song:'노래',eatenMenu:'면',rating:5,performed:true,lootId:'memory-note'};
+  const show={...meal,id:'meal-original',stampType:'uniqnote',performed:false,lootId:''};
+  const entries=s=>s.records[r.id].visits;
+  app.state.records[r.id]={wishlist:false,visits:[meal,show]};
+  const older=structuredClone(app.state);
+  older.records[r.id].visits=[
+    {...meal,id:'meal-v2-m-old-stage',stampType:'uniqnote'},
+    {...show,id:'tour-v2-s-meal-original'}
+  ];
+  const snapshot=JSON.stringify(older);
+  const base=app.sanitizeState(older);
+  assert.deepEqual(entries(base),[meal,show]);
+  assert.equal(JSON.stringify(older),snapshot);
+  assert.deepEqual(entries(boot(snapshot).app.state),[meal,show]);
+  assert.deepEqual(entries(app.sanitizeState(base)),[meal,show]);
+  assert.deepEqual(entries(app.decodeShared(app.encodeShared(base))),[meal,show]);
+  const draft=structuredClone(older),latest=structuredClone(app.state);
+  entries(draft)[0].memo='구버전 기기에서 수정';
+  entries(draft)[1].rating=4;
+  entries(latest)[0].stampType='navy';
+  entries(latest)[1].stampType='meal';
+  const merged=app.safe3wayMerge(shared(base),shared(app.sanitizeState(draft)),shared(latest));
+  assert.deepEqual(entries(merged),[{...meal,stampType:'navy',memo:'구버전 기기에서 수정'},{...show,stampType:'meal',rating:4}]);
+  assert.deepEqual(entries(app.decodeShared(app.encodeShared(merged))),entries(merged));
+  const duplicate=structuredClone(older);
+  entries(duplicate).push(meal);
+  assert.throws(()=>app.sanitizeState(duplicate),/중복/);
+  entries(older)[0].stampType='navy';
+  assert.deepEqual(entries(app.sanitizeState(older))[0],{...meal,stampType:'navy'});
+  older.records[places[0].id]={wishlist:false,visits:[entries(older)[0]]};
+  assert.equal(app.sanitizeState(older).records[places[0].id].visits[0].id,'meal-v2-m-old-stage');
+});
+test('an oversized legacy ID is rejected before changing the stored visit',()=>{
+  const {app,doc,submit}=boot(),r=addFood(app);
+  const old={id:'v'.repeat(100),stampType:'uniqnote',precision:'unknown',date:'',performed:false,
+    lootId:'',rating:0,memo:'옛 기록',song:'',with:'',createdAt:'2024-01-01T00:00:00.000Z'};
+  app.state.records[r.id]={wishlist:false,visits:[old]};
+  doc.cloud=true;
+  app.visitForm(r.id,old.id);submit({stampType:'meal'},'');
+  assert.match(doc.querySelector('#formError').textContent,/ID/);
+  assert.deepEqual(app.state.records[r.id].visits,[old]);
 });
 test('meal edits merge safely and cannot be imported as a stage reward or moved off a restaurant',()=>{
   const {app,submit}=boot(),r=addFood(app);

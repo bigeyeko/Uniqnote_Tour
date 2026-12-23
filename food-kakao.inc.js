@@ -121,3 +121,53 @@
     if(!catalogue.length)return others.length===1?others[0]:null;
     return others.every(p=>samePlace(catalogue[0],p))?catalogue[0]:null;
   }
+
+  // The directory contains only public business data, partitioned by geography.
+  // Cache a few anonymous static files, never a query, result or chosen location.
+  const shopTiles=new Map();
+  async function readShops(version,id){
+    const path='shops/'+version+'/'+id+'.bin';
+    if(shopTiles.has(path))return shopTiles.get(path);
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),4000);
+    try{
+      const response=await fetch(path,{credentials:'omit',signal:controller.signal});
+      if(!response.ok||!response.body)throw Error('directory');
+      const rows=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+      if(shopTiles.size>=5)shopTiles.delete(shopTiles.keys().next().value);
+      shopTiles.set(path,rows);
+      return rows;
+    }finally{clearTimeout(timer);}
+  }
+  function shopMatch(hit,tiles){
+    const clean=s=>foodToken(normal(s).replace(/^(?:\(주\)|주식회사)/,''));
+    const want=clean(hit.name);
+    if(!want)return null;
+    // Match the actual road and house number, including a possible sub-number.
+    const road=s=>s?.normalize('NFKC').match(/(?:^|\s)([^\s]+[로길])\s+(\d+(?:-\d+)?)(?:\s|\(|$)/)?.slice(1).join(' ');
+    const street=road(hit.address);
+    const candidates=[];
+    for(const rows of tiles)for(const [base,branch,address,lat,lon,cuisine] of rows){
+      if(Math.abs(lat-hit.lat)>.0019||Math.abs(lon-hit.lon)>.0025)continue;
+      const dist=Math.hypot((lat-hit.lat)*111195,(lon-hit.lon)*89000);
+      if(dist>200)continue;
+      const name=branch&&!clean(base).endsWith(clean(branch))?base+' '+branch:base;
+      const full=clean(name),other=road(address),same=street&&street===other;
+      if(!same&&(dist>65||(street&&other)))continue;
+      // Omitted branch qualifiers require a unique match at the exact street number.
+      const exact=full===want;
+      if(!exact&&!(same&&clean(base).length>=2&&(
+        clean(base)===want||(!branch&&want.startsWith(full)&&/^[가-힣0-9]{1,10}점$/.test(want.slice(full.length))))))continue;
+      candidates.push({rank:(same?2:0)+(exact?1:0),item:{name,address,lat,lon,cuisine}});
+    }
+    candidates.sort((a,b)=>b.rank-a.rank);
+    return !candidates.length||candidates[1]?.rank===candidates[0].rank?null:candidates[0].item;
+  }
+  async function lookupShop(hit,directory){
+    if(typeof DecompressionStream==='undefined'||window.location?.protocol==='file:')return null;
+    const near=directory.tiles.filter(([w,s,e,n])=>hit.lon>=w-.0025&&hit.lon<=e+.0025&&hit.lat>=s-.0019&&hit.lat<=n+.0019);
+    const tiles=await Promise.all(near.map(t=>readShops(directory.version,t[4])));
+    const match=shopMatch(hit,tiles);
+    if(match&&match.address.startsWith('서울'))match.menu=seoulMenu(match,await seoulMenuBook());
+    return match;
+  }

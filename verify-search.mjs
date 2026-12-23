@@ -25,7 +25,7 @@ const controls=new Function('$','fetch','crypto','window','DATA','saves','pins',
   state.foodLists=[{id:'list-a',name:'서울',placeIds:[]}];activeFoodList='list-a';
   function foodButton(){return '저장됨'}
   ${read('food-search.inc.js')}
-  return {bindRestaurantSearch,restaurantSearchBox};
+  return {bindRestaurantSearch,restaurantSearchBox,foodCommit};
 `)(s=>elems[s],async (url,params)=>{
   requestLog.push(url);
   assert.equal(params.credentials,'omit');assert.equal(params.cache,'no-store');
@@ -50,17 +50,18 @@ assert.match(box.innerHTML,/Powered by NAVER Open API/);
 assert.doesNotMatch(box.innerHTML,/data-pick|핀 꽂기/);
 assert.equal(saves.length,0);
 await go.onclick();
-assert.match(box.innerHTML,/핀 꽂기/);
+assert.match(box.innerHTML,/선택/);
 assert.doesNotMatch(box.innerHTML,/제외/);
 assert.equal(saves.length,0);
 const pick=()=>box.onclick({target:{closest(){return {dataset:{match:'0'}}}}});
-pick();
+await pick();assert.equal(saves.length,0);assert.equal(pins[0].name,'테스트 수제비');
+controls.foodCommit([pins[0]]);
 const item=saves[0].customIslands[0];
 assert.equal(item.name,'테스트 수제비');assert.equal(item.address,'전주시 기린대로 99');
 assert.equal(item.parentId,town.parentId);assert.equal(item.lat,town.lat);assert.equal(item.lon,town.lon);
-assert.equal(item.mapUrl,'');assert.equal(pins[0],item.id);assert.deepEqual(saves[0].foodLists[0].placeIds,[item.id]);assert.equal(item.category,'restaurant');
+assert.equal(item.mapUrl,'');assert.equal(pins[0].id,item.id);assert.deepEqual(saves[0].foodLists[0].placeIds,[item.id]);assert.equal(item.category,'restaurant');
 assert.doesNotMatch(JSON.stringify(saves),/네이버 결과/);
-await go.onclick();assert.match(box.innerHTML,/핀 보기/);pick();
+await go.onclick();assert.match(box.innerHTML,/핀 보기/);await pick();
 assert.equal(pins.at(-1),item.id);assert.equal(saves.length,1);
 q.value='결과 없음';q.oninput();await go.onclick();
 assert.match(box.innerHTML,/지도에 직접 찍기/);box.manual.onclick();

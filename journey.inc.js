@@ -220,6 +220,7 @@
     const maxLabels=Math.max(5,Math.ceil(width*height*density/22800));
     for(const {p,kind,level,major,priority} of places){
       if(level>=z)break;
+      if(kind==='sight'&&!showSights&&!visited(p.id)&&!record(p.id).wishlist)continue;
       let [x,y]=chartPoint(p,w,hh,mix,major);
       x+=left;y+=top;
       if(x<7||x>width-7||y<16||y>height-21)continue;
@@ -494,7 +495,7 @@
     $('#journey').hidden=!worldMode;
     for(const el of [$('.app-header'),$('#appMain')])el.inert=worldMode;
     if(worldMode){syncJourney(false);shiftPicture(!freePan);}
-    else requestAnimationFrame(()=>{map?.invalidateSize({pan:false});if(currentView==='map')renderMarkers();});
+    else requestAnimationFrame(()=>{map?.invalidateSize({pan:false});if(currentView==='map'){renderMarkers();updateRelief();}});
   }
   function backToWorld(){
     closeDialog();if(stageOpen)window.UniqnoteStage?.close();
@@ -557,6 +558,7 @@
 <svg aria-hidden="true" viewBox="0 0 36 38" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="3.5" width="26" height="31" rx="3" fill="#884332" stroke="#ffdc93" stroke-width="1.5"/><path d="M9 31.5h21V34H9a1.25 1.25 0 0 1 0-2.5Z" fill="#fae8c3"/><path fill="#dc9159" d="M22 30h5v7l-2.5-1.8L22 37z"/><rect x="10" y="7" width="19" height="20" rx="1" stroke="#e2b567"/><path d="M4 9h5M4 15h5M4 21h5M4 27h5" stroke="#ffebbd" stroke-width="2.4"/><path d="M20 20v-9c0 2 5 2.5 4 6" stroke="#ffefbb" stroke-width="1.7"/><ellipse cx="17.5" cy="20.5" rx="3.1" ry="2.3" fill="#ffefbb" transform="rotate(-20 17.5 20.5)"/></svg>
 <span>사용법</span></button>
       ${uiButton('names','eye','지역 이름 표시','id="worldNames" aria-pressed="false"')}
+      ${uiButton('sights','camera','명소 표시','data-sight-switch id="worldSights" aria-pressed="false"')}
       ${uiButton('zoom-in','plus','지도 확대','id="tourZoomIn"')}
       ${uiButton('zoom-out','minus','지도 축소','id="tourZoomOut"')}
       ${uiButton('reset','compass','선택한 무대로 돌아가기 · 배율 초기화')}
@@ -564,6 +566,7 @@
     <div class="tour-finder"><button data-tour="search" type="button">${wicon('search')} 장소 찾기</button><button data-tour="atlas" type="button">${wicon('map')} 상세 지도</button></div>
     `;
     document.body.prepend(world);
+    syncSightButtons();
     $('#uqEast img').src=$('[data-art="dokdo"]').src;
     $$('.tour-zoom [data-tour]').forEach(b=>b.removeAttribute('title'));
     $('.figureArt img').src=window.GAME_ASSETS.standing;
@@ -581,6 +584,7 @@
       if(key==='visit'){selected=spotlight;visitForm(spotlight);return;}
       if(key==='menu'){manageDialog();return;}
       if(key==='sound'){soundMode(!window.tourSound);tourPiano(76);return;}
+      if(key==='sights'){flipSights();return;}
       if(key==='names'){worldNames=!worldNames;$('#journey').classList.toggle('all-names',worldNames);btn.setAttribute('aria-pressed',String(worldNames));btn.setAttribute('aria-label',worldNames?'지역 이름 숨기기':'지역 이름 표시');shiftPicture();return;}
       if(key==='prev'||key==='next'){const n=artStops.findIndex(p=>p[0]===spotlight);chooseSpot(artStops[(n+(key==='next'?1:-1)+artStops.length)%artStops.length][0]);return;}
       if(key==='zoom-in'||key==='zoom-out'){artZoom(key==='zoom-in'?1.35:1/1.35);return;}

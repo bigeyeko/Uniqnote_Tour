@@ -33,12 +33,13 @@ function makeChart(width,height){
     ({
       artStops,uqSeas,chartBlend,chartCandidates,chartLayout,bindTravelDrag,shiftPicture,
       artZoom,openChartPlace,mapPosition,
+      sights(value){showSights=value;shiftPicture();},
       reset(){scale=1;shiftPicture(true);},
       jump(id,z){spotlight=id;scale=z;shiftPicture(true);},
       get view(){return paintedView},
       get regions(){return chartPaths.regions}
     })`,{
-      $, $$,all,byId,REGIONS:all.filter(p=>p.kind==='region'),featured:['우도','백령도'],
+      $, $$,all,byId,showSights:true,record:()=>({}),REGIONS:all.filter(p=>p.kind==='region'),featured:['우도','백령도'],
       document:{createElement:shape},window:{...shape(),...regionData},
       Path2D:class {moveTo(){}lineTo(){}closePath(){}},visited:()=>false,
       performance:{now:()=>500},matchMedia:()=>({matches:true}),
@@ -69,6 +70,10 @@ for(const [width,height] of [[1280,720],[375,812],[320,660]]){
   step();step();step();step();step();
   assert.ok(labels.some(b=>byId.get(b.dataset.chartPlace).isAdministrative));
   assert.ok(labels.some(b=>b.className.includes('chart-sight')));
+  api.sights(false);
+  assert.ok(labels.every(b=>!b.className.includes('chart-sight')));
+  assert.ok(labels.some(b=>byId.get(b.dataset.chartPlace).isAdministrative));
+  api.sights(true);
   const poi=labels.find(b=>b.className.includes('chart-sight'));
   api.openChartPlace(poi.dataset.chartPlace);
   assert.deepEqual(test.opened,['place',poi.dataset.chartPlace,true,true,true]);
@@ -95,4 +100,25 @@ for(const [width,height] of [[1280,720],[375,812],[320,660]]){
   api.reset();assert.equal(api.view.z,1);assert.ok($('#tourZoomOut').disabled);
   assert.equal(labels.length,0);assert.ok($('#tourTerrain').hidden);
   console.log('Zoom OK',width,height,summary.join(', '));
+}
+
+// Quiet mode suppresses unsaved sightseeing suggestions before clustering.
+{
+  const code=read('map-detail-runtime.inc.js').split('  function detailGlyph(')[0];
+  const test=runInNewContext(code+`
+    on=>{showSights=on;return detailPinsForView({places,area:'서울',depth:'district',zoom:12,width:720,height:640,explicit:false,
+      pointOf:p=>({x:80+places.indexOf(p)*80,y:100})}).flatMap(g=>g.marks.map(m=>m.place.id))}
+    `,{featured:[],showSights:false,selected:'selected',isDestination:p=>['poi','village','locality'].includes(p.kind),
+       visited:id=>id==='stamp',record:id=>({wishlist:id==='wish'}),
+       places:['poi','village','stamp','wish','selected','custom','city'].map(id=>({
+         id,lat:37.5,lon:127,kind:['custom','village','city'].includes(id)?id:'poi',isAdministrative:id==='city'
+       }))});
+  assert.deepEqual([...test(false)].sort(),['city','custom','selected','stamp','wish']);
+  assert.equal(test(true).length,7);
+  const controls=read('map-controls.inc.js');
+  for(const asset of ['korea','seoul']){
+    assert.ok(controls.includes("name:'"+asset+"'"));
+    const file=readFileSync(new URL('dist/relief/'+asset+'.webp',import.meta.url));
+    assert.equal(file.subarray(8,12).toString(),'WEBP');
+  }
 }

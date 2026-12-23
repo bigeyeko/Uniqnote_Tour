@@ -10,3 +10,6 @@
 * 지도 검색을 직접 실행하면 [Photon](https://photon.komoot.io/)을 통해 [© OpenStreetMap contributors · ODbL](https://www.openstreetmap.org/copyright)의 위치 정보를 조회합니다. 입력 중에는 기기에서 수록 자료만 검색합니다.
 
 `food-stops.json`의 행은 출처 코드, 식당 이름, 주소, 위도, 경도, 분류, 대표 메뉴, 한국관광공사 사진의 상대 경로 순서입니다. 한국관광공사 항목은 숫자 문자열이고 부산광역시 항목은 `busan`입니다. `seoul-menus.json.gz`는 자치구와 상호를 합친 키별 메뉴입니다. 대표 메뉴와 방문할 때 주문한 메뉴는 따로 보관합니다.
+
+* [소상공인시장진흥공단 상가(상권)정보](https://www.data.go.kr/data/15083033/fileData.do)의 2026년 9월 음식 업종 815,570곳을 256개 지역으로 나눴습니다. 선택한 식당과 대조할 때 브라우저가 필요한 구역만 읽습니다. 원본의 상호, 지점명, 도로명 주소, 좌표, 업종을 사용하며 업종을 대표 메뉴로 쓰지 않습니다. 위치가 맞더라도 지점을 하나로 특정할 수 없다면 자동으로 채우지 않습니다.
+* 데이터 갱신 시 `data/pack-directory.py`의 기준월을 바꾸고 `python3 data/pack-directory.py 원본.zip`을 실행하세요. `data/restaurant-directory.json`과 `dist/shops/기준월/`을 함께 배포합니다.
