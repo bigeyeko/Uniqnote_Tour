@@ -169,6 +169,12 @@
 #foodBook .dn-linked {color:#455e6a;font-size:12px;line-height:1.5;margin:8px 2px}
 #foodBook .dn-selection .dn-photo:has(img) {width:106px}
 #foodBook .dn-selection .dn-photo:not(:has(img)) {display:none}
+#foodBook #dnChoices:not(:empty){display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#foodBook #dnChoices button{
+  max-width:100%;min-height:33px;padding:6px 11px;border:1px solid #51738347;border-radius:18px;
+  background:#fffdf2ac;color:#254e63;font-size:13px;line-height:1.4;white-space:normal;overflow-wrap:anywhere
+}
+#foodBook #dnChoices button:is(:hover,:focus-visible){background:#e4f3f2;border-color:#517383}
 #foodBook .dn-naver-bar .dn-dark {flex:none;white-space:nowrap}
 @media(max-width:540px){
   #foodBook .dn-selection {padding:12px;gap:10px}

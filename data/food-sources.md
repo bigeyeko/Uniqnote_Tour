@@ -6,6 +6,8 @@
 * 대표 사진은 콘텐츠 ID와 정규화한 상호가 일치하고 두 좌표 사이 거리가 220m 이내일 때만 연결했습니다. 한국관광공사가 제공하는 사진 주소에서 원래 비율로 표시하며 이미지 파일은 배포본에 포함하지 않습니다. 사진의 권리와 공공누리 이용 조건은 각 원자료를 따릅니다.
 * [부산광역시 맛집 정보](https://www.data.go.kr/data/15084242/fileData.do)의 상호, 주소, 좌표와 메뉴를 함께 수록했습니다. 같은 상호와 주소 또는 같은 상호와 좌표가 반복되면 사진과 메뉴가 있는 항목을 우선했습니다.
 * [서울관광재단 식당 운영 정보](https://www.data.go.kr/data/15098046/fileData.do)의 메뉴는 별도 압축 파일로 보관합니다. 지도 검색 결과에서 서울 자치구와 정규화한 상호가 일치하는 단일 항목에만 보충합니다. 이 자료로 새 핀 위치를 추정하지 않습니다.
+* 지점명과 메뉴 선택지는 서울관광재단의 식당 운영 정보와 [다국어 메뉴 정보](https://www.data.go.kr/data/15097003/fileData.do)의 한국어판을 식당 ID로 대조했습니다. 2023년 1월 자료에서 자치구와 상호가 같은 여러 식당은 제외했습니다. 대표 메뉴가 없는 경우 메뉴판의 항목을 최대 5개까지 선택지로만 보여 줍니다. `python3 data/pack-seoul-options.py 운영정보.csv 다국어메뉴정보.zip`으로 `seoul-options.json.gz`를 다시 만들 수 있습니다.
+* `seoul-12767`은 소상공인시장진흥공단의 상가 위치와 서울관광재단의 식당·메뉴 자료를 [압구정본점 정보](https://www.emmaru.com/matzip/matzip.do?code=M150425055822273922H&f=1&s=0&t=0) 및 [지점 메뉴](https://www.diningcode.com/profile.php?rid=yyVTkXYLDSQa)와 대조한 항목입니다.
 * [카카오맵 장소 검색](https://apis.map.kakao.com/web/documentation/#services_Places_keywordSearch)은 식당과 카페를 실시간으로 표시합니다. 장소 ID가 포함된 상세 링크를 저장합니다. 상호·주소·전화번호·좌표·업종 응답은 화면을 닫을 때 폐기합니다. 여권의 식당 정보는 수록 자료, 별도의 지도 검색 결과, 사용자가 입력한 내용으로 채웁니다. [장소 정보 저장 범위](https://devtalk.kakao.com/t/local-api/149619)
 * 지도 검색을 직접 실행하면 [Photon](https://photon.komoot.io/)을 통해 [© OpenStreetMap contributors · ODbL](https://www.openstreetmap.org/copyright)의 위치 정보를 조회합니다. 입력 중에는 기기에서 수록 자료만 검색합니다.
 

@@ -18,7 +18,7 @@
     for(const text of [menu,name]){const key=foodToken(text);if(!key)continue;const hit=diningTypes.find(([,re])=>re.test(key));if(hit)return hit[0];}
     return '';
   }
-  let diningIndex,photoIndex,seoulMenus;
+  let diningIndex,photoIndex,seoulMenus,seoulOptions;
   function foodPhotoKey(p){return foodPin(p.lat,p.lon)?[foodToken(p.name),p.lat.toFixed(5),p.lon.toFixed(5)].join('|'):'';}
   function diningRows(){
     if(!diningIndex){
@@ -49,19 +49,41 @@
     return found.sort((a,b)=>b.rank-a.rank).slice(0,45).map(hit=>hit.item);
   }
   // The Seoul file only gives a district, never pin its landmarks as restaurants.
-  async function seoulMenuBook(){
-    if(!diningData.seoul||typeof DecompressionStream==='undefined')return {};
-    if(!seoulMenus)seoulMenus=(async()=>{
-      const bytes=Uint8Array.from(atob(diningData.seoul),c=>c.charCodeAt(0));
+  async function readDiningBook(encoded){
+    if(!encoded||typeof DecompressionStream==='undefined')return {};
+    try{
+      const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
       const data=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-      return new Response(data).json();
-    })().catch(()=>({}));
-    return seoulMenus;
+      return await new Response(data).json();
+    }catch{return {};}
+  }
+  function seoulMenuBook(){
+    return seoulMenus??=readDiningBook(diningData.seoul);
   }
   function seoulMenu(item,book){
     const region=foodArea(item.address,item.lat,item.lon),d=byId.get(region.parentId);
     if(d?.region!=='서울')return '';
     return plain(book[d.name+'|'+foodToken(item.name)],120);
+  }
+  // Look up the district from the independent pin. Seoul's landmark coordinates
+  // are never restaurant coordinates. A menu list alone is not a signature dish.
+  async function seoulDetails(item,hit){
+    const d=byId.get(foodArea(item.address,item.lat,item.lon).parentId);
+    if(d?.region!=='서울')return item;
+    const [menus,options]=await Promise.all([seoulMenuBook(),seoulOptions??=readDiningBook(diningData.seoulOptions)]);
+    const prefix=d.name+'|',name=foodToken(item.name);
+    let key=prefix+name,branch='';
+    // For a shop filed without a branch, require a full public branch name in
+    // the same district as well as a verified street and building number.
+    if(hit&&!item.code&&shopStreet(item.address)&&shopStreet(item.address)===shopStreet(hit.address)){
+      const full=foodToken(hit.name),entry=options[prefix+full];
+      if(full.length>name.length&&full.startsWith(name)&&entry?.[0]&&foodToken(entry[0])===full){
+        key=prefix+full;branch=entry[0];
+      }
+    }
+    const menu=plain(menus[key],120).trim();
+    return {...item,name:branch||item.name,menu,cuisine:item.cuisine||cuisineFor(item.name,menu),
+      menuChoices:menu?[]:options[key]?.[1]||[]};
   }
   function diningPhoto(photo,name){
     return `<span class="dn-photo" aria-hidden="true">${diningIcon('food')}${photo?`<img src="${h(photo)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="${h(name)} 대표 사진" title="한국관광공사 · TourAPI">`:''}</span>`;
@@ -295,10 +317,18 @@
       const id=++generation;
       controller?.abort();clearTimeout(timer);
       let source=isLive?sources[ix]:entries[ix];
-      if(hit&&!source&&diningData.directory){
+      if(hit&&diningData.directory&&(!source||!shopStreet(source.address))){
         status.textContent='식당 정보 확인 중…';
         b.disabled=true;
-        try{source=await lookupShop(hit,diningData.directory);}catch{source=null;}
+        try{
+          const shop=await lookupShop(hit,diningData.directory);
+          if(shop)source=source?{...source,...shop,cuisine:shop.cuisine||source.cuisine}:shop;
+        }catch{/* Keep an independent match if a tile is temporarily unavailable. */}
+        if(id!==generation||!q.isConnected)return;
+      }
+      if(source&&!source.menu&&diningData.seoulOptions&&source.address?.includes('서울')){
+        b.disabled=true;
+        source=await seoulDetails(source,hit);
         if(id!==generation||!q.isConnected)return;
       }
       const item=hit?kakaoDraft(last,hit,source):restaurantResult(source);

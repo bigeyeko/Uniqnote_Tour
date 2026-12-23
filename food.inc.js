@@ -173,6 +173,7 @@
       <label for="dnCuisine">음식 종류 <small>선택</small></label><input id="dnCuisine" list="dnCuisineOptions" placeholder="한식, 이탈리아 요리, 카페 등" maxlength="60" value="${h(p.cuisine)}">
       <datalist id="dnCuisineOptions">${['한식','중식','일식','양식','분식','고깃집','해산물','카페','베이커리'].map(c=>`<option value="${c}"></option>`).join('')}</datalist>
       <label for="dnMenu">대표 메뉴 <small>선택</small></label><input id="dnMenu" placeholder="이 집의 대표 요리" maxlength="120" value="${h(p.menu)}">
+      <div id="dnChoices" role="group" aria-label="메뉴판에서 고르기"></div>
       <label for="dnAddr">주소 <small>선택</small></label><input id="dnAddr" placeholder="주소를 넣으면 지역을 찾아요" maxlength="300" value="${h(p.address)}">
       <div class="dn-pair"><select id="dnRegion" aria-label="식당 시도"><option value="">시·도 선택</option>${PROVINCES.map(v=>`<option ${v===r?'selected':''}>${v}</option>`).join('')}</select>
         <select id="dnDistrict" aria-label="식당 시군구">${foodOptions(r,p.parentId)}</select></div>
@@ -191,6 +192,24 @@
     </form>`);
     const form=$('#dnForm'),share=$('#dnShare'),name=$('#dnName'),addr=$('#dnAddr'),region=$('#dnRegion'),district=$('#dnDistrict'),point=$('#dnPoint'),hint=$('#dnHint'),error=$('#dnError');
     let marker=null,initialShare=p.mapUrl||'',last={name:'',address:'',url:initialShare},shareError=false;
+    const menu=$('#dnMenu'),choices=$('#dnChoices');
+    function offerMenus(source){
+      choices.replaceChildren();
+      for(const dish of source?.menuChoices||[]){
+        const button=document.createElement('button');
+        button.type='button';button.textContent=dish;
+        button.onclick=()=>{
+          const previous=menu.value.trim();
+          if(previous.split(/,\s*/).includes(dish))return;
+          const next=previous?previous+', '+dish:dish;
+          if(next.length<=menu.maxLength)menu.value=next;
+          menu.focus();
+        };
+        choices.appendChild(button);
+      }
+    }
+    offerMenus(selectedSource);
+    name.oninput=()=>choices.replaceChildren();
     const pointValue=()=>{const m=point.value.trim().match(/^(\d{1,2}(?:\.\d+)?)\s*[,，\s]\s*(\d{3}(?:\.\d+)?)$/);return m&&foodPin(+m[1],+m[2])?[+m[1],+m[2]]:null;};
     function refreshPin(center=false){
       const pin=pointValue(),area=byId.get(district.value)||REGIONS.find(d=>d.region===region.value);
@@ -216,6 +235,7 @@
     point.oninput=()=>{autoArea();refreshPin(true);};
     $('[data-dine="clear-pin"]',form).onclick=()=>{point.value='';autoArea();refreshPin(true);};
     share.oninput=()=>{
+      choices.replaceChildren();
       $('#dnSelected').replaceChildren();
       const info=parseFoodShare(share.value);
       shareError=!!share.value.trim()&&!info.url&&!info.name&&!info.address&&info.lat==null;
@@ -248,9 +268,10 @@
         const linkOnly=!!hit&&!source;
         if(!linkOnly||!p.id)name.value=it.name;
         if(!linkOnly||!p.id)addr.value=it.address;
-        const category=$('#dnCuisine'),menu=$('#dnMenu');
+        const category=$('#dnCuisine');
         if(!category.value||category.value===autoCuisine)category.value=autoCuisine=it.cuisine||'';
         if(!menu.value||menu.value===autoMenu)menu.value=autoMenu=it.menu||'';
+        offerMenus(source);
         if(!linkOnly||!p.id)point.value=foodPin(it.lat,it.lon)?it.lat+', '+it.lon:'';
         shareError=false;hint.textContent='';error.textContent='';
         last={name:it.name,address:it.address,url:it.mapUrl};

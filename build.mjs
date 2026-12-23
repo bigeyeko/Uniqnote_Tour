@@ -44,7 +44,9 @@ for(const [tag,id,file] of [['script','application-runtime','app-game.js'],['scr
     for (const key of ['north','jeju','dokdo','yeonpyeong']) geography=geography.replace('{{'+key+'}}',await image(key+'.webp'));
     source=source.replace('<!-- @geography -->',()=>geography);
     // Only public restaurant facts. Photos are requested on demand, never sent to Wix.
-    const dining={directory:await json('data/restaurant-directory.json'),stops:await json('data/food-stops.json'),seoul:(await read('data/seoul-menus.json.gz')).toString('base64')};
+    const dining={directory:await json('data/restaurant-directory.json'),stops:await json('data/food-stops.json'),
+      seoul:(await read('data/seoul-menus.json.gz')).toString('base64'),
+      seoulOptions:(await read('data/seoul-options.json.gz')).toString('base64')};
     source=source.replace('/* @food_catalog */{}',()=>JSON.stringify(dining).replace(/</g,'\\u003c'));
     const facts=await json('data/guide-facts.json'),credits=await json('gallery/credits.json'),photos={};
     for(const [id,pic] of Object.entries(credits)){

@@ -40,7 +40,7 @@ body.on-tour .app-header,body.on-tour #appMain{visibility:hidden;opacity:0;point
   position:absolute;left:calc(50% - 4px);top:calc(100% + 4px)
 }
 #journey #tourPlaces [data-side=south]::before{top:-12px}
-#journey #tourPlaces .chart-city{font-family:var(--tour-serif);--dot:#ffbd54;color:#fff2cd}
+#journey #tourPlaces .chart-city{--dot:#ffbd54;color:#fff2cd}
 #journey #tourPlaces .chart-city::after{inset:2px -2px;background:#123b4ee6;border:1px solid #ffe8a871}
 #journey #tourPlaces :is(.chart-isle,.chart-district){--dot:#a1f9ee}
 #journey #tourPlaces .chart-food{--dot:#ff9a80}

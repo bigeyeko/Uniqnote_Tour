@@ -93,6 +93,9 @@
       }).catch(()=>finish(error));
     });
   }
+  function shopStreet(s){
+    return s?.normalize('NFKC').match(/(?:^|\s)([^\s]+[로길])\s+(\d+(?:-\d+)?)(?:\s|\(|,|$)/)?.slice(1).join(' ');
+  }
   // Return the original independent row, never a spread or mutation of the search result.
   function kakaoMatch(item,independentItems=[]){
     const name=foodToken(item?.name);
@@ -102,6 +105,8 @@
     function samePlace(a,b){
       const address=road(a);
       if(/[로길]\d/.test(address)&&address===road(b))return true;
+      const left=shopStreet(a.address),right=shopStreet(b.address);
+      if(left&&right&&left!==right)return false;
       if(!foodPin(a.lat,a.lon)||!foodPin(b.lat,b.lon))return false;
       const scale=Math.cos((a.lat+b.lat)*Math.PI/360);
       return Math.hypot(a.lat-b.lat,(a.lon-b.lon)*scale)*111195<=80;
@@ -147,21 +152,25 @@
     const want=clean(hit.name);
     if(!want)return null;
     // Match the actual road and house number, including a possible sub-number.
-    const road=s=>s?.normalize('NFKC').match(/(?:^|\s)([^\s]+[로길])\s+(\d+(?:-\d+)?)(?:\s|\(|$)/)?.slice(1).join(' ');
-    const street=road(hit.address);
-    const candidates=[];
+    const street=shopStreet(hit.address);
+    const candidates=[],seen=new Set();
     for(const rows of tiles)for(const [base,branch,address,lat,lon,cuisine] of rows){
       if(Math.abs(lat-hit.lat)>shopDy||Math.abs(lon-hit.lon)>shopDx)continue;
       const dist=Math.hypot((lat-hit.lat)*111195,(lon-hit.lon)*89000);
       if(dist>shopRadius)continue;
       const name=branch&&!clean(base).endsWith(clean(branch))?base+' '+branch:base;
-      const full=clean(name),other=road(address),same=street&&street===other;
+      const full=clean(name),other=shopStreet(address),same=street&&street===other;
       if(!same&&(dist>65||(street&&other)))continue;
       // Omitted branch qualifiers require a unique match at the exact street number.
       const exact=full===want;
       if(dist>200&&(!exact||!same))continue;
       if(!exact&&!(same&&clean(base).length>=2&&(
         clean(base)===want||(!branch&&want.startsWith(full)&&/^[가-힣0-9]{1,10}점$/.test(want.slice(full.length))))))continue;
+      // Multiple registrations may give the exact same public record. Only
+      // collapse identical fields, never competing branches or coordinates.
+      const key=JSON.stringify([name,address,lat,lon,cuisine]);
+      if(seen.has(key))continue;
+      seen.add(key);
       candidates.push({rank:(same?2:0)+(exact?1:0),item:{name,address,lat,lon,cuisine}});
     }
     candidates.sort((a,b)=>b.rank-a.rank);
@@ -171,7 +180,5 @@
     if(typeof DecompressionStream==='undefined'||window.location?.protocol==='file:')return null;
     const near=directory.tiles.filter(([w,s,e,n])=>hit.lon>=w-shopDx&&hit.lon<=e+shopDx&&hit.lat>=s-shopDy&&hit.lat<=n+shopDy);
     const tiles=await Promise.all(near.map(t=>readShops(directory.version,t[4])));
-    const match=shopMatch(hit,tiles);
-    if(match&&match.address.startsWith('서울'))match.menu=seoulMenu(match,await seoulMenuBook());
-    return match;
+    return shopMatch(hit,tiles);
   }

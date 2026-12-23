@@ -132,6 +132,7 @@ test('matching returns only the independent source and rejects partial or ambigu
   assert.equal(a.kakaoMatch({...item,lat:37.57}),row);
   assert.equal(a.kakaoMatch({...item,name:'한 그릇 2호점'}),null);
   assert.equal(a.kakaoMatch({...item,address:'서울 중구 가상로 10',lat:37.57}),null);
+  assert.equal(a.kakaoMatch({...item,address:'서울 중구 가상로 10'}),null);
   assert.equal(boot([row,other]).kakaoMatch(item),null);
   const b=boot();
   assert.equal(b.kakaoMatch(item,[other]),other);
@@ -224,11 +225,19 @@ test('public directory only requests static tiles, resolves the branch, and reje
   assert.equal(calls.length,before);
   const row=['성심당','대전역점',item.address,item.lat,item.lon,item.cuisine];
   assert.equal(api.shopMatch({...hit,address:'대전 동구 중앙로 215-1'},[[row]]),null);
-  assert.equal(api.shopMatch(hit,[[row],[row]]),null);
+  assert.deepEqual(api.shopMatch(hit,[[row],[[...row]]]),item);
+  for(const conflict of [[...row.slice(0,5),'카페'],[...row.slice(0,3),item.lat+.0001,item.lon,item.cuisine]]){
+    assert.equal(api.shopMatch(hit,[[row],[conflict]]),null);
+  }
   const concourse={...hit,lat:item.lat-.003,lon:item.lon+.002};
   assert.equal(api.shopMatch(concourse,[[row]]).name,hit.name);
   assert.equal(api.shopMatch({...concourse,name:row[0]},[[row]]),null);
   assert.equal(api.shopMatch({...concourse,address:'대전 동구 중앙로 216'},[[row]]),null);
   assert.equal(api.shopMatch({...concourse,address:''},[[row]]),null);
   assert.equal(api.shopMatch({...hit,lat:36.4},[[row]]),null);
+  const main={name:'리틀사이공 압구정본점',address:'서울 강남구 언주로174길 26',lat:37.528,lon:127.0359};
+  const shop=await api.lookupShop(main,index);
+  assert.deepEqual(shop,{name:'리틀사이공',address:'서울특별시 강남구 언주로174길 26',
+    lat:37.52797,lon:127.035851,cuisine:'베트남식'});
+  assert.equal(await api.lookupShop({...main,address:main.address+'-1'},index),null);
 });

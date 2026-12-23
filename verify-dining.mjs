@@ -8,6 +8,7 @@ const read=name=>bytes(name).toString('utf8');
 const load=name=>JSON.parse(read(name));
 const stops=load('data/food-stops.json');
 const seoul=bytes('data/seoul-menus.json.gz').toString('base64');
+const seoulOptions=bytes('data/seoul-options.json.gz').toString('base64');
 const places=load('data/places.json');
 const boundaries=load('national-admin-boundaries-integrated.geojson');
 const app=read('app-game.js');
@@ -21,9 +22,11 @@ const controls=new Function('catalogue','DATA','window','$','fetch','setTimeout'
   const uid=()=>String(++n),byId=new Map(DATA.map(p=>[p.id,p])),canSearchNaver=false;
   ${read('food-links.inc.js')}
   ${read('food.inc.js').split('  function foodHeader(')[0]}
+  ${read('food-kakao.inc.js')}
   ${search}
   return {diningRows,diningFind,diningPicks,foodPhotoKey,foodSavedPhoto,foodPhotoFailed,foodToken,
-    restaurantResult,bindRestaurantSearch,openFoodSearch,seoulMenuBook,seoulMenu,mergeDiningResults};
+    restaurantResult,bindRestaurantSearch,openFoodSearch,seoulMenuBook,seoulMenu,mergeDiningResults,
+    kakaoMatch,kakaoDraft,seoulDetails};
 `);
 function run(catalogue={stops,seoul},decompress=globalThis.DecompressionStream){
   const nodes={},requests=[],timers=new Set(),features=[];
@@ -133,6 +136,34 @@ test('Seoul supplements require a matching district and exact name, never substi
   assert.equal(api.requests[0].options.referrerPolicy,'no-referrer');
   feature.properties.firstmenu='비빔국수';
   assert.equal((await api.openFoodSearch(shop.name)).items[0].menu,'비빔국수');
+});
+test('Apgujeong selection fills a reviewable draft from the matching public stop, not the raw reply',()=>{
+  const hit={name:'리틀사이공 압구정본점',address:'서울 강남구 언주로174길 26',
+    lat:37.528,lon:127.0359,cuisine:'아시아음식',mapUrl:'https://place.map.kakao.com/12345'};
+  const source=local.kakaoMatch(hit);
+  assert.equal(local.diningFind('리틀사이공')[0],source);
+  const p=local.kakaoDraft('리틀사이공',hit,source);
+  assert.equal(p.name,hit.name);
+  assert.equal(p.address,'서울특별시 강남구 언주로174길 26');
+  assert.equal(p.region,'서울');assert.equal(p.city,'강남구');
+  assert.equal(p.cuisine,'베트남식');assert.equal(p.menu,'쌀국수, 분보싸오, 월남쌈');
+  assert.deepEqual([p.lat,p.lon],[37.52797,127.035851]);
+  assert.equal(local.kakaoMatch({...hit,name:'리틀사이공 파르나스몰점'}),null);
+  assert.equal(local.kakaoMatch({...hit,address:hit.address+'-1'}),null);
+});
+test('district menu choices are temporary and branch expansion requires a matching street',async()=>{
+  const api=run({seoul,seoulOptions});
+  const base={name:'리틀사이공',address:'서울특별시 강남구 언주로174길 26',lat:37.52797,lon:127.035851};
+  const hit={name:'리틀 사이공 압구정점',address:'서울 강남구 언주로174길 26'};
+  const details=await api.seoulDetails(base,hit);
+  assert.equal(details.name,'리틀사이공 압구정점');
+  assert.equal(details.menu,'');assert.ok(details.menuChoices.includes('고이꾸온'));
+  assert.ok(!('menuChoices' in api.restaurantResult(details)));
+  for(const other of [{...hit,address:hit.address+'-1'},{...hit,name:'리틀사이공 가상점'}]){
+    const info=await api.seoulDetails(base,other);
+    assert.equal(info.name,base.name);assert.deepEqual(info.menuChoices,[]);
+  }
+  assert.match((await api.seoulDetails({...local.diningFind('명동교자')[0],name:'명동교자 본점',menu:''})).menu,/칼국수/);
 });
 test('missing or damaged supplements leave regular searches available',async()=>{
   const sample=stops.filter(row=>row[1]==='명동교자');
