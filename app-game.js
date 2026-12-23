@@ -134,7 +134,8 @@
   function mealVisits(id){return record(id).visits.filter(v=>v.stampType==='meal');}
   function visited(id){return record(id).visits.length>0;}
   function dateLabel(v,short=false){if(!v||!v.date||v.precision==='unknown')return '날짜 미상';if(short)return v.date.replaceAll('-','.');const a=v.date.split('-');return a[0]+'년'+(a[1]?' '+Number(a[1])+'월':'')+(a[2]?' '+Number(a[2])+'일':'');}
-  function newestVisit(visits){return [...visits].sort((a,b)=>(b.date || '').localeCompare(a.date || '') || b.createdAt.localeCompare(a.createdAt))[0];}
+  function recentVisitFirst(a,b){return (b.date||'').localeCompare(a.date||'')||b.createdAt.localeCompare(a.createdAt);}
+  function newestVisit(visits){return [...visits].sort(recentVisitFirst)[0];}
   function lastVisit(id){return newestVisit(record(id).visits);}
   function kindLabel(i){if(isRestaurant(i))return '식당';if(tourVenue(i))return '공연 기록';return i.kind==='region'?'여행권역':i.isAdministrative?(i.administrativeType||'시·군·구'):i.kind==='village'?(i.categoryLabel||'마을'):i.kind==='poi'?(i.categoryLabel||'관광지'):i.kind==='locality'?'기존 여행 거점':i.kind==='city'?'도시':i.kind==='inhabited'?'유인섬':i.kind==='uninhabited'?'무인도서':i.kind==='main'?'제주 본도':i.kind==='custom'?'나만의 장소':'공개 지형';}
   function placeLabel(i){if(isRestaurant(i))return foodAreaLabel(i);return [i.province,i.city].filter(Boolean).join(' ')||'지역 미확인';}
@@ -414,7 +415,7 @@
     const i=byId.get(selected),r=record(i.id),seen=r.visits.length>0;
     const planOnly=seen&&r.visits.every(navyPlan);
     const coords=Number.isFinite(i.lat)&&Number.isFinite(i.lon)?`${i.lat.toFixed(5)}, ${i.lon.toFixed(5)}`:'좌표 미확인';
-    const visits=[...r.visits].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.createdAt.localeCompare(a.createdAt));
+    const visits=[...r.visits].sort(recentVisitFirst);
     const facts=[['지역',placeLabel(i)],['종류',kindLabel(i)]];if(i.areaM2)facts.push(['면적',areaLabel(i.areaM2)]);
     if(i.population!=null)facts.push(['등록 인구',fmt(i.population)+'명']);
     if(i.landConnection)facts.push(['육지 연결',i.landConnection]);
@@ -477,14 +478,15 @@
     const v=existing||{precision:'unknown',date:'',memo:'',with:'',song:'',rating:0};
     const restaurant=isRestaurant(i),newMeal=restaurant&&!existing;
     const returnToFood=restaurant&&$('#appDialog').open&&!!$('#foodBook');
+    const resume=returnToFood&&existing&&foodListPosition(id);
     if(returnToFood)foodCleanup();
-    openDialog(`<header class="visit-ticket-head"><div class="page-eyebrow">UNIQNOTE · ${restaurant?'FOOD TOUR':'TRAVEL PASS'}</div><h2 id="dialogTitle">${h(i.name)}${existing?' · 기억 수정':''}</h2></header>
+    openDialog(`<header class="visit-ticket-head"><div class="page-eyebrow">UNIQNOTE · ${restaurant?'FOOD TOUR':'TRAVEL PASS'}</div><h2 id="dialogTitle">${h(i.name)}${existing?(restaurant?' · 방문 기록 수정':' · 기억 수정'):''}</h2></header>
     <form id="visitForm" data-id="${h(id)}" data-visit="${h(visitId||'')}">
       <div class="form-grid">
         <div class="field"><label for="datePrecision">방문 날짜 <span class="muted">선택</span></label><select id="datePrecision" name="precision"><option value="unknown">날짜 없이 찍기</option><option value="year">연도만</option><option value="month">연·월</option><option value="day">연·월·일</option></select></div>
         <div class="field" id="dateField"><label for="dateValue">날짜 입력</label><input id="dateValue" name="date" value="${h(v.date)}"></div>
         ${isRestaurant(i)?`<div class="field full"><label for="eatenMenu">우리가 먹은 메뉴 <span class="muted">선택</span></label><input id="eatenMenu" name="eatenMenu" maxlength="200" placeholder="이날 주문한 메뉴" value="${h(v.eatenMenu)}"></div>`:''}
-        <details class="field full visit-extras" ${existing&&(v.memo||v.with||v.song||v.rating)?'open':''}><summary>추억 더 남기기</summary>
+        <details class="field full visit-extras" ${existing&&(restaurant||v.memo||v.with||v.song||v.rating)?'open':''}><summary>추억 더 남기기</summary>
           <div class="form-grid">
             <div class="field full"><label for="visitMemo">한 줄 추억</label><textarea id="visitMemo" name="memo" maxlength="2000">${h(v.memo)}</textarea></div>
             <div class="field ${newMeal?'full':''}"><label for="visitWith">함께 간 사람</label><input id="visitWith" name="with" maxlength="120" value="${h(v.with)}"></div>
@@ -498,6 +500,7 @@
       ${existing?'<div class="form-actions"><button type="button" class="secondary" data-action="cancel-dialog">취소</button><button type="submit" class="primary">기억 저장</button></div>':''}
     </form>`);
     $('#datePrecision').value=v.precision;syncDateInput(v.date);refreshStampPreviews();$('#datePrecision').addEventListener('change',()=>{syncDateInput('');refreshStampPreviews();});$('#dateValue').addEventListener('input',refreshStampPreviews);$$('input[name="stampType"]').forEach(input=>input.addEventListener('change',refreshStampPreviews));
+    if(resume)$('#visitForm [data-action="cancel-dialog"]').onclick=e=>{e.stopPropagation();foodHome(true,'',resume);};
     $('#visitForm').addEventListener('submit',e=>{
       e.preventDefault();if(!existing&&!e.submitter?.value)return;const f=new FormData(e.target),precision=String(f.get('precision')),date=precision==='unknown'?'':String(f.get('date')||'');
       if(!validDate(date,precision)){$('#formError').hidden=false;$('#formError').textContent='존재하는 과거·오늘 날짜를 입력해 주세요. 정확히 기억나지 않으면 날짜 범위를 바꿀 수 있어요.';return;}
@@ -519,7 +522,7 @@
         const stored=save();
         refreshAll();
         const message=stored?(existing?'식당 기록을 수정했어요.':'식당 도장을 찍었어요.'):'저장 대기 중이에요. 기록 관리에서 백업해 주세요.';
-        if(returnToFood)foodHome(true,message);
+        if(returnToFood)foodHome(true,message,resume);
         else {closeDialog();if(stored)toast(message);}
         return;
       }

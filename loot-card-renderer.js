@@ -23,7 +23,12 @@
     tea: `<path d="M40 73h69v26c0 20-12 29-34 29s-35-9-35-29V73Z" fill="#f2f1ec"/><path d="M109 79h10c19 0 16 27-10 27M29 134h100M47 79h55M54 71c-11-15 13-17 3-33M77 69c-12-15 13-17 3-33"/><path d="M98 52c-1-18 11-28 26-29 0 17-9 30-26 29Zm0 0 19-22"/><path d="M31 139h95" stroke="#9a9a94"/>`,
     flower: `<path d="M81 75v56M81 104c-20-1-31-14-32-26 17 1 29 9 32 26ZM82 115c19-2 31-13 32-26-16 0-29 11-32 26Z" fill="#f3f2ee"/><path d="M79 57c-24-24-9-44 1-32 10-13 27 8 2 32M76 60c-32 4-38-20-22-21-2-17 26-14 26 18M82 59c2-32 28-35 26-18 16 0 11 26-23 22M80 63c24 23 9 43-1 31-10 13-27-8-2-32M75 62c-2 31-28 34-26 17-16 0-11-26 22-21" fill="#fff"/><circle cx="79" cy="59" r="10" fill="#e8e8e3"/><path d="M53 137h57M71 131v6m18-6v6"/>`,
     souvenir: `<path d="M35 55h90v71H35Z" fill="#f4f3ee"/><path d="M29 43h102v17H29ZM72 43v83h16V43" fill="#fff"/><path d="M79 42c-21-30-44-13-25-2 11 6 25 2 25 2s15-1 26-9c18-14-5-26-26 9Z"/><path d="M47 72h14M47 82h14M98 72h14M98 82h14M43 134h74"/><path d="m120 110 13 5-9 16-13-5 9-16Z" fill="#fff"/><circle cx="122" cy="117" r="1.5" fill="currentColor" stroke="none"/>`,
-    memory: `<path d="M27 42h106v79H27Z" fill="#fff"/><path d="M35 50h90v63H35Z" stroke="#b6b6ae"/><path d="M90 42v79M102 57h15v17h-15Z"/><path d="M47 66v31c0 9 18 8 18-2 0-8-14-9-18-3M47 66l30-7v29c0 9 17 8 17-2 0-8-13-9-17-3M47 74l30-7"/><path d="M98 91h22M98 99h18M39 132h82" stroke="#888881"/>`
+    memory: `<path d="M27 42h106v79H27Z" fill="#fff"/><path d="M35 50h90v63H35Z" stroke="#b6b6ae"/><path d="M90 42v79M102 57h15v17h-15Z"/>
+      <g fill="rgb(33,62,75)">
+        <path d="M56 67 80 61v6l-24 6Z"/><path d="M56 72v23M80 66v23"/>
+        <ellipse cx="49.5" cy="96.5" rx="7" ry="4.7" transform="rotate(-22 49.5 96.5)"/>
+        <ellipse cx="73.5" cy="90.5" rx="7" ry="4.7" transform="rotate(-22 73.5 90.5)"/>
+      </g><path d="M98 91h22M98 99h18M39 132h82" stroke="#888881"/>`
   };
   function category(item={}) {
     const name = text(item.name,200);

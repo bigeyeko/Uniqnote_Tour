@@ -3701,6 +3701,25 @@ body.opening-tour::after{content:'지도를 펼치는 중';position:fixed;top:56
 #foodBook .dn-copy .dn-menu{color:var(--ink);font-size:15px;margin:0 0 3px;font-weight:550}
 #foodBook .dn-controls{grid-column:1/-1;justify-content:flex-end;margin:0;font-size:13px;gap:12px}
 #foodBook .dn-controls a{margin-right:auto}
+#foodBook .dn-controls [data-dine="edit"][aria-expanded=true]{color:var(--ui-wine);text-decoration:underline;text-underline-offset:5px}
+#dnEditMenu{grid-column:1/-1;min-width:0;border:1px solid var(--line);scroll-margin:12px;background:linear-gradient(125deg,#fffffff5,#f8f5efc4)}
+#dnEditMenu .dn-edit-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#foodBook #dnEditMenu .dn-btn{width:100%;min-height:46px;border:0;padding:10px 12px;gap:9px;font-size:14px;line-height:1.4;color:var(--ink)}
+#foodBook #dnEditMenu .dn-btn svg{flex:none;color:var(--ui-wine);width:17px;height:17px}
+#foodBook #dnEditMenu .dn-btn:focus-visible{outline:2px solid var(--ui-red);outline-offset:-2px}
+#foodBook #dnEditMenu .dn-btn:is(:enabled:hover,[aria-expanded=true]){background:#a5182b0c;color:var(--ui-wine)}
+#foodBook #dnEditMenu [data-edit-history]{border-left:1px solid var(--line)}
+#dnEditMenu small{color:var(--ui-wine);font:400 12px/1.5 var(--font);white-space:nowrap}
+#dnHistory{max-height:min(260px,36dvh);overflow-y:auto;overscroll-behavior:contain}
+#foodBook #dnHistory .dn-history-row{border-top:1px solid var(--line);display:grid;grid-template-columns:2em minmax(0,1fr) auto;text-align:left}
+#dnHistory .dn-history-row>span{display:grid;gap:3px}
+#dnHistory .dn-history-row>span>span{font:400 13px/1.4 var(--font);color:var(--ui-dim);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:480px){
+  #dnEditMenu .dn-edit-options{grid-template-columns:1fr}
+  #foodBook #dnEditMenu .dn-btn{justify-content:flex-start;padding-inline:15px}
+  #foodBook #dnEditMenu [data-edit-history]{border-left:0;border-top:1px solid var(--line)}
+  #dnEditMenu .dn-edit-options small{margin-left:auto}
+}
 #foodBook .dn-blank{color:#6b6e6e;background:#f8f4eb;text-align:center;padding:25px 10px}
 #foodBook .dn-file{border-block:1px solid var(--line);padding-bottom:14px;margin-top:14px}
 #foodBook .dn-how p{margin:6px 0;font-size:13px}
@@ -5154,7 +5173,12 @@ window.COAST_DATA={"type":"FeatureCollection","features":[{"type":"Feature","pro
     tea: `<path d="M40 73h69v26c0 20-12 29-34 29s-35-9-35-29V73Z" fill="#f2f1ec"/><path d="M109 79h10c19 0 16 27-10 27M29 134h100M47 79h55M54 71c-11-15 13-17 3-33M77 69c-12-15 13-17 3-33"/><path d="M98 52c-1-18 11-28 26-29 0 17-9 30-26 29Zm0 0 19-22"/><path d="M31 139h95" stroke="#9a9a94"/>`,
     flower: `<path d="M81 75v56M81 104c-20-1-31-14-32-26 17 1 29 9 32 26ZM82 115c19-2 31-13 32-26-16 0-29 11-32 26Z" fill="#f3f2ee"/><path d="M79 57c-24-24-9-44 1-32 10-13 27 8 2 32M76 60c-32 4-38-20-22-21-2-17 26-14 26 18M82 59c2-32 28-35 26-18 16 0 11 26-23 22M80 63c24 23 9 43-1 31-10 13-27-8-2-32M75 62c-2 31-28 34-26 17-16 0-11-26 22-21" fill="#fff"/><circle cx="79" cy="59" r="10" fill="#e8e8e3"/><path d="M53 137h57M71 131v6m18-6v6"/>`,
     souvenir: `<path d="M35 55h90v71H35Z" fill="#f4f3ee"/><path d="M29 43h102v17H29ZM72 43v83h16V43" fill="#fff"/><path d="M79 42c-21-30-44-13-25-2 11 6 25 2 25 2s15-1 26-9c18-14-5-26-26 9Z"/><path d="M47 72h14M47 82h14M98 72h14M98 82h14M43 134h74"/><path d="m120 110 13 5-9 16-13-5 9-16Z" fill="#fff"/><circle cx="122" cy="117" r="1.5" fill="currentColor" stroke="none"/>`,
-    memory: `<path d="M27 42h106v79H27Z" fill="#fff"/><path d="M35 50h90v63H35Z" stroke="#b6b6ae"/><path d="M90 42v79M102 57h15v17h-15Z"/><path d="M47 66v31c0 9 18 8 18-2 0-8-14-9-18-3M47 66l30-7v29c0 9 17 8 17-2 0-8-13-9-17-3M47 74l30-7"/><path d="M98 91h22M98 99h18M39 132h82" stroke="#888881"/>`
+    memory: `<path d="M27 42h106v79H27Z" fill="#fff"/><path d="M35 50h90v63H35Z" stroke="#b6b6ae"/><path d="M90 42v79M102 57h15v17h-15Z"/>
+      <g fill="rgb(33,62,75)">
+        <path d="M56 67 80 61v6l-24 6Z"/><path d="M56 72v23M80 66v23"/>
+        <ellipse cx="49.5" cy="96.5" rx="7" ry="4.7" transform="rotate(-22 49.5 96.5)"/>
+        <ellipse cx="73.5" cy="90.5" rx="7" ry="4.7" transform="rotate(-22 73.5 90.5)"/>
+      </g><path d="M98 91h22M98 99h18M39 132h82" stroke="#888881"/>`
   };
   function category(item={}) {
     const name = text(item.name,200);
@@ -8072,7 +8096,7 @@ function safe3wayMerge(base,local,latest) {
     selectIsland(id,true,true,true);
     if(foodPin(p.lat,p.lon)&&!baseTiles&&location.protocol!=='file:'&&navigator.onLine!==false)toggleTiles();
   }
-  function foodHome(showList=false,message=''){
+  function foodHome(showList=false,message='',resume){
     const list=foodList();
     if(!list.length&&!showList){
       foodPage(foodHeader('나의 식당',foodButton('new','＋ 직접 추가','dn-light'))+`
@@ -8101,7 +8125,11 @@ function safe3wayMerge(base,local,latest) {
 
       </div>`);
     bindRestaurantSearch();bindFoodListBar();
-    let max=18;
+    let max=resume?.max||18;
+    if(resume){
+      $('#dnSearch').value=resume.query;
+      $('#dnFilter').value=resume.filter;
+    }
     function draw(){
       const q=normal($('#dnSearch').value),filter=$('#dnFilter').value;
       const picks=list.filter(p=>foodInActiveList(p)&&(!q||normal([p.name,p.address,p.cuisine,p.menu,p.region,p.province,p.city,...record(p.id).visits.map(v=>v.eatenMenu)].join(' ')).includes(q))&&(filter==='all'||!!mealVisits(p.id).length===(filter==='seen')));
@@ -8118,7 +8146,7 @@ function safe3wayMerge(base,local,latest) {
             ${p.mapUrl?foodExternal(p.mapUrl,foodUrlLabel(p.mapUrl)):''}
             ${foodButton('lists','목록에 담기','dn-text',p.id)}
             ${foodButton('show',foodPin(p.lat,p.lon)?'핀 보기':'상세 기록','dn-text',p.id)}
-            ${foodButton('edit','수정','dn-text',p.id)}
+            <button type="button" class="dn-btn dn-text" data-dine="edit" data-id="${h(p.id)}" aria-expanded="false">수정</button>
             ${foodButton('visit',v?'식당 도장 더 찍기':'식당 도장 찍기','dn-dark',p.id)}
           </div></article>`;
       }).join('')||'<div class="dn-blank">조건에 맞는 식당이 없어요.</div>';
@@ -8126,15 +8154,83 @@ function safe3wayMerge(base,local,latest) {
     }
     $('#dnSearch').oninput=$('#dnFilter').onchange=()=>{max=18;draw();};
     $('#dnMore').onclick=()=>{max+=18;draw();};draw();
+    if(resume){
+      const button=$$('#dnCards [data-dine="edit"]').find(b=>b.dataset.id===resume.id);
+      button?.focus({preventScroll:true});
+      button?.closest('.dn-card').scrollIntoView({block:'nearest'});
+    }
+  }
+  // Only edits launched from the diary return to the filtered card list.
+  function foodListPosition(id){
+    if(!$('#dnCards'))return;
+    return {id,query:$('#dnSearch').value,filter:$('#dnFilter').value,max:Math.max(18,$$('#dnCards .dn-card').length)};
+  }
+  function foodVisitRows(visits){
+    return [...visits].sort(recentVisitFirst).map((v,index)=>{
+      const summary=[v.eatenMenu,v.memo||v.with].filter(Boolean).join(' · ')||stampSpec(v).label;
+      return `<button type="button" class="dn-btn dn-history-row" data-edit-visit="${h(v.id)}">
+        <small>${String(visits.length-index).padStart(2,'0')}</small>
+        <span><strong>${h(dateLabel(v))}</strong><span>${h(summary)}</span></span>${wicon('next')}</button>`;
+    }).join('');
+  }
+  function foodEditMenu(trigger,p){
+    const wasOpen=trigger.getAttribute('aria-expanded')==='true';
+    const close=()=>{
+      $('#dnEditMenu')?.remove();
+      const open=$('#dnCards [data-dine="edit"][aria-expanded="true"]');
+      open?.setAttribute('aria-expanded','false');
+      open?.removeAttribute('aria-controls');
+    };
+    close();
+    if(wasOpen||!isRestaurant(p))return;
+    const {id}=p, visits=record(id).visits;
+    const menu=document.createElement('div');
+    menu.id='dnEditMenu';
+    menu.setAttribute('role','group');
+    menu.setAttribute('aria-label',p.name+' 수정');
+    menu.innerHTML=`<div class="dn-edit-options">
+      <button type="button" class="dn-btn" data-edit-info>${wicon('food')}식당 정보 수정</button>
+      <button type="button" class="dn-btn" data-edit-history ${!visits.length?'disabled':visits.length>1?'aria-expanded="false" aria-controls="dnHistory"':''}>
+        ${wicon('stamp')}방문 기록 수정${visits.length===1?'':'<small>'+(visits.length?fmt(visits.length)+'건':'기록 없음')+'</small>'}
+      </button></div>
+      <div id="dnHistory" role="group" aria-label="수정할 방문 기록" hidden></div>`;
+    trigger.setAttribute('aria-expanded','true');
+    trigger.setAttribute('aria-controls',menu.id);
+    trigger.closest('.dn-card').appendChild(menu);
+    const info=$('[data-edit-info]',menu),history=$('[data-edit-history]',menu),rows=$('#dnHistory',menu);
+    info.onclick=()=>foodEdit(id);
+    history.onclick=()=>{
+      if(!visits.length)return;
+      if(visits.length===1){visitForm(id,visits[0].id);return;}
+      if(!rows.childElementCount)rows.innerHTML=foodVisitRows(visits);
+      rows.hidden=!rows.hidden;
+      history.setAttribute('aria-expanded',String(!rows.hidden));
+      if(!rows.hidden){
+        $('button',rows).focus({preventScroll:true});
+        menu.scrollIntoView({block:'nearest'});
+      }
+    };
+    rows.onclick=e=>{
+      const b=e.target.closest('[data-edit-visit]');
+      if(b)visitForm(id,b.dataset.editVisit);
+    };
+    menu.onkeydown=e=>{
+      if(e.key!=='Escape')return;
+      e.preventDefault();e.stopPropagation();
+      close();trigger.focus();
+    };
+    info.focus({preventScroll:true});
+    menu.scrollIntoView({block:'nearest'});
   }
   function foodOptions(region,parentId){
     return '<option value="">시·군·구 선택</option>'+foodDistricts.filter(d=>d.region===region).sort((a,b)=>a.displayName.localeCompare(b.displayName,'ko')).map(d=>`<option value="${h(d.id)}" ${d.id===parentId?'selected':''}>${h(d.displayName)}</option>`).join('');
   }
   function foodEdit(id,suggestion,selectedHit,selectedSource){
+    const resume=id&&foodListPosition(id);
     const edit=byId.get(id),p=isRestaurant(edit)?edit:suggestion?{...suggestion,id:undefined}:{};
     const r=PROVINCES.includes(p.region)?p.region:'';
     const back=foodButton('list','내 식당','dn-light');
-    foodPage(foodHeader(p.id?'식당 수정':'식당 추가',back)+`<form class="dn-main" id="dnForm" autocomplete="off">
+    foodPage(foodHeader(p.id?'식당 정보 수정':'식당 추가',back)+`<form class="dn-main" id="dnForm" autocomplete="off">
       ${restaurantSearchBox()}
       <div id="dnSelected">${kakaoPreview(selectedHit,selectedSource||(!selectedHit&&p))}</div>
       <label for="dnName">식당 이름</label>
@@ -8159,6 +8255,7 @@ function safe3wayMerge(base,local,latest) {
       <button type="submit" class="dn-btn dn-dark" value="stamp">${wicon('stamp')} 저장 후 식당 도장 찍기</button></div>
       ${p.id?foodButton('delete','이 식당 삭제','dn-delete',p.id):''}
     </form>`);
+    if(resume)$('#foodBook [data-dine="list"]').onclick=e=>{e.stopPropagation();foodHome(true,'',resume);};
     const form=$('#dnForm'),share=$('#dnShare'),name=$('#dnName'),addr=$('#dnAddr'),region=$('#dnRegion'),district=$('#dnDistrict'),point=$('#dnPoint'),hint=$('#dnHint'),error=$('#dnError');
     let marker=null,initialShare=p.mapUrl||'',last={name:'',address:'',url:initialShare},shareError=false;
     const menu=$('#dnMenu'),choices=$('#dnChoices');
@@ -8266,8 +8363,8 @@ function safe3wayMerge(base,local,latest) {
       try{
         const stored=foodCommit([next]);foodCleanup();
         if(e.submitter?.value==='stamp'){visitForm(next.id);return;}
-        if(stored&&foodPin(next.lat,next.lon)){showFoodPin(next.id);return;}
-        foodHome(true,stored?'':'브라우저에 저장할 수 없어 기록 관리에서 백업이 필요해요.');
+        if(!resume&&stored&&foodPin(next.lat,next.lon)){showFoodPin(next.id);return;}
+        foodHome(true,stored?(resume?'식당 정보를 수정했어요.':''):'브라우저에 저장할 수 없어 기록 관리에서 백업이 필요해요.',resume);
       }catch(err){error.textContent=err.message;}
     };
   }
@@ -8330,7 +8427,7 @@ function safe3wayMerge(base,local,latest) {
       }
       case 'new':foodEdit();break;
       case 'list':foodHome();break;
-      case 'edit':foodEdit(id);break;
+      case 'edit':foodEditMenu(b,p);break;
       case 'lists':foodListPicker(id);break;
       case 'show':showFoodPin(id);break;
       case 'visit':visitForm(id);break;
@@ -8370,7 +8467,8 @@ function safe3wayMerge(base,local,latest) {
   function mealVisits(id){return record(id).visits.filter(v=>v.stampType==='meal');}
   function visited(id){return record(id).visits.length>0;}
   function dateLabel(v,short=false){if(!v||!v.date||v.precision==='unknown')return '날짜 미상';if(short)return v.date.replaceAll('-','.');const a=v.date.split('-');return a[0]+'년'+(a[1]?' '+Number(a[1])+'월':'')+(a[2]?' '+Number(a[2])+'일':'');}
-  function newestVisit(visits){return [...visits].sort((a,b)=>(b.date || '').localeCompare(a.date || '') || b.createdAt.localeCompare(a.createdAt))[0];}
+  function recentVisitFirst(a,b){return (b.date||'').localeCompare(a.date||'')||b.createdAt.localeCompare(a.createdAt);}
+  function newestVisit(visits){return [...visits].sort(recentVisitFirst)[0];}
   function lastVisit(id){return newestVisit(record(id).visits);}
   function kindLabel(i){if(isRestaurant(i))return '식당';if(tourVenue(i))return '공연 기록';return i.kind==='region'?'여행권역':i.isAdministrative?(i.administrativeType||'시·군·구'):i.kind==='village'?(i.categoryLabel||'마을'):i.kind==='poi'?(i.categoryLabel||'관광지'):i.kind==='locality'?'기존 여행 거점':i.kind==='city'?'도시':i.kind==='inhabited'?'유인섬':i.kind==='uninhabited'?'무인도서':i.kind==='main'?'제주 본도':i.kind==='custom'?'나만의 장소':'공개 지형';}
   function placeLabel(i){if(isRestaurant(i))return foodAreaLabel(i);return [i.province,i.city].filter(Boolean).join(' ')||'지역 미확인';}
@@ -9051,7 +9149,7 @@ function safe3wayMerge(base,local,latest) {
     const i=byId.get(selected),r=record(i.id),seen=r.visits.length>0;
     const planOnly=seen&&r.visits.every(navyPlan);
     const coords=Number.isFinite(i.lat)&&Number.isFinite(i.lon)?`${i.lat.toFixed(5)}, ${i.lon.toFixed(5)}`:'좌표 미확인';
-    const visits=[...r.visits].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.createdAt.localeCompare(a.createdAt));
+    const visits=[...r.visits].sort(recentVisitFirst);
     const facts=[['지역',placeLabel(i)],['종류',kindLabel(i)]];if(i.areaM2)facts.push(['면적',areaLabel(i.areaM2)]);
     if(i.population!=null)facts.push(['등록 인구',fmt(i.population)+'명']);
     if(i.landConnection)facts.push(['육지 연결',i.landConnection]);
@@ -9114,14 +9212,15 @@ function safe3wayMerge(base,local,latest) {
     const v=existing||{precision:'unknown',date:'',memo:'',with:'',song:'',rating:0};
     const restaurant=isRestaurant(i),newMeal=restaurant&&!existing;
     const returnToFood=restaurant&&$('#appDialog').open&&!!$('#foodBook');
+    const resume=returnToFood&&existing&&foodListPosition(id);
     if(returnToFood)foodCleanup();
-    openDialog(`<header class="visit-ticket-head"><div class="page-eyebrow">UNIQNOTE · ${restaurant?'FOOD TOUR':'TRAVEL PASS'}</div><h2 id="dialogTitle">${h(i.name)}${existing?' · 기억 수정':''}</h2></header>
+    openDialog(`<header class="visit-ticket-head"><div class="page-eyebrow">UNIQNOTE · ${restaurant?'FOOD TOUR':'TRAVEL PASS'}</div><h2 id="dialogTitle">${h(i.name)}${existing?(restaurant?' · 방문 기록 수정':' · 기억 수정'):''}</h2></header>
     <form id="visitForm" data-id="${h(id)}" data-visit="${h(visitId||'')}">
       <div class="form-grid">
         <div class="field"><label for="datePrecision">방문 날짜 <span class="muted">선택</span></label><select id="datePrecision" name="precision"><option value="unknown">날짜 없이 찍기</option><option value="year">연도만</option><option value="month">연·월</option><option value="day">연·월·일</option></select></div>
         <div class="field" id="dateField"><label for="dateValue">날짜 입력</label><input id="dateValue" name="date" value="${h(v.date)}"></div>
         ${isRestaurant(i)?`<div class="field full"><label for="eatenMenu">우리가 먹은 메뉴 <span class="muted">선택</span></label><input id="eatenMenu" name="eatenMenu" maxlength="200" placeholder="이날 주문한 메뉴" value="${h(v.eatenMenu)}"></div>`:''}
-        <details class="field full visit-extras" ${existing&&(v.memo||v.with||v.song||v.rating)?'open':''}><summary>추억 더 남기기</summary>
+        <details class="field full visit-extras" ${existing&&(restaurant||v.memo||v.with||v.song||v.rating)?'open':''}><summary>추억 더 남기기</summary>
           <div class="form-grid">
             <div class="field full"><label for="visitMemo">한 줄 추억</label><textarea id="visitMemo" name="memo" maxlength="2000">${h(v.memo)}</textarea></div>
             <div class="field ${newMeal?'full':''}"><label for="visitWith">함께 간 사람</label><input id="visitWith" name="with" maxlength="120" value="${h(v.with)}"></div>
@@ -9135,6 +9234,7 @@ function safe3wayMerge(base,local,latest) {
       ${existing?'<div class="form-actions"><button type="button" class="secondary" data-action="cancel-dialog">취소</button><button type="submit" class="primary">기억 저장</button></div>':''}
     </form>`);
     $('#datePrecision').value=v.precision;syncDateInput(v.date);refreshStampPreviews();$('#datePrecision').addEventListener('change',()=>{syncDateInput('');refreshStampPreviews();});$('#dateValue').addEventListener('input',refreshStampPreviews);$$('input[name="stampType"]').forEach(input=>input.addEventListener('change',refreshStampPreviews));
+    if(resume)$('#visitForm [data-action="cancel-dialog"]').onclick=e=>{e.stopPropagation();foodHome(true,'',resume);};
     $('#visitForm').addEventListener('submit',e=>{
       e.preventDefault();if(!existing&&!e.submitter?.value)return;const f=new FormData(e.target),precision=String(f.get('precision')),date=precision==='unknown'?'':String(f.get('date')||'');
       if(!validDate(date,precision)){$('#formError').hidden=false;$('#formError').textContent='존재하는 과거·오늘 날짜를 입력해 주세요. 정확히 기억나지 않으면 날짜 범위를 바꿀 수 있어요.';return;}
@@ -9156,7 +9256,7 @@ function safe3wayMerge(base,local,latest) {
         const stored=save();
         refreshAll();
         const message=stored?(existing?'식당 기록을 수정했어요.':'식당 도장을 찍었어요.'):'저장 대기 중이에요. 기록 관리에서 백업해 주세요.';
-        if(returnToFood)foodHome(true,message);
+        if(returnToFood)foodHome(true,message,resume);
         else {closeDialog();if(stored)toast(message);}
         return;
       }
@@ -9320,7 +9420,7 @@ function safe3wayMerge(base,local,latest) {
       ['식당','식당을 여권에 담아요',[
         '상단 <b>식당</b>에서 상호와 지역을 입력한 후 검색 버튼을 눌러요.',
         '지점을 고른 뒤 자동으로 채워진 정보를 확인하고 저장해요. 위치가 비어 있으면 지도에 핀을 찍어요.',
-        '먹은 메뉴를 적고 <b>식당 도장 찍기</b>를 누르면 바로 저장돼요. <b>여행 도감</b>에서 식당 도장만 따로 볼 수 있어요.'
+        '먹은 메뉴를 적고 <b>식당 도장 찍기</b>를 눌러요. 나중에 <b>수정</b>을 누르면 식당 정보와 방문 기록을 따로 고칠 수 있어요.'
       ],'‘새 목록’으로 모음집을 만들고 ‘목록에 담기’로 한 식당을 여러 목록에 넣을 수 있어요.'],
       ['음악','여행에 음악을 더해요',[
         '오른쪽 위 <b>음표</b>를 누르면 유니크노트의 음악을 들을 수 있어요.',

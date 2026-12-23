@@ -103,7 +103,7 @@
     selectIsland(id,true,true,true);
     if(foodPin(p.lat,p.lon)&&!baseTiles&&location.protocol!=='file:'&&navigator.onLine!==false)toggleTiles();
   }
-  function foodHome(showList=false,message=''){
+  function foodHome(showList=false,message='',resume){
     const list=foodList();
     if(!list.length&&!showList){
       foodPage(foodHeader('나의 식당',foodButton('new','＋ 직접 추가','dn-light'))+`
@@ -132,7 +132,11 @@
 
       </div>`);
     bindRestaurantSearch();bindFoodListBar();
-    let max=18;
+    let max=resume?.max||18;
+    if(resume){
+      $('#dnSearch').value=resume.query;
+      $('#dnFilter').value=resume.filter;
+    }
     function draw(){
       const q=normal($('#dnSearch').value),filter=$('#dnFilter').value;
       const picks=list.filter(p=>foodInActiveList(p)&&(!q||normal([p.name,p.address,p.cuisine,p.menu,p.region,p.province,p.city,...record(p.id).visits.map(v=>v.eatenMenu)].join(' ')).includes(q))&&(filter==='all'||!!mealVisits(p.id).length===(filter==='seen')));
@@ -149,7 +153,7 @@
             ${p.mapUrl?foodExternal(p.mapUrl,foodUrlLabel(p.mapUrl)):''}
             ${foodButton('lists','목록에 담기','dn-text',p.id)}
             ${foodButton('show',foodPin(p.lat,p.lon)?'핀 보기':'상세 기록','dn-text',p.id)}
-            ${foodButton('edit','수정','dn-text',p.id)}
+            <button type="button" class="dn-btn dn-text" data-dine="edit" data-id="${h(p.id)}" aria-expanded="false">수정</button>
             ${foodButton('visit',v?'식당 도장 더 찍기':'식당 도장 찍기','dn-dark',p.id)}
           </div></article>`;
       }).join('')||'<div class="dn-blank">조건에 맞는 식당이 없어요.</div>';
@@ -157,15 +161,83 @@
     }
     $('#dnSearch').oninput=$('#dnFilter').onchange=()=>{max=18;draw();};
     $('#dnMore').onclick=()=>{max+=18;draw();};draw();
+    if(resume){
+      const button=$$('#dnCards [data-dine="edit"]').find(b=>b.dataset.id===resume.id);
+      button?.focus({preventScroll:true});
+      button?.closest('.dn-card').scrollIntoView({block:'nearest'});
+    }
+  }
+  // Only edits launched from the diary return to the filtered card list.
+  function foodListPosition(id){
+    if(!$('#dnCards'))return;
+    return {id,query:$('#dnSearch').value,filter:$('#dnFilter').value,max:Math.max(18,$$('#dnCards .dn-card').length)};
+  }
+  function foodVisitRows(visits){
+    return [...visits].sort(recentVisitFirst).map((v,index)=>{
+      const summary=[v.eatenMenu,v.memo||v.with].filter(Boolean).join(' · ')||stampSpec(v).label;
+      return `<button type="button" class="dn-btn dn-history-row" data-edit-visit="${h(v.id)}">
+        <small>${String(visits.length-index).padStart(2,'0')}</small>
+        <span><strong>${h(dateLabel(v))}</strong><span>${h(summary)}</span></span>${wicon('next')}</button>`;
+    }).join('');
+  }
+  function foodEditMenu(trigger,p){
+    const wasOpen=trigger.getAttribute('aria-expanded')==='true';
+    const close=()=>{
+      $('#dnEditMenu')?.remove();
+      const open=$('#dnCards [data-dine="edit"][aria-expanded="true"]');
+      open?.setAttribute('aria-expanded','false');
+      open?.removeAttribute('aria-controls');
+    };
+    close();
+    if(wasOpen||!isRestaurant(p))return;
+    const {id}=p, visits=record(id).visits;
+    const menu=document.createElement('div');
+    menu.id='dnEditMenu';
+    menu.setAttribute('role','group');
+    menu.setAttribute('aria-label',p.name+' 수정');
+    menu.innerHTML=`<div class="dn-edit-options">
+      <button type="button" class="dn-btn" data-edit-info>${wicon('food')}식당 정보 수정</button>
+      <button type="button" class="dn-btn" data-edit-history ${!visits.length?'disabled':visits.length>1?'aria-expanded="false" aria-controls="dnHistory"':''}>
+        ${wicon('stamp')}방문 기록 수정${visits.length===1?'':'<small>'+(visits.length?fmt(visits.length)+'건':'기록 없음')+'</small>'}
+      </button></div>
+      <div id="dnHistory" role="group" aria-label="수정할 방문 기록" hidden></div>`;
+    trigger.setAttribute('aria-expanded','true');
+    trigger.setAttribute('aria-controls',menu.id);
+    trigger.closest('.dn-card').appendChild(menu);
+    const info=$('[data-edit-info]',menu),history=$('[data-edit-history]',menu),rows=$('#dnHistory',menu);
+    info.onclick=()=>foodEdit(id);
+    history.onclick=()=>{
+      if(!visits.length)return;
+      if(visits.length===1){visitForm(id,visits[0].id);return;}
+      if(!rows.childElementCount)rows.innerHTML=foodVisitRows(visits);
+      rows.hidden=!rows.hidden;
+      history.setAttribute('aria-expanded',String(!rows.hidden));
+      if(!rows.hidden){
+        $('button',rows).focus({preventScroll:true});
+        menu.scrollIntoView({block:'nearest'});
+      }
+    };
+    rows.onclick=e=>{
+      const b=e.target.closest('[data-edit-visit]');
+      if(b)visitForm(id,b.dataset.editVisit);
+    };
+    menu.onkeydown=e=>{
+      if(e.key!=='Escape')return;
+      e.preventDefault();e.stopPropagation();
+      close();trigger.focus();
+    };
+    info.focus({preventScroll:true});
+    menu.scrollIntoView({block:'nearest'});
   }
   function foodOptions(region,parentId){
     return '<option value="">시·군·구 선택</option>'+foodDistricts.filter(d=>d.region===region).sort((a,b)=>a.displayName.localeCompare(b.displayName,'ko')).map(d=>`<option value="${h(d.id)}" ${d.id===parentId?'selected':''}>${h(d.displayName)}</option>`).join('');
   }
   function foodEdit(id,suggestion,selectedHit,selectedSource){
+    const resume=id&&foodListPosition(id);
     const edit=byId.get(id),p=isRestaurant(edit)?edit:suggestion?{...suggestion,id:undefined}:{};
     const r=PROVINCES.includes(p.region)?p.region:'';
     const back=foodButton('list','내 식당','dn-light');
-    foodPage(foodHeader(p.id?'식당 수정':'식당 추가',back)+`<form class="dn-main" id="dnForm" autocomplete="off">
+    foodPage(foodHeader(p.id?'식당 정보 수정':'식당 추가',back)+`<form class="dn-main" id="dnForm" autocomplete="off">
       ${restaurantSearchBox()}
       <div id="dnSelected">${kakaoPreview(selectedHit,selectedSource||(!selectedHit&&p))}</div>
       <label for="dnName">식당 이름</label>
@@ -190,6 +262,7 @@
       <button type="submit" class="dn-btn dn-dark" value="stamp">${wicon('stamp')} 저장 후 식당 도장 찍기</button></div>
       ${p.id?foodButton('delete','이 식당 삭제','dn-delete',p.id):''}
     </form>`);
+    if(resume)$('#foodBook [data-dine="list"]').onclick=e=>{e.stopPropagation();foodHome(true,'',resume);};
     const form=$('#dnForm'),share=$('#dnShare'),name=$('#dnName'),addr=$('#dnAddr'),region=$('#dnRegion'),district=$('#dnDistrict'),point=$('#dnPoint'),hint=$('#dnHint'),error=$('#dnError');
     let marker=null,initialShare=p.mapUrl||'',last={name:'',address:'',url:initialShare},shareError=false;
     const menu=$('#dnMenu'),choices=$('#dnChoices');
@@ -297,8 +370,8 @@
       try{
         const stored=foodCommit([next]);foodCleanup();
         if(e.submitter?.value==='stamp'){visitForm(next.id);return;}
-        if(stored&&foodPin(next.lat,next.lon)){showFoodPin(next.id);return;}
-        foodHome(true,stored?'':'브라우저에 저장할 수 없어 기록 관리에서 백업이 필요해요.');
+        if(!resume&&stored&&foodPin(next.lat,next.lon)){showFoodPin(next.id);return;}
+        foodHome(true,stored?(resume?'식당 정보를 수정했어요.':''):'브라우저에 저장할 수 없어 기록 관리에서 백업이 필요해요.',resume);
       }catch(err){error.textContent=err.message;}
     };
   }
@@ -361,7 +434,7 @@
       }
       case 'new':foodEdit();break;
       case 'list':foodHome();break;
-      case 'edit':foodEdit(id);break;
+      case 'edit':foodEditMenu(b,p);break;
       case 'lists':foodListPicker(id);break;
       case 'show':showFoodPin(id);break;
       case 'visit':visitForm(id);break;

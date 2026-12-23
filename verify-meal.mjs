@@ -18,6 +18,7 @@ const load=new Function('window','document','crypto','localStorage','FormData',`
     ${slice('stampChoices','refreshStampPreviews')}
     ${slice('visitForm','celebrate')}
     ${slice('filterPassport','renderCollections')}
+    function wicon(){return "";}
     function openDialog(html){document.dialog=html;}
     function closeDialog(){document.dialog='';}
     function cloudEnabled(){return !!document.cloud;}
@@ -27,7 +28,7 @@ const load=new Function('window','document','crypto','localStorage','FormData',`
     function enhanceAlbum(){}
     function toast(message){document.message=message;}
     function foodHome(...args){document.returned=args;}
-    return {state,visitForm,stats,badges,stampSpec,mealVisits,inventory,foodPlace,rebuild,
+    return {state,visitForm,stats,badges,stampSpec,mealVisits,inventory,foodPlace,foodVisitRows,rebuild,
       sanitizeState,encodeShared,decodeShared,safe3wayMerge,renderPassport,filterPassport};
   })();`);
 function boot(snapshot=null,assets=null){
@@ -104,6 +105,18 @@ test('restaurant visits use the food stamp, no performance, no souvenir, indepen
   assert.deepEqual(restored.mealVisits(r.id).map(v=>v.eatenMenu),['돌솥비빔밥','솥밥']);
   assert.deepEqual(app.decodeShared(app.encodeShared(app.state)),shared(app.state));
   assert.deepEqual(restored.mealVisits(r.id),app.mealVisits(r.id));
+});
+test('diary edits target the selected visit, including same-day and undated rows',()=>{
+  const {app}=boot();
+  const rows=['','2024-03-12','2024-03-12'].map((date,n)=>({
+    date,precision:date?'day':'unknown',createdAt:'2024-03-1'+n+'T00:00:00.000Z',
+    eatenMenu:'<메뉴> & '+n,id:'meal-'+n
+  }));
+  const html=app.foodVisitRows(rows);
+  assert.deepEqual([...html.matchAll(/data-edit-visit="([^"]+)"/g)].map(m=>m[1]),['meal-2','meal-1','meal-0']);
+  assert.match(html,/날짜 미상/);
+  assert.match(html,/&lt;메뉴&gt; &amp; 1/);
+  assert.deepEqual(rows.map(v=>v.id),['meal-0','meal-1','meal-2']);
 });
 test('mixed history keeps old performances, the chosen logo, venue rewards and album filters',()=>{
   const {app,doc,submit}=boot(),r=addFood(app);

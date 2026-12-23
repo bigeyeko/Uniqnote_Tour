@@ -57,6 +57,25 @@
 #foodBook .dn-copy .dn-menu{color:var(--ink);font-size:15px;margin:0 0 3px;font-weight:550}
 #foodBook .dn-controls{grid-column:1/-1;justify-content:flex-end;margin:0;font-size:13px;gap:12px}
 #foodBook .dn-controls a{margin-right:auto}
+#foodBook .dn-controls [data-dine="edit"][aria-expanded=true]{color:var(--ui-wine);text-decoration:underline;text-underline-offset:5px}
+#dnEditMenu{grid-column:1/-1;min-width:0;border:1px solid var(--line);scroll-margin:12px;background:linear-gradient(125deg,#fffffff5,#f8f5efc4)}
+#dnEditMenu .dn-edit-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#foodBook #dnEditMenu .dn-btn{width:100%;min-height:46px;border:0;padding:10px 12px;gap:9px;font-size:14px;line-height:1.4;color:var(--ink)}
+#foodBook #dnEditMenu .dn-btn svg{flex:none;color:var(--ui-wine);width:17px;height:17px}
+#foodBook #dnEditMenu .dn-btn:focus-visible{outline:2px solid var(--ui-red);outline-offset:-2px}
+#foodBook #dnEditMenu .dn-btn:is(:enabled:hover,[aria-expanded=true]){background:#a5182b0c;color:var(--ui-wine)}
+#foodBook #dnEditMenu [data-edit-history]{border-left:1px solid var(--line)}
+#dnEditMenu small{color:var(--ui-wine);font:400 12px/1.5 var(--font);white-space:nowrap}
+#dnHistory{max-height:min(260px,36dvh);overflow-y:auto;overscroll-behavior:contain}
+#foodBook #dnHistory .dn-history-row{border-top:1px solid var(--line);display:grid;grid-template-columns:2em minmax(0,1fr) auto;text-align:left}
+#dnHistory .dn-history-row>span{display:grid;gap:3px}
+#dnHistory .dn-history-row>span>span{font:400 13px/1.4 var(--font);color:var(--ui-dim);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+@media(max-width:480px){
+  #dnEditMenu .dn-edit-options{grid-template-columns:1fr}
+  #foodBook #dnEditMenu .dn-btn{justify-content:flex-start;padding-inline:15px}
+  #foodBook #dnEditMenu [data-edit-history]{border-left:0;border-top:1px solid var(--line)}
+  #dnEditMenu .dn-edit-options small{margin-left:auto}
+}
 #foodBook .dn-blank{color:#6b6e6e;background:#f8f4eb;text-align:center;padding:25px 10px}
 #foodBook .dn-file{border-block:1px solid var(--line);padding-bottom:14px;margin-top:14px}
 #foodBook .dn-how p{margin:6px 0;font-size:13px}
