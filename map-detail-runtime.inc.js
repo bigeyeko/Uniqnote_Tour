@@ -12,7 +12,7 @@
       const gate=place.kind==='region'||place.isAdministrative;
       const special=hero.has(place.name)&&place.kind!=='uninhabited';
       const sight=isDestination(place);
-      // Region flags remain navigation targets even when their names are off.
+      // Region diamonds remain navigation targets even when their names are off.
       if(!base&&!seen&&!wish&&layer!=='regions')continue;
       if(!sight&&!explicit&&!seen&&!wish&&!chosen&&place.kind!=='custom'){
         if(overview){
@@ -55,6 +55,15 @@
   }
 
   function detailGlyph(lead,many){
+    if(!lead.seen&&!lead.wish){
+      if(lead.place.kind==='region')return '<i class="province-diamond" aria-hidden="true"><b></b></i>';
+      if(lead.place.isAdministrative){
+        const tier=lead.place.name.endsWith('구')?'ward':lead.place.name.endsWith('시')?'city':'';
+        return '<i class="district-dot '+tier+'" aria-hidden="true"></i>';
+      }
+      const symbol=travelSymbol(placeLayer(lead.place));
+      if(symbol)return symbol;
+    }
     const note=many?'<path d="M16.5 22.7V12L30 9v12.2c0 4.3-8.5 5.6-8.5 1.1 0-2.1 3.4-4 6.2-3.3v-6.2l-9 2.1v9.6c0 4.5-8.5 5.6-8.5 1 0-2.1 3.2-3.7 6.3-2.8Z"/>':'<path d="M21 22V10c3.5 1.6 8 2.4 7.7 7.8-1.9-1.4-3.6-2-5.1-2.2v8.1c-.6 5.7-11 6.2-10.3 1 .5-2.9 4.2-4.1 7.7-2.7Z"/>';
     const star='<path d="m21 9 3 6.5 7.1 1-5.2 5 1.3 7-6.2-3.4-6.2 3.4 1.3-7-5.2-5 7.1-1Z"/>';
     const fork='<path stroke="currentColor" style="stroke:var(--note)" d="M14 11v5a3 3 0 0 0 6 0v-5M17 11v14M27 25V11c-2 0-4 4-4 8h4" fill="none" stroke-width="1.7"/>';
@@ -73,11 +82,25 @@
     const used=groups.map(({lead})=>[lead.x-19,lead.y-(lead.seen?25:33),lead.x+19,lead.y+(lead.seen?25:4)]);
     for(const group of groups){
       const {lead,marks}=group,{x,y,seen}=lead;
-      const names=lead.named?[...new Set(marks.filter(m=>m.named).map(m=>m.place.administrativeName||m.place.name))]:[];
+      const layer=placeLayer(lead.place);
+      const hint=lead.named&&(layer==='sights'||layer==='outings');
+      group.hint=hint;
+      // A cluster's caption names only places represented by its symbol.
+      const names=layer==='regions'?[lead.place.name]:lead.named?[...new Set(
+        marks.filter(m=>m.named&&placeLayer(m.place)===layer)
+          .map(m=>m.place.administrativeName||m.place.name)
+      )]:[];
       if(!names.length){group.name='';group.side='top';continue;}
       group.name=names.length===1?names[0]:names.length===2?names.join(' · '):names[0]+' 일대';
       const w=Math.min(222,Math.ceil(group.name.length*15)+9);
-      const above=seen?30:36,below=seen?29:8,side=seen?31:20,cy=y-(seen?0:15);
+      if(hint||!lead.named){
+        group.side=y<110?'bottom':'top';
+        const safe=Math.min(117,width*.31+10);
+        group.nudge=Math.max(safe-x,Math.min(0,width-safe-x));
+        continue;
+      }
+      const inset=lead.gate&&!lead.wish?(lead.place.kind==='region'?19:10):0;
+      const above=seen?30:inset||36,below=seen?29:inset||8,side=seen?31:inset||20,cy=y-(seen||inset?0:15);
       const opts=[
         ['top',x-w/2,y-above-23],['bottom',x-w/2,y+below],
         ['right',x+side,cy-12],['left',x-side-w,cy-12]
@@ -142,19 +165,20 @@
     arrangeDetailNames(groups,width,height);
     for(const group of groups){
       const {lead,marks}=group,{place:i,gate,seen,wish,chosen}=lead,many=marks.length>1;
-      const flag=gate&&!seen&&(!many||marks.every(mark=>mark.gate));
-      const style='tour-pin'+(seen?' tour-sealed':flag?' tour-gate':' tour-stop')+
+      const areaPin=gate&&!seen&&!wish;
+      const style='tour-pin'+(seen?' tour-sealed':areaPin?' tour-gate':' tour-stop')+
         (many?' tour-nearby':'')+(wish?' tour-wish':'')+(chosen?' tour-current':'')+
-        (group.show?' tour-labeled':'')+' tour-name-'+group.side;
+        (group.hint?' tour-place-hint':group.show?' tour-labeled':'')+' tour-name-'+group.side;
       const count=many?`<span class="tour-stop-count">${marks.length}곳 함께 보기</span>`:'';
       const name=group.name?`<span class="tour-stop-name" style="--name-shift:${group.nudge}px">${h(group.name)}${count}</span>`:'';
       const label=many?(group.name||i.region)+' · 가까운 장소 '+marks.length+'곳 보기':
         tourVenue(i)?placeLabel(i)+' 공연':i.name+' · '+placeLabel(i);
-      const icon=L.divIcon({className:style,html:`<span class="tour-glyph">${detailGlyph(lead,many&&!flag)}</span>`+name,
-        iconSize:seen?[48,48]:[42,42],iconAnchor:seen?[24,24]:flag?[10,38]:[21,38]});
+      const icon=L.divIcon({className:style,html:`<span class="tour-glyph">${detailGlyph(lead,many)}</span>`+name,
+        iconSize:seen?[48,48]:[42,42],iconAnchor:seen?[24,24]:areaPin||(group.hint&&!wish)?[21,21]:[21,38]});
       const marker=L.marker([i.lat,i.lon],{icon,keyboard:true,alt:label,zIndexOffset:seen?300:chosen?250:0,riseOnHover:true}).addTo(markers);
       const el=marker.getElement();
       if(el){
+        if(group.hint)el.dataset.symbol=placeLayer(i);
         el.dataset.layer=lead.seen?'stamps':lead.wish?'wishes':placeLayer(i);
         el.setAttribute('aria-label',label+(seen?' · '+stampSpec(lastVisit(i.id)).label+' 방문 도장':''));
         el.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();e.stopPropagation();el.click();}});

@@ -1,5 +1,4 @@
-/* Geographic chapter: a coastal chart, with one small pennant for a town,
-   one note for a stop, a pair for neighbouring stops and the owner's seal. */
+/* Geographic chapter. Keep the same symbols at both map scales. */
 #map.leaflet-container {
   --map-label-ink: #112f44;
   --map-label-halo: 0 1px 1px #fffde8, 0 -1px 1px #fffde8, 1px 0 1px #fffde8,
@@ -45,7 +44,10 @@
   overflow:visible;
   cursor:pointer;
 }
-#map .tour-pin.tour-gate { --cx:10px; --pin:#164764; }
+#map .tour-pin.tour-gate { --cy:21px; --up:19px; --down:19px; --side:19px; --offset:0px }
+#map .tour-pin.tour-gate[data-layer=districts]{--up:10px;--down:10px;--side:10px}
+#map .tour-pin.tour-gate .tour-glyph{display:grid;place-items:center;transform:none;filter:none}
+#map .tour-pin.tour-gate:is(:hover,:focus-visible) .tour-glyph{transform:scale(1.2)}
 #map .tour-pin.tour-nearby { --pin:#15314b; }
 #map .tour-pin.tour-wish { --pin:#c7573c; --note:#fff2bd; }
 #map .tour-pin.tour-current { --pin:#ac4732; --note:#fff2bd; }
@@ -97,7 +99,18 @@
   opacity:0;
   transition:opacity .14s,visibility .14s;
 }
-#map .tour-pin.tour-gate .tour-stop-name { font-size:1rem; }
+#map .tour-pin.tour-gate .tour-stop-name { font-size:1rem; text-decoration:underline 1px #27332f66; text-underline-offset:4px }
+#map .tour-pin.tour-place-hint:not(.tour-wish,.tour-sealed){--cy:21px;--up:22px;--down:22px;--offset:0px}
+#map .tour-pin .travel-symbol{width:42px;height:42px}
+#map .tour-pin.tour-place-hint .tour-stop-name,#journey #tourPlaces .place-hint{
+  max-width:min(210px,60vw);white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  padding:6px 10px;border-radius:2px;border:1px solid #fff4db57;color:#fffdf2;
+  background:linear-gradient(115deg,#302d2cef,#151617e8);box-shadow:0 3px 9px #19232032;
+  text-shadow:none;font:500 13px/1.42 var(--font);letter-spacing:0;text-align:center
+}
+#map .tour-pin.tour-place-hint .tour-stop-count{color:#ffdf90;font-size:12px}
+#map .tour-pin.show-hint{z-index:1800!important}
+#map .tour-pin.show-hint .tour-stop-count{display:block}
 #map .tour-name-bottom .tour-stop-name {
   top:calc(var(--cy) + var(--down)); transform:translate(-50%,0);
 }
@@ -113,7 +126,12 @@
   text-align:left;
 }
 #map.labels-visible .tour-pin.tour-labeled .tour-stop-name,
-#map .tour-pin:is(:hover,:focus-visible) .tour-stop-name { opacity:1; visibility:visible; }
+#map .tour-pin:is(:focus-visible,.show-hint) .tour-stop-name,
+#map .tour-pin:not(.tour-place-hint):hover .tour-stop-name { opacity:1; visibility:visible; }
+@media(hover:hover){
+  #map .tour-pin.tour-place-hint:hover .tour-stop-name{opacity:1;visibility:visible}
+}
+#map .tour-pin.tour-place-hint.hint-dismissed .tour-stop-name{visibility:hidden;opacity:0}
 #map .tour-stop-count { display:none; color:#163344; font-size:.82rem; font-weight:550; }
 #map .tour-pin:is(:hover,:focus-visible) .tour-stop-count { display:block; }
 #map .tour-pin .tour-visit-seal {
@@ -161,7 +179,7 @@
 #mapView .map-top{inset:var(--chart-gap) var(--chart-gap) auto;display:block}
 #mapView :is(.atlas-glass,.map-title-pill),#mapView #map .leaflet-control-zoom,
 #mapView .map-top #fitKorea {
-  padding:4px;border-radius:1px!important;border:1px solid #ffffffc9!important;
+  padding:4px;border-radius:1px!important;border:1px solid #ffffffa8!important;
   background:var(--chart-glass)!important;color:var(--chart-ink);box-shadow:var(--chart-shadow)!important;
   -webkit-backdrop-filter:var(--chart-glow);backdrop-filter:var(--chart-glow);
 }
@@ -209,7 +227,7 @@
 #sidebar #regionExplorer .region-explorer-actions button{border-radius:1px!important;padding:0 16px;min-height:40px}
 #sidebar #regionExplorer .primary{background:#ffecbded}
 #sidebar .sidebar-filters{background:#f5f4ed}
-#sidebar .sidebar-filters :is(input,select){border-radius:1px!important;background-color:#ffffffba;border-color:#193c5024}
+#sidebar .sidebar-filters :is(input,select){border-radius:7px!important;background-color:#ffffffba;border-color:#193c5024}
 #sidebar .status-tabs{border-radius:1px;background:#14344a0c;padding:3px;gap:1px}
 #sidebar .status-tabs .status-tab{border:0;border-radius:1px!important;min-height:34px;color:#53636b;background:none}
 #sidebar .status-tabs .status-tab.active{color:#163c4c;background:#fffef9;box-shadow:0 1px 5px #102c4017}

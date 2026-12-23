@@ -43,10 +43,49 @@
     const seen=mapLayers.stamps&&visited(p.id),wish=mapLayers.wishes&&record(p.id).wishlist;
     return {layer,base,seen,wish};
   }
+  // Place symbols work at either map scale without covering the surrounding names.
+  function travelSymbol(layer){
+    const icons={
+      outings:'<path d="M9 32V5" stroke="#342522" stroke-width="4"/><path d="M9 32V5" stroke="#ffe5a6" stroke-width="2"/><path d="M10 6Q16 2 23 6Q28 8 34 5L30 12L34 19Q28 22 21 19Q16 17 10 20Z" fill="#9f1f34" stroke="#fff3d6" stroke-width="1.7"/><path d="m20 8 1.6 3.2 3.5.5-2.5 2.4.6 3.4-3.2-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5Z" fill="#ffe6a8"/><circle cx="9" cy="5" r="2.1" fill="#ffe19a"/>',
+      sights:'<path d="M7 9h5l2.4-4h9L26 9h5a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3Z" fill="#2c2b2a" stroke="#fff1d0" stroke-width="2"/><circle cx="19" cy="19" r="6.1" fill="#4d5252" stroke="#ffdc8c" stroke-width="2.3"/><circle cx="17" cy="17" r="1.7" fill="white"/><path stroke="#fff" stroke-width="2" d="M27 13h3"/>'
+    };
+    return icons[layer]?'<svg class="travel-symbol" viewBox="0 0 38 38" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[layer]+'</svg>':'';
+  }
+  // Touch has no hover. Intercept just the first tap on a symbol, leaving
+  // pointer movement, drag, subsequent activation and keyboard clicks intact.
+  function bindMapHints(){
+    let pressed=null,shown=null;
+    function clear(){
+      shown?.classList.remove('show-hint');shown=null;
+    }
+    const enable=e=>e.target.closest('.tour-place-hint')?.classList.remove('hint-dismissed');
+    document.addEventListener('pointerover',enable,true);
+    document.addEventListener('focusin',enable,true);
+    document.addEventListener('pointerdown',e=>{
+      enable(e);
+      pressed=e.pointerType==='touch'?e.target.closest('.tour-place-hint'):null;
+      if(shown!==pressed)clear();
+    },true);
+    document.addEventListener('pointercancel',()=>{pressed=null;},true);
+    document.addEventListener('click',e=>{
+      const target=pressed;pressed=null;
+      if(!target||pickLocation||!e.detail||target!==e.target.closest('.tour-place-hint'))return;
+      if(target===shown){clear();return;}
+      e.preventDefault();e.stopPropagation();
+      shown=target;shown.classList.add('show-hint');
+    },true);
+    document.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      const pin=shown||document.querySelector('.tour-place-hint:is(:focus-visible,:hover):not(.hint-dismissed)');
+      if(!pin)return;
+      e.preventDefault();e.stopPropagation();
+      pin.classList.add('hint-dismissed');clear();
+    },true);
+  }
   function layerMenu(id,atlas=false){
     const rows=layerGroups.map(([title,options])=>`<div class="layer-section" role="group" aria-label="${title}">
       <div class="layer-title"><strong>${title}</strong>${options===layerGroups[0][1]?'<button type="button" data-layer-geography></button>':''}</div>${options.map(([key,label,,hint])=>`<button type="button" data-layer="${key}" aria-pressed="${mapLayers[key]}">
-        ${label}${hint?`<small>${hint}</small>`:''}<i aria-hidden="true"></i></button>`).join('')}</div>`).join('');
+        ${hint?travelSymbol(key):''}${label}${hint?`<small>${hint}</small>`:''}<i aria-hidden="true"></i></button>`).join('')}</div>`).join('');
     return `<div class="layer-menu" id="${id}" role="group" aria-label="지도 표시" hidden>
       <div class="layer-head"><b>지도 표시</b><button type="button" data-layer-reset>기본값</button>
       <button type="button" data-layer-close aria-label="지도 표시 닫기">${wicon('cross')}</button></div>
@@ -102,6 +141,7 @@
     syncMapLayers();
   }
   function installAtlasControls(){
+    bindMapHints();
     const shuffle='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-3.5M14 9c1.5-2 2.5-3 5-3h2m-3-3 3 3-3 3"/></svg>';
     const top=$('.map-top');
     top.insertAdjacentHTML('beforeend',`

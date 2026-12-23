@@ -2151,8 +2151,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 </style>
 <style id="tour-detail">
-/* Geographic chapter: a coastal chart, with one small pennant for a town,
-   one note for a stop, a pair for neighbouring stops and the owner's seal. */
+/* Geographic chapter. Keep the same symbols at both map scales. */
 #map.leaflet-container {
   --map-label-ink: #112f44;
   --map-label-halo: 0 1px 1px #fffde8, 0 -1px 1px #fffde8, 1px 0 1px #fffde8,
@@ -2198,7 +2197,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   overflow:visible;
   cursor:pointer;
 }
-#map .tour-pin.tour-gate { --cx:10px; --pin:#164764; }
+#map .tour-pin.tour-gate { --cy:21px; --up:19px; --down:19px; --side:19px; --offset:0px }
+#map .tour-pin.tour-gate[data-layer=districts]{--up:10px;--down:10px;--side:10px}
+#map .tour-pin.tour-gate .tour-glyph{display:grid;place-items:center;transform:none;filter:none}
+#map .tour-pin.tour-gate:is(:hover,:focus-visible) .tour-glyph{transform:scale(1.2)}
 #map .tour-pin.tour-nearby { --pin:#15314b; }
 #map .tour-pin.tour-wish { --pin:#c7573c; --note:#fff2bd; }
 #map .tour-pin.tour-current { --pin:#ac4732; --note:#fff2bd; }
@@ -2250,7 +2252,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   opacity:0;
   transition:opacity .14s,visibility .14s;
 }
-#map .tour-pin.tour-gate .tour-stop-name { font-size:1rem; }
+#map .tour-pin.tour-gate .tour-stop-name { font-size:1rem; text-decoration:underline 1px #27332f66; text-underline-offset:4px }
+#map .tour-pin.tour-place-hint:not(.tour-wish,.tour-sealed){--cy:21px;--up:22px;--down:22px;--offset:0px}
+#map .tour-pin .travel-symbol{width:42px;height:42px}
+#map .tour-pin.tour-place-hint .tour-stop-name,#journey #tourPlaces .place-hint{
+  max-width:min(210px,60vw);white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  padding:6px 10px;border-radius:2px;border:1px solid #fff4db57;color:#fffdf2;
+  background:linear-gradient(115deg,#302d2cef,#151617e8);box-shadow:0 3px 9px #19232032;
+  text-shadow:none;font:500 13px/1.42 var(--font);letter-spacing:0;text-align:center
+}
+#map .tour-pin.tour-place-hint .tour-stop-count{color:#ffdf90;font-size:12px}
+#map .tour-pin.show-hint{z-index:1800!important}
+#map .tour-pin.show-hint .tour-stop-count{display:block}
 #map .tour-name-bottom .tour-stop-name {
   top:calc(var(--cy) + var(--down)); transform:translate(-50%,0);
 }
@@ -2266,7 +2279,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   text-align:left;
 }
 #map.labels-visible .tour-pin.tour-labeled .tour-stop-name,
-#map .tour-pin:is(:hover,:focus-visible) .tour-stop-name { opacity:1; visibility:visible; }
+#map .tour-pin:is(:focus-visible,.show-hint) .tour-stop-name,
+#map .tour-pin:not(.tour-place-hint):hover .tour-stop-name { opacity:1; visibility:visible; }
+@media(hover:hover){
+  #map .tour-pin.tour-place-hint:hover .tour-stop-name{opacity:1;visibility:visible}
+}
+#map .tour-pin.tour-place-hint.hint-dismissed .tour-stop-name{visibility:hidden;opacity:0}
 #map .tour-stop-count { display:none; color:#163344; font-size:.82rem; font-weight:550; }
 #map .tour-pin:is(:hover,:focus-visible) .tour-stop-count { display:block; }
 #map .tour-pin .tour-visit-seal {
@@ -2314,7 +2332,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 #mapView .map-top{inset:var(--chart-gap) var(--chart-gap) auto;display:block}
 #mapView :is(.atlas-glass,.map-title-pill),#mapView #map .leaflet-control-zoom,
 #mapView .map-top #fitKorea {
-  padding:4px;border-radius:1px!important;border:1px solid #ffffffc9!important;
+  padding:4px;border-radius:1px!important;border:1px solid #ffffffa8!important;
   background:var(--chart-glass)!important;color:var(--chart-ink);box-shadow:var(--chart-shadow)!important;
   -webkit-backdrop-filter:var(--chart-glow);backdrop-filter:var(--chart-glow);
 }
@@ -2362,7 +2380,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 #sidebar #regionExplorer .region-explorer-actions button{border-radius:1px!important;padding:0 16px;min-height:40px}
 #sidebar #regionExplorer .primary{background:#ffecbded}
 #sidebar .sidebar-filters{background:#f5f4ed}
-#sidebar .sidebar-filters :is(input,select){border-radius:1px!important;background-color:#ffffffba;border-color:#193c5024}
+#sidebar .sidebar-filters :is(input,select){border-radius:7px!important;background-color:#ffffffba;border-color:#193c5024}
 #sidebar .status-tabs{border-radius:1px;background:#14344a0c;padding:3px;gap:1px}
 #sidebar .status-tabs .status-tab{border:0;border-radius:1px!important;min-height:34px;color:#53636b;background:none}
 #sidebar .status-tabs .status-tab.active{color:#163c4c;background:#fffef9;box-shadow:0 1px 5px #102c4017}
@@ -2974,21 +2992,26 @@ body.on-tour .app-header,body.on-tour #appMain{visibility:hidden;opacity:0;point
 #tourBoard.projecting #tourLine{visibility:hidden}
 #tourBoard.charted .uqSea:not(.here)::before,
 #journey #tourBoard.charted .tour-stop[data-stop="kidi-479401001"]:not(.here,.stamped) .beacon{
-  content:'';display:block;width:9px;height:9px;border:1.5px solid #fff8da;
-  background:#ffce69;box-shadow:0 0 0 3px #11365480,0 1px 6px #123948;transform:rotate(45deg)
+  content:'';display:block;width:6px;height:6px;border:1px solid #fff8da;border-radius:50%;
+  background:#acdbcf;box-shadow:0 0 0 1px #11365480;transform:none
 }
+#tourStops [data-stop="kidi-479401001"] .beacon b,#tourStops [data-stop="kidi-479401001"] .beacon::before{display:none}
 #tourPlaces{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #journey #tourPlaces .chart-place{
-  --dot:#856846;position:absolute;pointer-events:auto;white-space:nowrap;line-height:1.2;
+  position:absolute;pointer-events:auto;white-space:nowrap;line-height:1.2;
   height:32px;padding:0 7px;gap:5px;translate:-10px -50%;letter-spacing:-.025em;
   color:#253633;text-shadow:0 1px 1px #fff8;
   transition:opacity .16s ease-out,color .15s ease-out
 }
-#journey #tourPlaces .chart-place::before{
-  content:'';flex:none;width:6px;height:6px;background:var(--dot);
-  border:1px solid #fff9;box-shadow:0 0 0 1px #24303225;transform:rotate(45deg)
+/* A quiet hierarchy of dots beneath the provincial diamonds. */
+#journey #tourPlaces .chart-place::before,#map .district-dot{
+  content:'';display:block;box-sizing:border-box;flex:none;width:6px;height:6px;
+  border-radius:50%;background:#356359;border:1px solid #fffeee;box-shadow:0 0 0 .6px #273a343d
 }
-#journey #tourPlaces .chart-place::after{
+#journey #tourPlaces .chart-city::before,#map .district-dot.city{width:7px;height:7px;background:#a37434}
+#journey #tourPlaces [data-ward=yes]::before,#map .district-dot.ward{width:4px;height:4px;background:#2c564c;border:0;box-shadow:0 0 0 1px #fffde6c7}
+#journey #tourPlaces .chart-isle::before{background:#b3e8dd}
+#journey #tourPlaces :is(.chart-food,.chart-saved)::after{
   content:'';position:absolute;inset:4px 0;border-radius:1px;
   background:linear-gradient(130deg,#fffffcc9,#f6fbf29d);
   border:1px solid #ffffff91;z-index:-1;
@@ -2998,25 +3021,29 @@ body.on-tour .app-header,body.on-tour #appMain{visibility:hidden;opacity:0;point
 #journey #tourPlaces [data-side=north]{translate:-50% -40px}
 #journey #tourPlaces [data-side=south]{translate:-50% 8px}
 #journey #tourPlaces [data-side=north]::before,#journey #tourPlaces [data-side=south]::before{
-  position:absolute;left:calc(50% - 4px);top:calc(100% + 4px)
+  position:absolute;left:50%;translate:-50% 0;top:calc(100% + 4px)
 }
 #journey #tourPlaces [data-side=south]::before{top:-12px}
-#journey #tourPlaces .chart-city{--dot:#9d3038;color:#272425}
-#journey #tourPlaces .chart-city::after{inset:2px 0;background:linear-gradient(140deg,#fffef8db,#faf7eaa8)}
-#journey #tourPlaces .chart-isle{--dot:#327d94}
-#journey #tourPlaces .chart-district{--dot:#477363}
-#journey #tourPlaces :is(.chart-food,.has-seal,.has-wish)::before,
-#journey #tourPlaces .chart-mark::after{content:none}
+#journey #tourPlaces :is(.chart-city,.chart-district,.chart-isle){
+  text-shadow:0 0 3px #fffff5,0 1px 2px #fffde3,0 -1px 2px #fffff3,1px 0 1px #fffdeb,-1px 0 1px #fffdeb;
+  text-decoration:underline 1px #27332f66;text-underline-offset:4px
+}
+#journey #tourPlaces .chart-city{color:#232a27}
+#journey #tourPlaces .chart-isle{
+  color:#fffbea;text-shadow:0 1px 3px #072938,0 0 4px #041d25,0 -1px 1px #12374e;
+  text-decoration-color:#fff5cf99
+}
+#journey #tourPlaces :is(.chart-food,.chart-sight,.has-seal,.has-wish)::before{content:none}
 #journey #tourPlaces .chart-place svg{height:15px;width:15px;color:var(--ui-wine)}
 #journey #tourPlaces .has-wish svg{fill:#e4af4a;color:#78572b}
 #journey #tourPlaces .has-seal:not(.chart-mark)::after{inset:0}
-#journey #tourPlaces .chart-mark{padding:0;width:36px;height:36px;translate:-50% -50%}
+#journey #tourPlaces :is(.chart-mark,.chart-sight){padding:0;width:36px;height:36px;translate:-50% -50%}
 #journey #tourPlaces [data-side=centre]{translate:-50% -50%}
 .chart-leader{
   pointer-events:none;position:absolute;top:50%;left:50%;height:1px;width:var(--reach);
   background:#fffdf5;box-shadow:0 1px 1px #13272282;transform-origin:left
 }
-.chart-leader::after{content:'';position:absolute;right:-2px;top:-2px;height:5px;width:5px;background:#b32036;border:1px solid white}
+.chart-leader::after{content:'';position:absolute;right:-2px;top:-2px;height:5px;width:5px;background:#f4b843;border:1px solid white;border-radius:50%}
 [data-leader=""] .chart-leader{display:none}
 [data-leader=left] .chart-leader{left:0;transform:rotate(180deg)}
 [data-leader=right] .chart-leader{left:100%}
@@ -3030,7 +3057,19 @@ body.on-tour .app-header,body.on-tour #appMain{visibility:hidden;opacity:0;point
 #journey #tourPlaces .chart-mark .chart-seal{height:35px;width:35px}
 #journey #tourPlaces .chart-seal img{height:80%;width:80%;min-width:0;min-height:0;grid-area:1/1}
 #journey #tourPlaces .chart-seal :is(.stamp-caption,.stamp-date){display:none}
-#journey #tourPlaces .chart-place:is(:hover,:focus-visible){color:#8b1427;text-shadow:none}
+#journey #tourPlaces .chart-place:is(:hover,:focus-visible){color:#8b1427;text-decoration-color:currentColor}
+#journey #tourPlaces .chart-isle:is(:hover,:focus-visible){color:#ffdc76}
+#journey #tourPlaces .chart-sight .travel-symbol{width:30px;height:30px;pointer-events:none;filter:drop-shadow(0 2px 2px #20180855)}
+#journey #tourPlaces .chart-sight:is(:hover,:focus-visible,.show-hint){z-index:5}
+#journey #tourPlaces .place-hint{
+  position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(calc(-50% + var(--hint-x,0px)));
+  width:max-content;visibility:hidden;opacity:0;pointer-events:none
+}
+#journey #tourPlaces [data-below=yes] .place-hint{top:calc(100% + 2px);bottom:auto}
+#journey #tourPlaces .chart-sight:not(.hint-dismissed):is(:focus-visible,.show-hint) .place-hint{visibility:visible;opacity:1}
+@media(hover:hover){
+  #journey #tourPlaces .chart-sight:not(.hint-dismissed):hover .place-hint{visibility:visible;opacity:1}
+}
 #journey #tourPlaces .chart-place:is(:hover,:focus-visible)::after{background:#fffaf5;border-color:#b12a3c8a}
 #journey #tourPlaces .chart-place:is(:hover,:focus-visible) .chart-seal{transform:scale(1.1)}
 #journey #tourBoard.local-pins .region-summary .seal-mini{display:none}
@@ -3061,14 +3100,22 @@ body.on-tour .app-header,body.on-tour #appMain{visibility:hidden;opacity:0;point
 #tourStops .tour-stop{position:absolute;display:grid;place-items:center;width:clamp(37px,3.3vw,62px);height:clamp(37px,3.3vw,62px);translate:-50% -50%;overflow:visible}
 #tourStops .tour-stop:hover,#tourStops .tour-stop:focus-visible{z-index:6}
 #tourStops .tour-stop.here{z-index:2}
-.tour-stop .beacon{display:block;width:13px;height:13px;position:relative;transform:rotate(45deg);background:linear-gradient(135deg,#fffdd4 5%,#ffdb60 48%,#dc8c15);border:1.5px solid #fffeed;box-shadow:0 0 0 1px #774b10,0 0 0 3px #27272e80,0 0 14px 3px #fff2a0aa;transition:scale .2s;pointer-events:none}
-.tour-stop .beacon b{position:absolute;inset:3px;background:#fffee5}
+.tour-stop .beacon,#map .province-diamond,#tourStops [data-stop^=region-].here .stop-label::before{display:block;width:13px;height:13px;position:relative;transform:rotate(45deg);background:linear-gradient(135deg,#fffdd4 5%,#ffdb60 48%,#dc8c15);border:1.5px solid #fffeed;box-shadow:0 0 0 1px #774b10,0 0 0 3px #52310970,0 0 5px 3px #ffdb799c,0 0 15px 4px #ffd06273;transition:scale .2s;pointer-events:none}
+.tour-stop .beacon b,#map .province-diamond b{position:absolute;inset:3px;background:#fffee5}
 .tour-stop .beacon:before{content:"";position:absolute;inset:-4px;border:1px solid #fff6c0;animation:beaconPulse 3.6s ease-out infinite var(--d)}
 @keyframes beaconPulse{0%,60%{opacity:0;transform:scale(1)}68%{opacity:.93}100%{opacity:0;transform:scale(1.7)}}
 .tour-stop:hover .beacon,.tour-stop:focus-visible .beacon{scale:1.45}
 
 
 .tour-stop.stamped .beacon,.tour-stop:not(.stamped) .seal-mini,.tour-stop.here .beacon,.tour-stop.here .seal-mini{display:none}
+#tourStops [data-stop^=region-].here .stop-label::before{
+  content:'';width:.44em;height:.44em;position:absolute;right:calc(100% + .55em);top:calc(50% - .22em)
+}
+#tourStops [data-stop^=region-].stamped:not(.here) .beacon{display:block}
+#journey #tourStops [data-stop^=region-].stamped:not(.here) .seal-mini{
+  position:absolute;left:calc(50% + 7px);bottom:calc(50% + 7px);width:23px;height:23px;pointer-events:none
+}
+#journey #tourStops [data-stop^=region-].stamped:not(.here) .seal-mini img{width:17px;height:17px}
 .tour-stop .seal-mini{background:#fffbea;border:1px solid #ffe59d;outline:1px solid #443c32;box-shadow:0 2px 5px #071d3cb0;display:grid;place-items:center;width:29px;height:33px;transform:rotate(-7deg);color:var(--tour-ink);font-size:10px;line-height:1.1}
 .seal-mini img{width:25px;height:25px;object-fit:contain;mix-blend-mode:multiply}
 .tour-stop .stop-label{position:absolute;left:50%;bottom:86%;translate:-50% 5px;color:white;font-size:clamp(15px,1.25vw,22px);font-weight:730;white-space:nowrap;letter-spacing:.055em;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .18s,translate .18s,visibility .18s;text-shadow:0 1px 2px #15272b,0 -1px 2px #112a37,1px 0 2px #112a37,-1px 0 2px #112a37,0 0 9px #092632,0 1px 13px #062234}
@@ -4427,9 +4474,9 @@ button, .app-header .nav-button, .uq-stage-overlay button,
 }
 #appDialog .secondary {border-radius:1px!important;border-color:var(--ui-line)}
 #appDialog .secondary:hover {background:#f3eeea}
-#appDialog:has(:is(#visitForm,#foodBook)) {border-radius:1px!important}
+#appDialog:has(:is(#visitForm,#foodBook)) {border-radius:16px!important}
 #visitForm .field label,#visitForm .field :is(input:not([type=radio]),select,textarea) {color:var(--ui-ink)}
-#visitForm .field :is(input:not([type=radio]),select,textarea) {border-color:var(--ui-line);border-radius:1px!important}
+#visitForm .field :is(input:not([type=radio]),select,textarea) {border-color:var(--ui-line);border-radius:7px!important}
 #visitForm .ticket-caption button,#visitForm summary {color:var(--ui-wine)}
 #visitForm .travel-stamps:is(div)>:is(button,label) {border-radius:1px!important;background:#faf8f5;border-color:var(--ui-line)}
 #appDialog .stamp-type-option:has(input:checked),
@@ -4458,7 +4505,7 @@ button, .app-header .nav-button, .uq-stage-overlay button,
 #foodBook .dine-head .dn-light {color:white;border-color:var(--ui-rim);border-radius:1px!important}
 #foodBook .dn-main {background:linear-gradient(132deg,#fffdfaf7,#f6f4f2ea)}
 #foodBook .dn-naver-bar>svg,#foodBook #dnNaverQuery::placeholder,#foodBook #dnNaverStatus {color:var(--ui-dim)}
-#foodBook :is(input,textarea,select):not([type=checkbox]) {color:var(--ui-ink);border-radius:1px!important}
+#foodBook :is(input,textarea,select):not([type=checkbox]) {color:var(--ui-ink);border-radius:7px!important}
 #foodBook :focus-visible {outline-color:var(--ui-red)}
 #foodBook .dn-naver-bar:focus-within {border-color:var(--ui-red);box-shadow:0 0 0 3px #bc182d14}
 #foodBook .dn-btn,#foodBook .fl-tab,#foodBook .dn-naver-bar .dn-dark {border-radius:1px!important}
@@ -4490,8 +4537,9 @@ button, .app-header .nav-button, .uq-stage-overlay button,
 .uq-stage-overlay .uq-stage-primary:hover,.uq-stage-overlay .uq-stage-reward .uq-stage-primary:hover {background:var(--ui-wine)}
 
 /* Straight-edged controls with a thin highlight; seals keep their circular paper. */
-#journey .tour-zoom,#journey .tour-zoom button[data-tour]::after,
-#foodBook :is(.dn-naver-bar,.dn-save-match,.dn-selection,.dn-match,.dn-choices button),
+#foodBook :is(.dn-naver-bar,.dn-selection){border-radius:7px!important}
+#journey .tour-zoom,#journey .tour-zoom button,#journey .tour-zoom button[data-tour]::after,
+#foodBook :is(.dn-save-match,.dn-match,.dn-choices button),
 #foodBook #dnChoices button,#foodBook .dn-naver-results>[data-pick=manual],
 #uqBook nav button,#uqBook .ub-foot button,#uqMusicDock button {border-radius:1px!important}
 #journey .tour-actions button,#journey .tour-finder button,#journey #uqEast {
@@ -4504,7 +4552,7 @@ button, .app-header .nav-button, .uq-stage-overlay button,
   background:linear-gradient(120deg,#fffcf7f5,#f8f6f1e8);color:var(--ui-ink);
   -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);text-shadow:none;
   border:1px solid #ffffffa6;box-shadow:0 15px 42px #08070738,0 1px 3px #18161726;
-  width:min(255px,100vw - 85px);font:14px/1.4 var(--font);
+  border-radius:2px;overflow:hidden;width:min(260px,100vw - 85px);font:14px/1.4 var(--font);
 }
 #journey #worldOptions {right:calc(var(--inset) + 60px);top:50%;transform:translateY(-50%);max-height:min(590px,88dvh)}
 #mapView #atlasOptions {top:55px;right:0;max-height:min(630px,calc(100dvh - 245px))}
@@ -4524,8 +4572,9 @@ button, .app-header .nav-button, .uq-stage-overlay button,
   display:flex;align-items:center;justify-content:flex-start;gap:6px;
   width:100%;min-height:40px;padding:3px 5px;letter-spacing:-.02em;
   font:400 14px/1.3 var(--font);background:transparent;color:inherit;cursor:pointer;border:0;
-  border-radius:0;box-shadow:none;
+  border-radius:1px!important;box-shadow:none;
 }
+:is(#journey,#mapView) .layer-menu .layer-section button .travel-symbol{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 1px #39212042)}
 :is(#journey,#mapView) .layer-menu small{font:400 11px/1.4 var(--font);color:#696363;white-space:nowrap}
 :is(#journey,#mapView) .layer-head button{width:auto;min-height:33px;color:#eeeae8;font-size:12px}
 :is(#journey,#mapView) .layer-head button svg{width:18px;height:18px}
@@ -4533,12 +4582,12 @@ button, .app-header .nav-button, .uq-stage-overlay button,
 :is(#journey,#mapView) .layer-menu .layer-section button:hover{background:#a23a4010;color:#801329}
 :is(#journey,#mapView) .layer-head button:hover{background:#ffffff17;color:white}
 .layer-menu button i{
-  position:relative;width:29px;height:16px;margin-left:auto;background:#949391;flex:none;
+  position:relative;width:32px;height:18px;border-radius:20px;margin-left:auto;background:#969593;flex:none;
   box-shadow:inset 0 1px 2px #13080a20;
 }
-.layer-menu button i::before{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;background:#fff;box-shadow:0 1px 2px #30151736}
+.layer-menu button i::before{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #30151736}
 .layer-menu button[aria-pressed=true] i{background:var(--ui-key)}
-.layer-menu button[aria-pressed=true] i::before{transform:translateX(13px)}
+.layer-menu button[aria-pressed=true] i::before{transform:translateX(14px)}
 @media(prefers-reduced-motion:no-preference){.layer-menu button i::before{transition:transform .16s}}
 @media(max-aspect-ratio:87/100){#journey #worldOptions{right:calc(10px + 49px)}}
 @media(max-width:365px){
@@ -5611,8 +5660,8 @@ window.COAST_DATA={"type":"FeatureCollection","features":[{"type":"Feature","pro
       const limit=small?8:13;
       const label=kind==='mark'?'':p.name.length>limit+1?p.name.slice(0,limit)+'…':p.name;
       const size=(kind==='city'?14:13)-(small?1:0);
-      const anchored=seen||wish||kind==='food';
-      const boxW=kind==='mark'?36:Math.ceil(label.length*size+(seen?48:anchored?36:27)),halfH=seen?18:15,tip=13;
+      const anchored=seen||wish||kind==='food'||kind==='sight';
+      const boxW=kind==='mark'||kind==='sight'?36:Math.ceil(label.length*size+(seen?48:anchored?36:27)),halfH=seen||kind==='sight'?18:15,tip=13;
       const options=anchored?[[x-boxW/2,y-halfH,x+boxW/2,y+halfH]]:[
         [x-tip,y-halfH,x-tip+boxW,y+halfH],
         [x+tip-boxW,y-halfH,x+tip,y+halfH],
@@ -5621,7 +5670,7 @@ window.COAST_DATA={"type":"FeatureCollection","features":[{"type":"Feature","pro
       ];
       // Use a short leader to keep records near the player selectable. The tip,
       // not the displaced button centre, marks the original location.
-      if(anchored)for(const gap of [10,26,44,62]){
+      if(anchored&&!suggestion)for(const gap of [10,26,44,62]){
         options.push([x+gap,y-halfH,x+gap+boxW,y+halfH],
           [x-gap-boxW,y-halfH,x-gap,y+halfH],
           [x-boxW/2,y+gap,x+boxW/2,y+gap+halfH*2],
@@ -5656,13 +5705,23 @@ window.COAST_DATA={"type":"FeatureCollection","features":[{"type":"Feature","pro
       const visit=seen&&lastVisit(id);
       if(b._pin!==p||b._visit!==visit||b._kind!==kind||b._wish!==wish||b._size!==size){
         b._pin=p;b._visit=visit;b._kind=kind;b._wish=wish;b._size=size;
-        b.className='chart-place chart-'+kind+(seen?' has-seal':'')+(wish?' has-wish':'');
+        b.className='chart-place chart-'+kind+(kind==='sight'?' tour-place-hint':'')+(seen?' has-seal':'')+(wish?' has-wish':'');
+        b.dataset.ward=p.isAdministrative&&p.name.endsWith('구')?'yes':'no';
         b.style.fontSize=size+'px';
-        b.textContent=label;
-        const icon=seen?stamp(visit,'chart-seal'):wish?wicon('star'):kind==='food'?wicon('food'):'';
+        b.textContent=kind==='sight'?'':label;
+        const icon=seen?stamp(visit,'chart-seal'):wish?wicon('star'):kind==='sight'?travelSymbol(placeLayer(p)):kind==='food'?wicon('food'):'';
         if(icon)b.insertAdjacentHTML('afterbegin',icon+'<i aria-hidden="true" class="chart-leader"></i>');
+        if(kind==='sight'){
+          b.dataset.symbol=placeLayer(p);
+          b.insertAdjacentHTML('beforeend','<span class="place-hint" aria-hidden="true">'+h(p.name)+'</span>');
+        }
         const name=tourVenue(p)?(p.city||p.region)+' 공연':p.name;
         b.setAttribute('aria-label',p.region+' '+name+(seen?' 방문 도장':'')+(p.isAdministrative?' 지역 탐험':' 상세 보기'));
+      }
+      if(kind==='sight'){
+        const safe=Math.min(117,frameW*.31+10);
+        const nudge=Math.max(safe-x,Math.min(0,frameW-safe-x));
+        b.style.setProperty('--hint-x',nudge+'px');b.dataset.below=y<104?'yes':'no';
       }
       if(anchored){
         b.dataset.side='centre';
@@ -8534,10 +8593,49 @@ function safe3wayMerge(base,local,latest) {
     const seen=mapLayers.stamps&&visited(p.id),wish=mapLayers.wishes&&record(p.id).wishlist;
     return {layer,base,seen,wish};
   }
+  // Place symbols work at either map scale without covering the surrounding names.
+  function travelSymbol(layer){
+    const icons={
+      outings:'<path d="M9 32V5" stroke="#342522" stroke-width="4"/><path d="M9 32V5" stroke="#ffe5a6" stroke-width="2"/><path d="M10 6Q16 2 23 6Q28 8 34 5L30 12L34 19Q28 22 21 19Q16 17 10 20Z" fill="#9f1f34" stroke="#fff3d6" stroke-width="1.7"/><path d="m20 8 1.6 3.2 3.5.5-2.5 2.4.6 3.4-3.2-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5Z" fill="#ffe6a8"/><circle cx="9" cy="5" r="2.1" fill="#ffe19a"/>',
+      sights:'<path d="M7 9h5l2.4-4h9L26 9h5a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3Z" fill="#2c2b2a" stroke="#fff1d0" stroke-width="2"/><circle cx="19" cy="19" r="6.1" fill="#4d5252" stroke="#ffdc8c" stroke-width="2.3"/><circle cx="17" cy="17" r="1.7" fill="white"/><path stroke="#fff" stroke-width="2" d="M27 13h3"/>'
+    };
+    return icons[layer]?'<svg class="travel-symbol" viewBox="0 0 38 38" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[layer]+'</svg>':'';
+  }
+  // Touch has no hover. Intercept just the first tap on a symbol, leaving
+  // pointer movement, drag, subsequent activation and keyboard clicks intact.
+  function bindMapHints(){
+    let pressed=null,shown=null;
+    function clear(){
+      shown?.classList.remove('show-hint');shown=null;
+    }
+    const enable=e=>e.target.closest('.tour-place-hint')?.classList.remove('hint-dismissed');
+    document.addEventListener('pointerover',enable,true);
+    document.addEventListener('focusin',enable,true);
+    document.addEventListener('pointerdown',e=>{
+      enable(e);
+      pressed=e.pointerType==='touch'?e.target.closest('.tour-place-hint'):null;
+      if(shown!==pressed)clear();
+    },true);
+    document.addEventListener('pointercancel',()=>{pressed=null;},true);
+    document.addEventListener('click',e=>{
+      const target=pressed;pressed=null;
+      if(!target||pickLocation||!e.detail||target!==e.target.closest('.tour-place-hint'))return;
+      if(target===shown){clear();return;}
+      e.preventDefault();e.stopPropagation();
+      shown=target;shown.classList.add('show-hint');
+    },true);
+    document.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      const pin=shown||document.querySelector('.tour-place-hint:is(:focus-visible,:hover):not(.hint-dismissed)');
+      if(!pin)return;
+      e.preventDefault();e.stopPropagation();
+      pin.classList.add('hint-dismissed');clear();
+    },true);
+  }
   function layerMenu(id,atlas=false){
     const rows=layerGroups.map(([title,options])=>`<div class="layer-section" role="group" aria-label="${title}">
       <div class="layer-title"><strong>${title}</strong>${options===layerGroups[0][1]?'<button type="button" data-layer-geography></button>':''}</div>${options.map(([key,label,,hint])=>`<button type="button" data-layer="${key}" aria-pressed="${mapLayers[key]}">
-        ${label}${hint?`<small>${hint}</small>`:''}<i aria-hidden="true"></i></button>`).join('')}</div>`).join('');
+        ${hint?travelSymbol(key):''}${label}${hint?`<small>${hint}</small>`:''}<i aria-hidden="true"></i></button>`).join('')}</div>`).join('');
     return `<div class="layer-menu" id="${id}" role="group" aria-label="지도 표시" hidden>
       <div class="layer-head"><b>지도 표시</b><button type="button" data-layer-reset>기본값</button>
       <button type="button" data-layer-close aria-label="지도 표시 닫기">${wicon('cross')}</button></div>
@@ -8593,6 +8691,7 @@ function safe3wayMerge(base,local,latest) {
     syncMapLayers();
   }
   function installAtlasControls(){
+    bindMapHints();
     const shuffle='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-3.5M14 9c1.5-2 2.5-3 5-3h2m-3-3 3 3-3 3"/></svg>';
     const top=$('.map-top');
     top.insertAdjacentHTML('beforeend',`
@@ -8673,7 +8772,7 @@ function safe3wayMerge(base,local,latest) {
       const gate=place.kind==='region'||place.isAdministrative;
       const special=hero.has(place.name)&&place.kind!=='uninhabited';
       const sight=isDestination(place);
-      // Region flags remain navigation targets even when their names are off.
+      // Region diamonds remain navigation targets even when their names are off.
       if(!base&&!seen&&!wish&&layer!=='regions')continue;
       if(!sight&&!explicit&&!seen&&!wish&&!chosen&&place.kind!=='custom'){
         if(overview){
@@ -8716,6 +8815,15 @@ function safe3wayMerge(base,local,latest) {
   }
 
   function detailGlyph(lead,many){
+    if(!lead.seen&&!lead.wish){
+      if(lead.place.kind==='region')return '<i class="province-diamond" aria-hidden="true"><b></b></i>';
+      if(lead.place.isAdministrative){
+        const tier=lead.place.name.endsWith('구')?'ward':lead.place.name.endsWith('시')?'city':'';
+        return '<i class="district-dot '+tier+'" aria-hidden="true"></i>';
+      }
+      const symbol=travelSymbol(placeLayer(lead.place));
+      if(symbol)return symbol;
+    }
     const note=many?'<path d="M16.5 22.7V12L30 9v12.2c0 4.3-8.5 5.6-8.5 1.1 0-2.1 3.4-4 6.2-3.3v-6.2l-9 2.1v9.6c0 4.5-8.5 5.6-8.5 1 0-2.1 3.2-3.7 6.3-2.8Z"/>':'<path d="M21 22V10c3.5 1.6 8 2.4 7.7 7.8-1.9-1.4-3.6-2-5.1-2.2v8.1c-.6 5.7-11 6.2-10.3 1 .5-2.9 4.2-4.1 7.7-2.7Z"/>';
     const star='<path d="m21 9 3 6.5 7.1 1-5.2 5 1.3 7-6.2-3.4-6.2 3.4 1.3-7-5.2-5 7.1-1Z"/>';
     const fork='<path stroke="currentColor" style="stroke:var(--note)" d="M14 11v5a3 3 0 0 0 6 0v-5M17 11v14M27 25V11c-2 0-4 4-4 8h4" fill="none" stroke-width="1.7"/>';
@@ -8734,11 +8842,25 @@ function safe3wayMerge(base,local,latest) {
     const used=groups.map(({lead})=>[lead.x-19,lead.y-(lead.seen?25:33),lead.x+19,lead.y+(lead.seen?25:4)]);
     for(const group of groups){
       const {lead,marks}=group,{x,y,seen}=lead;
-      const names=lead.named?[...new Set(marks.filter(m=>m.named).map(m=>m.place.administrativeName||m.place.name))]:[];
+      const layer=placeLayer(lead.place);
+      const hint=lead.named&&(layer==='sights'||layer==='outings');
+      group.hint=hint;
+      // A cluster's caption names only places represented by its symbol.
+      const names=layer==='regions'?[lead.place.name]:lead.named?[...new Set(
+        marks.filter(m=>m.named&&placeLayer(m.place)===layer)
+          .map(m=>m.place.administrativeName||m.place.name)
+      )]:[];
       if(!names.length){group.name='';group.side='top';continue;}
       group.name=names.length===1?names[0]:names.length===2?names.join(' · '):names[0]+' 일대';
       const w=Math.min(222,Math.ceil(group.name.length*15)+9);
-      const above=seen?30:36,below=seen?29:8,side=seen?31:20,cy=y-(seen?0:15);
+      if(hint||!lead.named){
+        group.side=y<110?'bottom':'top';
+        const safe=Math.min(117,width*.31+10);
+        group.nudge=Math.max(safe-x,Math.min(0,width-safe-x));
+        continue;
+      }
+      const inset=lead.gate&&!lead.wish?(lead.place.kind==='region'?19:10):0;
+      const above=seen?30:inset||36,below=seen?29:inset||8,side=seen?31:inset||20,cy=y-(seen||inset?0:15);
       const opts=[
         ['top',x-w/2,y-above-23],['bottom',x-w/2,y+below],
         ['right',x+side,cy-12],['left',x-side-w,cy-12]
@@ -8803,19 +8925,20 @@ function safe3wayMerge(base,local,latest) {
     arrangeDetailNames(groups,width,height);
     for(const group of groups){
       const {lead,marks}=group,{place:i,gate,seen,wish,chosen}=lead,many=marks.length>1;
-      const flag=gate&&!seen&&(!many||marks.every(mark=>mark.gate));
-      const style='tour-pin'+(seen?' tour-sealed':flag?' tour-gate':' tour-stop')+
+      const areaPin=gate&&!seen&&!wish;
+      const style='tour-pin'+(seen?' tour-sealed':areaPin?' tour-gate':' tour-stop')+
         (many?' tour-nearby':'')+(wish?' tour-wish':'')+(chosen?' tour-current':'')+
-        (group.show?' tour-labeled':'')+' tour-name-'+group.side;
+        (group.hint?' tour-place-hint':group.show?' tour-labeled':'')+' tour-name-'+group.side;
       const count=many?`<span class="tour-stop-count">${marks.length}곳 함께 보기</span>`:'';
       const name=group.name?`<span class="tour-stop-name" style="--name-shift:${group.nudge}px">${h(group.name)}${count}</span>`:'';
       const label=many?(group.name||i.region)+' · 가까운 장소 '+marks.length+'곳 보기':
         tourVenue(i)?placeLabel(i)+' 공연':i.name+' · '+placeLabel(i);
-      const icon=L.divIcon({className:style,html:`<span class="tour-glyph">${detailGlyph(lead,many&&!flag)}</span>`+name,
-        iconSize:seen?[48,48]:[42,42],iconAnchor:seen?[24,24]:flag?[10,38]:[21,38]});
+      const icon=L.divIcon({className:style,html:`<span class="tour-glyph">${detailGlyph(lead,many)}</span>`+name,
+        iconSize:seen?[48,48]:[42,42],iconAnchor:seen?[24,24]:areaPin||(group.hint&&!wish)?[21,21]:[21,38]});
       const marker=L.marker([i.lat,i.lon],{icon,keyboard:true,alt:label,zIndexOffset:seen?300:chosen?250:0,riseOnHover:true}).addTo(markers);
       const el=marker.getElement();
       if(el){
+        if(group.hint)el.dataset.symbol=placeLayer(i);
         el.dataset.layer=lead.seen?'stamps':lead.wish?'wishes':placeLayer(i);
         el.setAttribute('aria-label',label+(seen?' · '+stampSpec(lastVisit(i.id)).label+' 방문 도장':''));
         el.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();e.stopPropagation();el.click();}});
@@ -9187,7 +9310,7 @@ function safe3wayMerge(base,local,latest) {
       ['장소','다음 무대를 찾아볼까요?',[
         '오른쪽 <b>＋</b>나 마우스 휠, 두 손가락으로 지도를 확대하면 도시와 섬, 저장한 맛집과 방문 도장이 차례로 보여요.',
         '오른쪽의 겹친 지도 아이콘을 누르면 <b>지도 표시</b>가 열려요. 지역명, 맛집, 도장, 찜과 명소를 따로 고를 수 있어요.',
-        '상세 지도에도 같은 설정이 적용돼요. 여기서는 지형 음영과 거리 지도도 켤 수 있어요.'
+        '카메라는 <b>명소</b>, 깃발은 <b>가볼 만한 곳</b>이에요. 마우스를 올리거나 한 번 터치하면 이름이 보여요.'
       ],'시·군·구 이름을 누르면 <b>지역 탐험</b>이 열려요. 표시 설정은 이 브라우저에만 기억해요.'],
       ['기록','그날의 기억을 고쳐요',[
         '<b>여행 도감</b>에서 장소를 고르고 고칠 방문 기록의 <b>수정</b>을 눌러요.',

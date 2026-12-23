@@ -14,21 +14,26 @@ body.on-tour .app-header,body.on-tour #appMain{visibility:hidden;opacity:0;point
 #tourBoard.projecting #tourLine{visibility:hidden}
 #tourBoard.charted .uqSea:not(.here)::before,
 #journey #tourBoard.charted .tour-stop[data-stop="kidi-479401001"]:not(.here,.stamped) .beacon{
-  content:'';display:block;width:9px;height:9px;border:1.5px solid #fff8da;
-  background:#ffce69;box-shadow:0 0 0 3px #11365480,0 1px 6px #123948;transform:rotate(45deg)
+  content:'';display:block;width:6px;height:6px;border:1px solid #fff8da;border-radius:50%;
+  background:#acdbcf;box-shadow:0 0 0 1px #11365480;transform:none
 }
+#tourStops [data-stop="kidi-479401001"] .beacon b,#tourStops [data-stop="kidi-479401001"] .beacon::before{display:none}
 #tourPlaces{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #journey #tourPlaces .chart-place{
-  --dot:#856846;position:absolute;pointer-events:auto;white-space:nowrap;line-height:1.2;
+  position:absolute;pointer-events:auto;white-space:nowrap;line-height:1.2;
   height:32px;padding:0 7px;gap:5px;translate:-10px -50%;letter-spacing:-.025em;
   color:#253633;text-shadow:0 1px 1px #fff8;
   transition:opacity .16s ease-out,color .15s ease-out
 }
-#journey #tourPlaces .chart-place::before{
-  content:'';flex:none;width:6px;height:6px;background:var(--dot);
-  border:1px solid #fff9;box-shadow:0 0 0 1px #24303225;transform:rotate(45deg)
+/* A quiet hierarchy of dots beneath the provincial diamonds. */
+#journey #tourPlaces .chart-place::before,#map .district-dot{
+  content:'';display:block;box-sizing:border-box;flex:none;width:6px;height:6px;
+  border-radius:50%;background:#356359;border:1px solid #fffeee;box-shadow:0 0 0 .6px #273a343d
 }
-#journey #tourPlaces .chart-place::after{
+#journey #tourPlaces .chart-city::before,#map .district-dot.city{width:7px;height:7px;background:#a37434}
+#journey #tourPlaces [data-ward=yes]::before,#map .district-dot.ward{width:4px;height:4px;background:#2c564c;border:0;box-shadow:0 0 0 1px #fffde6c7}
+#journey #tourPlaces .chart-isle::before{background:#b3e8dd}
+#journey #tourPlaces :is(.chart-food,.chart-saved)::after{
   content:'';position:absolute;inset:4px 0;border-radius:1px;
   background:linear-gradient(130deg,#fffffcc9,#f6fbf29d);
   border:1px solid #ffffff91;z-index:-1;
@@ -38,25 +43,29 @@ body.on-tour .app-header,body.on-tour #appMain{visibility:hidden;opacity:0;point
 #journey #tourPlaces [data-side=north]{translate:-50% -40px}
 #journey #tourPlaces [data-side=south]{translate:-50% 8px}
 #journey #tourPlaces [data-side=north]::before,#journey #tourPlaces [data-side=south]::before{
-  position:absolute;left:calc(50% - 4px);top:calc(100% + 4px)
+  position:absolute;left:50%;translate:-50% 0;top:calc(100% + 4px)
 }
 #journey #tourPlaces [data-side=south]::before{top:-12px}
-#journey #tourPlaces .chart-city{--dot:#9d3038;color:#272425}
-#journey #tourPlaces .chart-city::after{inset:2px 0;background:linear-gradient(140deg,#fffef8db,#faf7eaa8)}
-#journey #tourPlaces .chart-isle{--dot:#327d94}
-#journey #tourPlaces .chart-district{--dot:#477363}
-#journey #tourPlaces :is(.chart-food,.has-seal,.has-wish)::before,
-#journey #tourPlaces .chart-mark::after{content:none}
+#journey #tourPlaces :is(.chart-city,.chart-district,.chart-isle){
+  text-shadow:0 0 3px #fffff5,0 1px 2px #fffde3,0 -1px 2px #fffff3,1px 0 1px #fffdeb,-1px 0 1px #fffdeb;
+  text-decoration:underline 1px #27332f66;text-underline-offset:4px
+}
+#journey #tourPlaces .chart-city{color:#232a27}
+#journey #tourPlaces .chart-isle{
+  color:#fffbea;text-shadow:0 1px 3px #072938,0 0 4px #041d25,0 -1px 1px #12374e;
+  text-decoration-color:#fff5cf99
+}
+#journey #tourPlaces :is(.chart-food,.chart-sight,.has-seal,.has-wish)::before{content:none}
 #journey #tourPlaces .chart-place svg{height:15px;width:15px;color:var(--ui-wine)}
 #journey #tourPlaces .has-wish svg{fill:#e4af4a;color:#78572b}
 #journey #tourPlaces .has-seal:not(.chart-mark)::after{inset:0}
-#journey #tourPlaces .chart-mark{padding:0;width:36px;height:36px;translate:-50% -50%}
+#journey #tourPlaces :is(.chart-mark,.chart-sight){padding:0;width:36px;height:36px;translate:-50% -50%}
 #journey #tourPlaces [data-side=centre]{translate:-50% -50%}
 .chart-leader{
   pointer-events:none;position:absolute;top:50%;left:50%;height:1px;width:var(--reach);
   background:#fffdf5;box-shadow:0 1px 1px #13272282;transform-origin:left
 }
-.chart-leader::after{content:'';position:absolute;right:-2px;top:-2px;height:5px;width:5px;background:#b32036;border:1px solid white}
+.chart-leader::after{content:'';position:absolute;right:-2px;top:-2px;height:5px;width:5px;background:#f4b843;border:1px solid white;border-radius:50%}
 [data-leader=""] .chart-leader{display:none}
 [data-leader=left] .chart-leader{left:0;transform:rotate(180deg)}
 [data-leader=right] .chart-leader{left:100%}
@@ -70,7 +79,19 @@ body.on-tour .app-header,body.on-tour #appMain{visibility:hidden;opacity:0;point
 #journey #tourPlaces .chart-mark .chart-seal{height:35px;width:35px}
 #journey #tourPlaces .chart-seal img{height:80%;width:80%;min-width:0;min-height:0;grid-area:1/1}
 #journey #tourPlaces .chart-seal :is(.stamp-caption,.stamp-date){display:none}
-#journey #tourPlaces .chart-place:is(:hover,:focus-visible){color:#8b1427;text-shadow:none}
+#journey #tourPlaces .chart-place:is(:hover,:focus-visible){color:#8b1427;text-decoration-color:currentColor}
+#journey #tourPlaces .chart-isle:is(:hover,:focus-visible){color:#ffdc76}
+#journey #tourPlaces .chart-sight .travel-symbol{width:30px;height:30px;pointer-events:none;filter:drop-shadow(0 2px 2px #20180855)}
+#journey #tourPlaces .chart-sight:is(:hover,:focus-visible,.show-hint){z-index:5}
+#journey #tourPlaces .place-hint{
+  position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(calc(-50% + var(--hint-x,0px)));
+  width:max-content;visibility:hidden;opacity:0;pointer-events:none
+}
+#journey #tourPlaces [data-below=yes] .place-hint{top:calc(100% + 2px);bottom:auto}
+#journey #tourPlaces .chart-sight:not(.hint-dismissed):is(:focus-visible,.show-hint) .place-hint{visibility:visible;opacity:1}
+@media(hover:hover){
+  #journey #tourPlaces .chart-sight:not(.hint-dismissed):hover .place-hint{visibility:visible;opacity:1}
+}
 #journey #tourPlaces .chart-place:is(:hover,:focus-visible)::after{background:#fffaf5;border-color:#b12a3c8a}
 #journey #tourPlaces .chart-place:is(:hover,:focus-visible) .chart-seal{transform:scale(1.1)}
 #journey #tourBoard.local-pins .region-summary .seal-mini{display:none}
@@ -101,14 +122,22 @@ body.on-tour .app-header,body.on-tour #appMain{visibility:hidden;opacity:0;point
 #tourStops .tour-stop{position:absolute;display:grid;place-items:center;width:clamp(37px,3.3vw,62px);height:clamp(37px,3.3vw,62px);translate:-50% -50%;overflow:visible}
 #tourStops .tour-stop:hover,#tourStops .tour-stop:focus-visible{z-index:6}
 #tourStops .tour-stop.here{z-index:2}
-.tour-stop .beacon{display:block;width:13px;height:13px;position:relative;transform:rotate(45deg);background:linear-gradient(135deg,#fffdd4 5%,#ffdb60 48%,#dc8c15);border:1.5px solid #fffeed;box-shadow:0 0 0 1px #774b10,0 0 0 3px #27272e80,0 0 14px 3px #fff2a0aa;transition:scale .2s;pointer-events:none}
-.tour-stop .beacon b{position:absolute;inset:3px;background:#fffee5}
+.tour-stop .beacon,#map .province-diamond,#tourStops [data-stop^=region-].here .stop-label::before{display:block;width:13px;height:13px;position:relative;transform:rotate(45deg);background:linear-gradient(135deg,#fffdd4 5%,#ffdb60 48%,#dc8c15);border:1.5px solid #fffeed;box-shadow:0 0 0 1px #774b10,0 0 0 3px #52310970,0 0 5px 3px #ffdb799c,0 0 15px 4px #ffd06273;transition:scale .2s;pointer-events:none}
+.tour-stop .beacon b,#map .province-diamond b{position:absolute;inset:3px;background:#fffee5}
 .tour-stop .beacon:before{content:"";position:absolute;inset:-4px;border:1px solid #fff6c0;animation:beaconPulse 3.6s ease-out infinite var(--d)}
 @keyframes beaconPulse{0%,60%{opacity:0;transform:scale(1)}68%{opacity:.93}100%{opacity:0;transform:scale(1.7)}}
 .tour-stop:hover .beacon,.tour-stop:focus-visible .beacon{scale:1.45}
 
 
 .tour-stop.stamped .beacon,.tour-stop:not(.stamped) .seal-mini,.tour-stop.here .beacon,.tour-stop.here .seal-mini{display:none}
+#tourStops [data-stop^=region-].here .stop-label::before{
+  content:'';width:.44em;height:.44em;position:absolute;right:calc(100% + .55em);top:calc(50% - .22em)
+}
+#tourStops [data-stop^=region-].stamped:not(.here) .beacon{display:block}
+#journey #tourStops [data-stop^=region-].stamped:not(.here) .seal-mini{
+  position:absolute;left:calc(50% + 7px);bottom:calc(50% + 7px);width:23px;height:23px;pointer-events:none
+}
+#journey #tourStops [data-stop^=region-].stamped:not(.here) .seal-mini img{width:17px;height:17px}
 .tour-stop .seal-mini{background:#fffbea;border:1px solid #ffe59d;outline:1px solid #443c32;box-shadow:0 2px 5px #071d3cb0;display:grid;place-items:center;width:29px;height:33px;transform:rotate(-7deg);color:var(--tour-ink);font-size:10px;line-height:1.1}
 .seal-mini img{width:25px;height:25px;object-fit:contain;mix-blend-mode:multiply}
 .tour-stop .stop-label{position:absolute;left:50%;bottom:86%;translate:-50% 5px;color:white;font-size:clamp(15px,1.25vw,22px);font-weight:730;white-space:nowrap;letter-spacing:.055em;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .18s,translate .18s,visibility .18s;text-shadow:0 1px 2px #15272b,0 -1px 2px #112a37,1px 0 2px #112a37,-1px 0 2px #112a37,0 0 9px #092632,0 1px 13px #062234}

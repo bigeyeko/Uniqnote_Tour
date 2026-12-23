@@ -16,7 +16,7 @@ const regionData={
 function makeChart(width,height){
   const listeners={},labels=[],nodes=new Map();
   const shape=()=>({
-    dataset:{},style:{},classList:{toggle(){},remove(){},add(){}},setAttribute(){},
+    dataset:{},style:{setProperty(){}},insertAdjacentHTML(where,html){this.html=(this.html||'')+html;},classList:{toggle(){},remove(){},add(){}},setAttribute(){},
     addEventListener(key,fn){listeners[key]=fn;},
     appendChild(n){labels.push(n);},remove(){labels.splice(labels.indexOf(this),1);}
   });
@@ -41,7 +41,7 @@ function makeChart(width,height){
       get view(){return paintedView},
       get regions(){return chartPaths.regions}
     })`,{
-      $, $$,all,byId,record:()=>({}),REGIONS:all.filter(p=>p.kind==='region'),featured:['우도','백령도'],
+      $, $$,all,byId,h:String,record:()=>({}),REGIONS:all.filter(p=>p.kind==='region'),featured:['우도','백령도'],
       document:{createElement:shape},window:{...shape(),...regionData},
       Path2D:class {moveTo(){}lineTo(){}closePath(){}},visited:()=>false,
       performance:{now:()=>500},matchMedia:()=>({matches:true}),
@@ -77,6 +77,11 @@ for(const [width,height] of [[1280,720],[375,812],[320,660]]){
   assert.ok(labels.some(b=>byId.get(b.dataset.chartPlace).isAdministrative));
   api.sights(true);
   const poi=labels.find(b=>b.className.includes('chart-sight'));
+  assert.ok(poi.className.includes('tour-place-hint'));
+  assert.ok(['sights','outings'].includes(poi.dataset.symbol));
+  assert.equal(poi.textContent,'');
+  assert.match(poi.html,/class="travel-symbol"/);
+  assert.match(poi.html,/class="place-hint"/);
   api.openChartPlace(poi.dataset.chartPlace);
   assert.deepEqual(test.opened,['place',poi.dataset.chartPlace,true,true,true]);
   const pos=api.view;

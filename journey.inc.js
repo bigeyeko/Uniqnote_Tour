@@ -243,8 +243,8 @@
       const limit=small?8:13;
       const label=kind==='mark'?'':p.name.length>limit+1?p.name.slice(0,limit)+'…':p.name;
       const size=(kind==='city'?14:13)-(small?1:0);
-      const anchored=seen||wish||kind==='food';
-      const boxW=kind==='mark'?36:Math.ceil(label.length*size+(seen?48:anchored?36:27)),halfH=seen?18:15,tip=13;
+      const anchored=seen||wish||kind==='food'||kind==='sight';
+      const boxW=kind==='mark'||kind==='sight'?36:Math.ceil(label.length*size+(seen?48:anchored?36:27)),halfH=seen||kind==='sight'?18:15,tip=13;
       const options=anchored?[[x-boxW/2,y-halfH,x+boxW/2,y+halfH]]:[
         [x-tip,y-halfH,x-tip+boxW,y+halfH],
         [x+tip-boxW,y-halfH,x+tip,y+halfH],
@@ -253,7 +253,7 @@
       ];
       // Use a short leader to keep records near the player selectable. The tip,
       // not the displaced button centre, marks the original location.
-      if(anchored)for(const gap of [10,26,44,62]){
+      if(anchored&&!suggestion)for(const gap of [10,26,44,62]){
         options.push([x+gap,y-halfH,x+gap+boxW,y+halfH],
           [x-gap-boxW,y-halfH,x-gap,y+halfH],
           [x-boxW/2,y+gap,x+boxW/2,y+gap+halfH*2],
@@ -288,13 +288,23 @@
       const visit=seen&&lastVisit(id);
       if(b._pin!==p||b._visit!==visit||b._kind!==kind||b._wish!==wish||b._size!==size){
         b._pin=p;b._visit=visit;b._kind=kind;b._wish=wish;b._size=size;
-        b.className='chart-place chart-'+kind+(seen?' has-seal':'')+(wish?' has-wish':'');
+        b.className='chart-place chart-'+kind+(kind==='sight'?' tour-place-hint':'')+(seen?' has-seal':'')+(wish?' has-wish':'');
+        b.dataset.ward=p.isAdministrative&&p.name.endsWith('구')?'yes':'no';
         b.style.fontSize=size+'px';
-        b.textContent=label;
-        const icon=seen?stamp(visit,'chart-seal'):wish?wicon('star'):kind==='food'?wicon('food'):'';
+        b.textContent=kind==='sight'?'':label;
+        const icon=seen?stamp(visit,'chart-seal'):wish?wicon('star'):kind==='sight'?travelSymbol(placeLayer(p)):kind==='food'?wicon('food'):'';
         if(icon)b.insertAdjacentHTML('afterbegin',icon+'<i aria-hidden="true" class="chart-leader"></i>');
+        if(kind==='sight'){
+          b.dataset.symbol=placeLayer(p);
+          b.insertAdjacentHTML('beforeend','<span class="place-hint" aria-hidden="true">'+h(p.name)+'</span>');
+        }
         const name=tourVenue(p)?(p.city||p.region)+' 공연':p.name;
         b.setAttribute('aria-label',p.region+' '+name+(seen?' 방문 도장':'')+(p.isAdministrative?' 지역 탐험':' 상세 보기'));
+      }
+      if(kind==='sight'){
+        const safe=Math.min(117,frameW*.31+10);
+        const nudge=Math.max(safe-x,Math.min(0,frameW-safe-x));
+        b.style.setProperty('--hint-x',nudge+'px');b.dataset.below=y<104?'yes':'no';
       }
       if(anchored){
         b.dataset.side='centre';
