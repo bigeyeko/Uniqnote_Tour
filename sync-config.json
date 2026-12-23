@@ -3,5 +3,6 @@
   "sharedPassport": true,
   "naverSearch": false,
   "naverDisplay": 5,
-  "autoSync": true
+  "autoSync": true,
+  "kakaoJsKey": "9c6a45c350c5a165fbbe5c371ad9ab1e"
 }

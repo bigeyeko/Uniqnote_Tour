@@ -2,7 +2,7 @@
 
 A self-contained Korean travel game. Explore a travel region, open its cities/counties/districts, choose a real attraction or village, then perform on a red stage keyboard to collect a dated logo stamp and a local souvenir.
 
-## 4.3.0 · 지도 확대와 식당 도장
+## 4.3.1 · 지도 확대와 식당 도장
 
 [게임 열기](https://bigeyeko.github.io/Uniqnote_Tour/) · [식당 바로가기](https://bigeyeko.github.io/Uniqnote_Tour/#food) · [개발 안내](START_HERE.md) · [배포와 선택 기능](WIX_GITHUB_SETUP.md)
 
@@ -14,7 +14,7 @@ A self-contained Korean travel game. Explore a travel region, open its cities/co
 
 상호, 지역, 대표 메뉴를 두 글자 이상 입력하면 수록된 식당을 바로 찾습니다. [식당 자료](data/food-sources.md)에 있는 음식 분류와 대표 메뉴, 사진을 표시합니다. 분류가 없으면 상호와 메뉴로 추정합니다.
 
-- **식당 → 지도 검색 → 핀 꽂기**로 식당 이름, 위치와 검색 결과에 있는 주소를 저장합니다. 외부 계정이나 지도 링크 없이 사용할 수 있습니다. 결과가 없으면 **지도에 직접 찍기**를 선택하세요.
+- **식당 → 카카오맵 검색 → 선택**에서 지점을 고르고 여권에 저장할 내용을 확인하세요. 공개 식당 자료나 별도 지도 검색 결과가 일치하면 식당명·주소·좌표를 자동으로 채웁니다. 카카오맵에서 받은 정보는 장소 링크만 저장합니다. 외부 계정이나 지도 링크 없이 사용할 수 있습니다. 결과가 없으면 **지도에 직접 찍기**를 선택하세요.
 - **식당 정보 수정**에 음식 종류와 대표 메뉴를 적습니다. **도장 찍기**에서는 방문할 때마다 **우리가 먹은 메뉴**를 별도로 기록합니다.
 - **＋ 새 목록**에서 이름을 정하고 **목록에 담기**로 한 식당을 여러 목록에 넣습니다. 목록을 지워도 식당과 방문 기록은 남습니다.
 - **직접 추가**에서 원하는 경우 네이버지도, 카카오맵, 구글 지도의 공유 내용을 붙여 넣습니다. **목록 가져오기**로 UTF-8 CSV·TSV 또는 GeoJSON 파일에서 저장할 장소를 고를 수도 있습니다.

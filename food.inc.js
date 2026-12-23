@@ -45,7 +45,11 @@
   function foodList(){return state.customIslands.filter(isRestaurant).reverse();}
   function foodKeys(p){
     const name=normal(p.name),keys=[];
-    if(p.mapUrl)keys.push('url|'+p.mapUrl);
+    if(p.mapUrl){
+      keys.push('url|'+p.mapUrl);
+      const match=/^https?:\/\/(?:place\.map\.kakao\.com\/|map\.kakao\.com\/link\/map\/)(\d+)\/?(?:[?#]|$)/i.exec(p.mapUrl);
+      if(match)keys.push('kakao|'+match[1]);
+    }
     if(p.address)keys.push('addr|'+JSON.stringify([name,normal(p.address)]));
     if(foodPin(p.lat,p.lon))keys.push('pin|'+name+'|'+p.lat.toFixed(5)+'|'+p.lon.toFixed(5));
     return keys.length?keys:['name|'+JSON.stringify([name,p.region,p.parentId])];
@@ -84,6 +88,7 @@
   }
   let foodMap=null,foodBatch=null;
   function foodCleanup(){
+    cancelDiningLookup?.();cancelDiningLookup=null;
     if(foodMap){foodMap.remove();foodMap=null;}
     foodBatch=null;
   }
@@ -156,12 +161,13 @@
   function foodOptions(region,parentId){
     return '<option value="">시·군·구 선택</option>'+foodDistricts.filter(d=>d.region===region).sort((a,b)=>a.displayName.localeCompare(b.displayName,'ko')).map(d=>`<option value="${h(d.id)}" ${d.id===parentId?'selected':''}>${h(d.displayName)}</option>`).join('');
   }
-  function foodEdit(id,suggestion){
+  function foodEdit(id,suggestion,selectedHit,selectedSource){
     const edit=byId.get(id),p=isRestaurant(edit)?edit:suggestion?{...suggestion,id:undefined}:{};
     const r=PROVINCES.includes(p.region)?p.region:'';
     const back=foodButton('list','내 식당','dn-light');
     foodPage(foodHeader(p.id?'식당 수정':'식당 추가',back)+`<form class="dn-main" id="dnForm" autocomplete="off">
       ${restaurantSearchBox()}
+      <div id="dnSelected">${kakaoPreview(selectedHit,selectedSource)}</div>
       <label for="dnName">식당 이름</label>
       <input id="dnName" required maxlength="100" placeholder="상호만 입력해도 저장할 수 있어요" value="${h(p.name)}">
       <label for="dnCuisine">음식 종류 <small>선택</small></label><input id="dnCuisine" list="dnCuisineOptions" placeholder="한식, 이탈리아 요리, 카페 등" maxlength="60" value="${h(p.cuisine)}">
@@ -210,6 +216,7 @@
     point.oninput=()=>{autoArea();refreshPin(true);};
     $('[data-dine="clear-pin"]',form).onclick=()=>{point.value='';autoArea();refreshPin(true);};
     share.oninput=()=>{
+      $('#dnSelected').replaceChildren();
       const info=parseFoodShare(share.value);
       shareError=!!share.value.trim()&&!info.url&&!info.name&&!info.address&&info.lat==null;
       const stale=last.url&&info.url!==last.url;
@@ -233,20 +240,22 @@
       }else foodMap.attributionControl.addAttribution('© OpenStreetMap · 거리 지도는 웹에서 제공');
       foodMap.on('click',e=>{const {lat,lng}=e.latlng;if(!foodPin(lat,lng))return;point.value=lat.toFixed(6)+', '+lng.toFixed(6);autoArea();refreshPin();});
     };
-    let autoCuisine='',autoMenu='';
+    let autoCuisine=p.id?'':p.cuisine||'',autoMenu=p.id?'':p.menu||'';
     bindRestaurantSearch({
       fallback:()=>[region.value,byId.get(district.value)?.displayName,name.value.trim()].filter(Boolean).join(' '),
-      fill(it){
-        name.value=it.name;addr.value=it.address;
+      fill(it,hit,source){
+        $('#dnSelected').innerHTML=kakaoPreview(hit,source);
+        const linkOnly=!!hit&&!source;
+        if(!linkOnly||!p.id)name.value=it.name;
+        if(!linkOnly||!p.id)addr.value=it.address;
         const category=$('#dnCuisine'),menu=$('#dnMenu');
         if(!category.value||category.value===autoCuisine)category.value=autoCuisine=it.cuisine||'';
         if(!menu.value||menu.value===autoMenu)menu.value=autoMenu=it.menu||'';
-        point.value=foodPin(it.lat,it.lon)?it.lat+', '+it.lon:'';
+        if(!linkOnly||!p.id)point.value=foodPin(it.lat,it.lon)?it.lat+', '+it.lon:'';
         shareError=false;hint.textContent='';error.textContent='';
         last={name:it.name,address:it.address,url:it.mapUrl};
         share.value=it.mapUrl;
-        region.value=inferred='';district.innerHTML=foodOptions('');
-        autoArea();refreshPin(true);
+        if(!linkOnly||!p.id){region.value=inferred='';district.innerHTML=foodOptions('');autoArea();refreshPin(true);}
         name.focus();
       }
     });

@@ -83,12 +83,13 @@
     if(!picks.length)return '';
     return `<section class="dn-picks"><h3>지역별 대표 메뉴</h3><div>${picks.map(p=>`<button type="button" data-dine="suggest" data-id="${h(p.name)}">${diningPhoto(p.photo,p.name)}<span>${h(p.address.split(' ')[0].startsWith('서울')?'서울':p.address.split(' ')[1].replace(/시$/,''))}</span><strong>${h(p.menu)}</strong></button>`).join('')}</div></section>`;
   }
+  function useKakaoPlaces(){return typeof hasKakaoSearch==='function'&&hasKakaoSearch();}
   function restaurantSearchBox(){
     return `<section class="dn-naver-box" aria-label="식당 검색">
       <label for="dnNaverQuery">식당 찾기</label>
       <div class="dn-naver-bar">${diningIcon('search')}
         <input id="dnNaverQuery" type="search" enterkeyhint="search" autocomplete="off" maxlength="180" placeholder="지역, 식당 이름, 대표 메뉴">
-        <button type="button" class="dn-btn dn-dark" id="dnNaverSearchBtn">지도 검색</button>
+        <button type="button" class="dn-btn dn-dark" id="dnNaverSearchBtn">${useKakaoPlaces()?'카카오맵 검색':'지도 검색'}</button>
       </div>
       ${canSearchNaver?'<button type="button" class="dn-live" id="dnNaverLive">네이버 검색 결과 보기</button>':''}
       <div id="dnMapShortcuts" role="group" aria-label="다른 지도에서 검색"></div>
@@ -158,6 +159,24 @@
     for(const it of remote)if(!items.some(a=>nearby(a,it)))items.push(it);
     return items;
   }
+  // The result is a transient preview. The editable draft carries only the user's
+  // query, independent catalogue/OSM fields and an official place link.
+  function kakaoDraft(term,hit,source){
+    const own=source&&restaurantResult(source);
+    return {...(own||foodPlace({name:term.slice(0,100)})),mapUrl:safeFoodUrl(hit.mapUrl)};
+  }
+  function kakaoPreview(hit,source){
+    if(!hit)return '';
+    return `<div class="dn-selection">
+      ${diningPhoto(source?.photo,hit.name)}
+      <div><small>카카오맵 · ${h(hit.cuisine)}</small>
+      <strong>${h(hit.name)}</strong>
+      ${hit.address?`<span>${h(hit.address)}</span>`:''}
+      ${hit.phone?`<span>${h(hit.phone)}</span>`:''}
+      ${foodExternal(hit.mapUrl,'카카오맵에서 보기')}</div>
+    </div>${source?'':'<p class="dn-linked">카카오맵 링크와 아래에 적은 내용을 저장해요.</p>'}`;
+  }
+  let cancelDiningLookup;
   function bindRestaurantSearch({fill,fallback}={}){
     const q=$('#dnNaverQuery'),go=$('#dnNaverSearchBtn'),status=$('#dnNaverStatus'),box=$('#dnNaverResults');
     if(!q||!go)return;
@@ -167,7 +186,9 @@
       shortcuts.innerHTML=term?[['naver','네이버지도'],['kakao','카카오맵'],['google','구글 지도']].map(([id,label])=>
         foodExternal(foodSearchUrl(id,term),label,'title="'+label+'에서 검색 · 새 창"')).join(''):'';
     }
-    let generation=0,entries=[],timer,controller,last='',count=7;
+    const kakao=useKakaoPlaces();
+    let generation=0,entries=[],timer,controller,last='',count=7,kHits=[],sources=[];
+    cancelDiningLookup=()=>{++generation;controller?.abort();clearTimeout(timer);kHits=[];sources=[];};
     function manual(term){
       if(fill)return;
       const manualText='<button class="dn-btn dn-outline" type="button" data-pick="manual">지도에 직접 찍기</button>';
@@ -176,10 +197,24 @@
       box.querySelector('[data-pick="manual"]').onclick=()=>foodEdit(null,{name:term.slice(0,100),pickPin:true});
     }
     function paint(items){
-      entries=items;box.innerHTML=entries.slice(0,count).map((it,i)=>{
+      entries=items;
+      const liveRows=kHits.slice(0,count).map((hit,i)=>{
+        const source=sources[i];
+        const exists=!fill&&foodList().some(p=>p.mapUrl===hit.mapUrl);
+        return `<button type="button" class="dn-match" data-match="k${i}" data-pick="preview">
+          ${diningPhoto(source?.photo,hit.name)}
+          <span class="dn-naver-item">
+            <span class="dn-result-name"><strong>${h(hit.name)}</strong><span class="dn-category">${h(hit.cuisine)}</span></span>
+            ${source?.menu?`<span class="dn-result-menu"><span>대표</span> ${h(source.menu)}</span>`:''}
+            <small>${h(hit.address)}</small>
+            ${hit.phone?`<small>${h(hit.phone)}</small>`:''}
+          </span><span class="dn-save-match">${exists?'기록 보기':fill?'정보 채우기':'선택'}</span></button>`;
+      }).join('');
+      const title=liveRows?`<div class="dn-source-title"><span>카카오맵</span><small>${kHits.length}곳</small></div>`:'';
+      box.innerHTML=title+liveRows+(liveRows&&items.length?'<div class="dn-source-title">다른 검색 결과</div>':'')+entries.slice(0,count).map((it,i)=>{
         const place=restaurantResult(it);
         if(!place)return '';
-        const label=fill?'정보 채우기':foodDuplicate(place)?'핀 보기':'핀 꽂기';
+        const label=fill?'정보 채우기':foodDuplicate(place)?'핀 보기':kakao?'선택':'핀 꽂기';
         const category=it.cuisine?`<span class="dn-category" title="${it.inferred?'상호·메뉴 기준 분류':'음식 종류'}">${h(it.cuisine)}</span>`:'';
         return `<button type="button" class="dn-match" data-match="${i}" data-pick="${fill?'fill':'save'}">
           ${diningPhoto(it.photo,place.name)}<span class="dn-naver-item">
@@ -187,14 +222,14 @@
             ${place.menu?`<span class="dn-result-menu"><span>대표</span> ${h(place.menu)}</span>`:''}
             <small>${h(place.address||foodAreaLabel(place))}</small>
           </span><span class="dn-save-match">${label}</span></button>`;
-      }).join('')+(items.length>count?'<button type="button" class="dn-btn dn-text" data-match="more">검색 결과 더 보기</button>':'')+
-        (items.length&&fill?openMapCredit():'');
+      }).join('')+(Math.max(items.length,kHits.length)>count?'<button type="button" class="dn-btn dn-text" data-match="more">검색 결과 더 보기</button>':'')+
+        ((items.length||liveRows)&&fill?openMapCredit():'');
     }
     function reset(){
-      ++generation;clearTimeout(timer);controller?.abort();showShortcuts('');
+      ++generation;clearTimeout(timer);controller?.abort();kHits=[];sources=[];showShortcuts('');
       box.replaceChildren();status.textContent='';go.disabled=false;if(live)live.disabled=false;entries=[];last='';count=7;
     }
-    // Instant local suggestions. Only Enter / 지도 검색 sends the query to Photon.
+    // Typing stays local. Only the search button or Enter starts network requests.
     q.oninput=()=>{
       reset();
       const id=generation,term=q.value.trim();
@@ -214,9 +249,29 @@
       go.disabled=true;if(live)live.disabled=true;
       const local=naver?[]:diningFind(term);
       if(local.length)paint(local);
-      status.textContent=local.length?'':'검색 중…';
+      status.textContent=kakao&&!naver?'카카오맵 검색 중…':local.length?'':'검색 중…';
       controller=new AbortController();
-      const result=naver?await cloudSearchNaver(term):await openFoodSearch(term,controller);
+      const current=()=>id===generation&&q.isConnected;
+      // The independent lookup receives the original user query only. A late
+      // response may enrich unselected rows but must never update an open form.
+      const network=naver?cloudSearchNaver(term):openFoodSearch(term,controller);
+      if(kakao&&!naver){
+        const hits=await kakaoFind(term,controller.signal);
+        if(!current())return;
+        kHits=hits.items;
+        go.disabled=false;if(live)live.disabled=false;
+        const render=remote=>{
+          sources=kHits.map(hit=>kakaoMatch(hit,remote));
+          const items=mergeDiningResults(local,remote).filter(p=>!sources.includes(p));
+          status.textContent=hits.ok?(kHits.length?'':'카카오맵 검색 결과가 없어요.'):hits.error;
+          paint(items);manual(term);
+        };
+        render([]);
+        const independent=await network;
+        if(current()&&independent.items?.length)render(independent.items);
+        return;
+      }
+      const result=await network;
       if(id!==generation||!q.isConnected)return;
       go.disabled=false;if(live)live.disabled=false;
       if(naver){
@@ -233,6 +288,20 @@
     box.onclick=e=>{
       const b=e.target.closest('[data-match]');if(!b||b.disabled)return;
       if(b.dataset.match==='more'){count+=8;paint(entries);manual(last||q.value.trim());return;}
+      if(/^k\d+$/.test(b.dataset.match)){
+        const ix=Number(b.dataset.match.slice(1)),hit=kHits[ix],source=sources[ix];
+        if(!hit)return;
+        const item=kakaoDraft(last,hit,source);
+        const existing=fill?null:foodDuplicate(item);
+        reset();q.value='';
+        if(fill){fill(item,hit,source);return;}
+        if(existing){
+          if(foodAddToActiveList(existing.id))save();
+          showFoodPin(existing.id);return;
+        }
+        foodEdit(null,item,hit,source);
+        return;
+      }
       const chosen=entries[Number(b.dataset.match)];if(!chosen)return;
       const item=restaurantResult(chosen);if(!item)return;
       generation++;controller?.abort();go.disabled=false;if(live)live.disabled=false;
@@ -245,6 +314,7 @@
           showFoodPin(existing.id);
           return;
         }
+        if(kakao){foodEdit(null,item);return;}
         if(foodCommit([item]))showFoodPin(item.id);
         else foodHome(true,'기기 저장을 확인해 주세요.');
       }catch(err){status.textContent=err.message;b.disabled=false;}

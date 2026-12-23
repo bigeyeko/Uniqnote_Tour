@@ -145,3 +145,35 @@
 #foodBook #dnMapShortcuts a:is(:hover,:focus-visible) { color:#844f14; text-decoration:underline; }
 #foodBook #dnMapShortcuts a svg { width:13px; height:13px; }
 #foodBook .dn-naver-box:has(#dnMapShortcuts:not(:empty)) .dn-naver-results { margin-top:3px; }
+/* Live venue facts appear in a separate, temporary selection card. */
+#foodBook .dn-source-title {
+  display:flex; align-items:center; gap:9px; padding:13px 2px 7px;
+  color:#294b60; font-size:13px; font-weight:650; line-height:1.45;
+}
+#foodBook .dn-source-title:after {content:"";height:1px;background:var(--line);flex:1}
+#foodBook .dn-source-title small {font-size:11px;font-weight:500;color:#64767d}
+#foodBook .dn-source-title span {display:inline-flex;align-items:center;gap:6px}
+#foodBook .dn-source-title span:before {content:"";width:8px;height:8px;background:#ffdc4a;border:1px solid #dbb930;border-radius:50%}
+#foodBook #dnSelected:empty {display:none}
+#foodBook .dn-selection {
+  display:flex; gap:15px; align-items:center; padding:15px;
+  color:#12364b; border:1px solid #b3c8ca8c; border-radius:14px; background:#ffffff87;
+}
+#foodBook .dn-selection>div {display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+#foodBook .dn-selection strong {font:600 21px/1.4 var(--tour-serif)}
+#foodBook .dn-selection span:not(.dn-photo) {color:#405763;font-size:13px;line-height:1.45}
+#foodBook .dn-selection small {color:#8b5924;font-size:12px;line-height:1.45}
+#foodBook .dn-selection a {display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#235675;margin-top:5px;width:fit-content}
+#foodBook .dn-selection svg {width:15px;height:15px}
+#foodBook .dn-selection .dn-photo svg {width:32px;height:32px}
+#foodBook .dn-linked {color:#455e6a;font-size:12px;line-height:1.5;margin:8px 2px}
+#foodBook .dn-selection .dn-photo:has(img) {width:106px}
+#foodBook .dn-selection .dn-photo:not(:has(img)) {display:none}
+#foodBook .dn-naver-bar .dn-dark {flex:none;white-space:nowrap}
+@media(max-width:540px){
+  #foodBook .dn-selection {padding:12px;gap:10px}
+  #foodBook .dn-selection .dn-photo:has(img) {width:72px;height:72px}
+  #foodBook .dn-selection strong {font-size:18px}
+  #foodBook .dn-naver-bar .dn-dark {font-size:13px;padding-inline:10px}
+  #foodBook #dnNaverQuery {min-width:0}
+}

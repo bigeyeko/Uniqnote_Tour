@@ -35,6 +35,7 @@ jobs:
           node verify_national_runtime.js
           node verify-search.mjs
           node verify-dining.mjs
+          node verify-kakao.mjs
           node verify-meal.mjs
           node verify-zoom.mjs
           node verify-lists.mjs

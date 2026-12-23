@@ -1,6 +1,6 @@
 # UNIQNOTE World Tour · Codex에서 이어서 만들기
 
-버전 4.3.0　·　2026년 12월 23일
+버전 4.3.1　·　2026년 12월 23일
 
 ## 현재 프로젝트
 
@@ -14,7 +14,7 @@
 
 ## 식당 기록
 
-1. [식당](https://bigeyeko.github.io/Uniqnote_Tour/#food)에서 지역이나 상호를 입력하고 **지도 검색**을 누르세요. 주소를 확인한 뒤 **핀 꽂기**를 누르면 상세 지도에 표시돼요. 외부 계정과 지도 링크는 필요 없어요.
+1. [식당](https://bigeyeko.github.io/Uniqnote_Tour/#food)에서 지역이나 상호를 입력하고 **카카오맵 검색**을 누르세요. 원하는 지점을 선택하면 해당 장소의 실시간 정보가 나타납니다. 별도 식당 자료로 확인한 정보가 자동 입력됩니다. 저장 전에 이름과 위치를 확인하세요.
 2. [Photon](https://github.com/komoot/photon)은 [OpenStreetMap](https://www.openstreetmap.org/copyright) 자료를 검색해요. 문을 연 지 얼마 안 된 식당은 빠질 수 있어요. 결과가 없으면 **지도에 직접 찍기**를 눌러 위치를 찍고 **식당만 저장**을 선택하세요. **직접 추가 → 지도 공유 내용 붙여넣기**에서는 네이버지도·카카오맵·구글 지도 링크도 받아요.
 3. **식당 정보 수정**에서 음식 종류와 대표 메뉴를 적어요. **도장 찍기**에서 **우리가 먹은 메뉴**를 적으면 다시 방문했을 때의 주문과 구분할 수 있어요.
 4. **＋ 새 목록**을 눌러 ‘가고 싶은 곳’처럼 이름을 정하세요. 식당에서 **목록에 담기**를 누르면 여러 목록을 선택할 수 있어요. 목록을 선택한 상태로 핀을 꽂으면 그 목록에 들어가요. **목록 편집**에서 이름이나 담긴 식당을 바꿀 수 있어요.
@@ -29,6 +29,12 @@
 
 시작 화면과 지도의 UNIQNOTE 로고는 모두 Futura Medium을 사용해요. 시작 화면의 자간은 0.16em이고, 지도 왼쪽 위 로고는 자간 0.144em을 유지하면서 첫 시안보다 8% 키웠어요. 둘 다 완성된 로고 이미지로 사용해요. 본명조와 본고딕은 웹용으로 한글과 기호를 추리고 이름을 변경했어요. 넥슨 Lv.2 고딕은 원본 파일 그대로 사용해요. 서체 사용 안내는 `fonts/OFL.txt`와 `fonts/NEXON.txt`에 있고 빌드한 HTML에도 포함돼요.
 
+## 카카오맵 장소 검색
+
+카카오디벨로퍼스의 유니크노트 앱에서 JavaScript SDK 도메인으로 `https://bigeyeko.github.io`를 등록했습니다. Wix의 페이지에도 같은 GitHub Pages 주소를 삽입합니다. `sync-config.json`의 `kakaoJsKey`는 해당 웹 도메인으로 제한한 브라우저용 JavaScript 키입니다. REST API 키와 어드민 키는 여기에 넣지 마세요.
+
+검색을 누르면 브라우저에서 카카오맵 SDK를 불러옵니다. 카카오맵에서 받은 정보 중 장소 ID가 들어간 링크만 여권에 남깁니다. 자동 입력할 때는 상호와 위치로 대조한 식당 자료 또는 사용자가 직접 입력한 검색어를 사용합니다. 다른 도메인과 로컬 파일에서는 수록 자료와 Photon 검색을 사용합니다.
+
 ## 개발과 확인
 
 Node.js 24에서 검증했어요. 추가 패키지를 설치할 필요가 없어요. 프로젝트 루트에서 실행해요.
@@ -39,6 +45,7 @@ node verify-food.mjs
 node verify_national_runtime.js
 node verify-search.mjs
 node verify-dining.mjs
+node verify-kakao.mjs
 node verify-meal.mjs
 node verify-zoom.mjs
 node verify-lists.mjs
