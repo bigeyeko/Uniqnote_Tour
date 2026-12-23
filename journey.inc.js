@@ -90,47 +90,313 @@
   let spotlight='region-seoul',worldMode=false,worldNames=false,travelFrom='',mapMotionUntil=0;
   let tripX=0,tripY=0,scale=1,baseW=0,baseH=0,frameW=0,frameH=0;
   const worldReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function mapPosition(){
-    const travel=artStops.find(s=>s[0]===spotlight)||artStops[0];
-    return [travel[1]/1672,travel[2]/941];
+  // The artwork and the survey data use different projections. Interpolate the
+  // existing stops onto a local equirectangular chart, then zoom on real points.
+  const chartScaleMax=32;
+  const chartStep=(z,a,b)=>{const t=Math.max(0,Math.min(1,(z-a)/(b-a)));return t*t*(3-2*t);};
+  const chartX=lon=>(lon-127.5)*Math.cos(36*Math.PI/180);
+  const chartY=lat=>35.9-lat;
+  const chartBlend=z=>chartStep(z,1.34,2.42);
+  const firstCities=new Map([
+    ['춘천시',[881,158]],['강릉시',[1052,222]],['원주시',[919,257]],['수원시',[757,278]],
+    ['천안시',[746,329]],['청주시',[832,355]],['충주시',[940,305]],['안동시',[1022,342]],
+    ['포항시',[1134,417]],['경주시',[1091,456]],['전주시',[762,483]],['군산시',[678,458]],
+    ['순천시',[808,624]],['목포시',[637,626]],['진주시',[849,562]],['창원시',[958,577]],
+    ['서귀포시',[553,838]],['속초시',[987,127]],
+    ['파주시',[696,146]],['포천시',[828,130]],['안산시',[696,276]],
+    ['평택시',[714,317]],['제천시',[968,276]],['동해시',[1096,267]],
+    ['보령시',[639,417]],['남원시',[809,548]],['여수시',[829,671]],
+    ['구미시',[961,407]],['통영시',[912,661]],['김해시',[994,551]]
+  ]);
+  let chartPaths,chartPlaces,chartCanvas,chartContext,chartLabels,chartHud,chartStops;
+  let freePan=false,viewFrame=0,paintedView=null,wheelFrame=0;
+  function chartPoint(place,w,hh,mix,art){
+    const x=w/2+chartX(place.lon)*hh/6.2, y=hh/2+chartY(place.lat)*hh/6.2;
+    if(!art||mix===1)return [x,y];
+    return [x*mix+art[0]*w/1672*(1-mix),y*mix+art[1]*hh/941*(1-mix)];
+  }
+  function chartShape(f){
+    const {geometry:g,properties}=f,path=new Path2D();
+    let west=Infinity,north=Infinity,east=-Infinity,south=-Infinity;
+    for(const rings of g.type==='Polygon'?[g.coordinates]:g.coordinates)for(const ring of rings){
+      for(let j=0;j<ring.length;j++){
+        const x=chartX(ring[j][0]),y=chartY(ring[j][1]);
+        if(j)path.lineTo(x,y);else path.moveTo(x,y);
+        west=Math.min(west,x);east=Math.max(east,x);north=Math.min(north,y);south=Math.max(south,y);
+      }
+      path.closePath();
+    }
+    return {path,west,east,north,south,id:properties.id,parent:properties.parentAdminCode};
+  }
+  function prepareChart(){
+    // Reuse the detailed map's bundled geometry. Bounding boxes keep islands
+    // and districts outside the viewport out of the paint loop.
+    const neighbours=window.BASEMAP_DATA.features.filter(f=>f.properties.iso3!=='KOR').map(chartShape);
+    const regions=window.TRAVEL_REGIONS.features.map((f,i)=>({
+      ...chartShape(f),tint:['#81c8a4','#76bbaa','#aad299','#78bfaf','#93cc9d','#9bcead'][i%6],
+      districts:window.ADMIN_BOUNDARIES.features.filter(d=>d.properties.regionId===f.properties.id).map(chartShape)
+    }));
+    const islets=(window.COAST_DATA?.features||[]).map(chartShape);
+    return {neighbours,regions,islets};
+  }
+  function drawChart(cx,cy,unit,z,mix){
+    const c=chartContext;
+    if(!mix){chartCanvas.hidden=true;return;}
+    chartPaths??=prepareChart();
+    chartCanvas.hidden=false;
+    const dpr=Math.min(window.devicePixelRatio||1,2,Math.sqrt(4200000/(frameW*frameH)));
+    const cw=Math.ceil(frameW*dpr),ch=Math.ceil(frameH*dpr);
+    if(chartCanvas.width!==cw||chartCanvas.height!==ch){
+      chartCanvas.width=cw;chartCanvas.height=ch;
+      chartCanvas.style.width=frameW+'px';chartCanvas.style.height=frameH+'px';
+    }
+    chartCanvas.style.opacity=mix;
+    c.setTransform(dpr,0,0,dpr,0,0);
+    const sea=c.createLinearGradient(0,0,frameW*.65,frameH);
+    sea.addColorStop(0,'#074c81');sea.addColorStop(.62,'#086b97');sea.addColorStop(1,'#08456d');
+    c.fillStyle=sea;c.fillRect(0,0,frameW,frameH);
+    c.translate(cx,cy);c.scale(unit,unit);c.lineJoin='round';
+    const west=(-cx-15)/unit,north=(-cy-15)/unit,east=(frameW-cx+15)/unit,south=(frameH-cy+15)/unit;
+    const visible=p=>p.west<east&&p.east>west&&p.north<south&&p.south>north;
+    const stroke=(p,color,width)=>{c.lineWidth=width/unit;c.strokeStyle=color;c.stroke(p.path);};
+    const fill=(p,color)=>{c.fillStyle=color;c.fill(p.path,'evenodd');};
+    const grid=unit>1500?.05:unit>620?.1:unit>300?.25:.5;
+    c.beginPath();
+    for(let x=Math.floor(west/grid)*grid;x<east;x+=grid){c.moveTo(x,north);c.lineTo(x,south);}
+    for(let y=Math.floor(north/grid)*grid;y<south;y+=grid){c.moveTo(west,y);c.lineTo(east,y);}
+    c.strokeStyle='#a0e4ea21';c.lineWidth=.7/unit;c.stroke();
+    const land=chartPaths.regions.filter(visible);
+    for(const p of chartPaths.neighbours)if(visible(p)){fill(p,'#538e87');stroke(p,'#a4caba',1.5);}
+    for(const p of land){stroke(p,'#4bded02e',17);stroke(p,'#89eacc55',6);}
+    for(const p of chartPaths.islets){
+      if(!visible(p)||(p.east-p.west+p.south-p.north)*unit<.8)continue;
+      fill(p,'#75b993');stroke(p,'#c5ebc1',.65);
+    }
+    for(const p of land){
+      const tint=c.createLinearGradient(p.west,p.north,p.east,p.south);
+      tint.addColorStop(0,p.tint);tint.addColorStop(1,'#4e9c8b');
+      fill(p,tint);
+      if(z>2.05){
+        // Clip county polygons to land. Some coastal boundaries extend out to sea.
+        c.save();c.clip(p.path,'evenodd');c.globalAlpha=chartStep(z,2.05,3.1);
+        for(const [index,d] of p.districts.entries()){
+          if(!visible(d)||(d.parent&&z<4))continue;
+          if(!d.parent)fill(d,['#10464710','#ffe99927','#ffffff0c','#446e5409'][index%4]);
+          stroke(d,d.parent?'#fdfae770':'#fdfae79e',d.parent ? .65 : .95);
+        }
+        c.restore();
+      }
+    }
+    for(const p of land){stroke(p,'#1b61618c',2.3);stroke(p,'#fff6cf',1.15);}
+    c.resetTransform();
+  }
+  function chartCandidates(places){
+    const entries=[],order=[...firstCities.keys()];
+    for(const p of places){
+      if(!Number.isFinite(p.lat)||!Number.isFinite(p.lon)||p.kind==='region'||artStops.some(v=>v[0]===p.id))continue;
+      const major=p.isAdministrative&&firstCities.get(p.name);
+      let level,kind;
+      if(major){level=1.16;kind='city';}
+      else if(p.isAdministrative){
+        if(p.administrativeTypeCode==='single_tier_city')continue;
+        level=p.parentAdminCode?4.2:p.name.endsWith('구')?3.25:p.name.endsWith('군')?2.32:1.86;
+        kind=level<2?'city':'district';
+      }else if(p.kind==='custom'){level=2.5;kind=p.category==='restaurant'?'food':'saved';}
+      else if(p.kind==='inhabited'){level=featured.includes(p.name)?2.1:4.6;kind='isle';}
+      else if(p.kind==='poi'||p.kind==='village'){
+        level=p.id.startsWith('poi-highlight-')?3.75:p.kind==='poi'?6:8;kind='sight';
+      }else if(p.kind==='uninhabited'){level=13;kind='isle';}
+      else continue;
+      const seen=visited(p.id);
+      if(p.kind!=='custom'&&seen)level=Math.min(level,2.75);
+      const priority=p.kind==='custom'||seen?0:major?1+order.indexOf(p.name)/100:level;
+      entries.push({p,level,kind,major,priority});
+    }
+    return entries.sort((a,b)=>a.level-b.level);
+  }
+  function chartLayout(places,z,w,hh,mix,left,top,width,height,used){
+    const layouts=new Map(),small=width<700,visible=[],focus=chartStep(z,5,10);
+    const density=1-.70*(1-chartStep(z,1.35,2.65));
+    const maxLabels=Math.max(5,Math.ceil(width*height*density/22800));
+    for(const {p,kind,level,major,priority} of places){
+      if(level>=z)break;
+      let [x,y]=chartPoint(p,w,hh,mix,major);
+      x+=left;y+=top;
+      if(x<7||x>width-7||y<16||y>height-21)continue;
+      const local=Math.hypot((x-width/2)/width,(y-height/2)/height);
+      // Reserve room for nearby landmarks as the user drills down into a city.
+      const proximity=Math.floor(local*6)*1.25*focus;
+      const detail=kind==='sight'?Math.min(4.4,level-1.6)*focus:0;
+      const rank=priority===0?0:priority+proximity-detail;
+      visible.push({p,x,y,kind,level,rank});
+    }
+    visible.sort((a,b)=>a.rank-b.rank);
+    const slotCount=Math.ceil(maxLabels*(.25+.4*chartStep(z,8,18)));
+    let sights=0;
+    for(const {p,x,y,kind,level} of visible){
+      if(layouts.size>=maxLabels)break;
+      if(kind==='sight'&&sights>=slotCount)continue;
+      const limit=small?8:13;
+      const label=p.name.length>limit+1?p.name.slice(0,limit)+'…':p.name;
+      const size=(kind==='city'?15:kind==='district'?14:13)-(small?1:0);
+      const boxW=Math.ceil(label.length*size+30),halfH=16,tip=13;
+      const options=[
+        [x-tip,y-halfH,x-tip+boxW,y+halfH],
+        [x+tip-boxW,y-halfH,x+tip,y+halfH],
+        [x-boxW/2,y-40,x+boxW/2,y+5],
+        [x-boxW/2,y-5,x+boxW/2,y+40]
+      ];
+      for(const [side,r] of options.entries()){
+        if(r[0]<3||r[2]>width-3||r[1]<3||r[3]>height-3)continue;
+        if(used.some(([l,t,b,d])=>r[2]+3>l&&r[0]-3<b&&r[3]+3>t&&r[1]-3<d))continue;
+        if(kind==='sight')sights++;
+        used.push(r);layouts.set(p.id,{p,x,y,label,side,size,kind,alpha:chartStep(z,level,level+.15)});
+        break;
+      }
+    }
+    return layouts;
+  }
+  const visiblePlaces=new Map();
+  function placeChartLabels(z,w,hh,mix,left,top,blocked){
+    if(z>1.16)chartPlaces??=chartCandidates(all);
+    const next=chartLayout(chartPlaces||[],z,w,hh,mix,left,top,frameW,frameH,blocked);
+    for(const [id,button] of visiblePlaces){
+      if(!next.has(id)){button.remove();visiblePlaces.delete(id);}
+    }
+    for(const [id,{p,x,y,label,side,size,kind,alpha}] of next){
+      let b=visiblePlaces.get(id);
+      if(!b){
+        b=document.createElement('button');b.type='button';b.dataset.chartPlace=id;
+        b.className='chart-place chart-'+kind;b.style.fontSize=size+'px';
+        b.textContent=label;
+        b.setAttribute('aria-label',p.region+' '+p.name+(p.isAdministrative?' 지역 탐험':' 상세 보기'));
+        visiblePlaces.set(id,b);chartLabels.appendChild(b);
+      }
+      b.dataset.side=['east','west','north','south'][side];b.style.left=x+'px';b.style.top=y+'px';b.style.opacity=alpha;
+    }
+  }
+  function mapPosition(id=spotlight,z=scale){
+    const [key,x,y]=artStops.find(s=>s[0]===id)||artStops[0];
+    const [u,v]=chartPoint(byId.get(key),baseW,baseH,chartContext?chartBlend(z):0,[x,y]);
+    return [u/baseW,v/baseH];
+  }
+  function paintJourney(view){
+    paintedView=view;
+    const {x,y,z}=view,board=$('#tourBoard'),portrait=frameW/frameH<.87;
+    const mix=chartContext?chartBlend(z):0,full=mix===1;
+    const w=baseW*z,hh=baseH*z,cx=frameW/2+x,cy=frameH*(portrait?.44:.5)+y;
+    const left=cx-w/2,top=cy-hh/2;
+    // At high zoom keep the actual drawing surface at viewport size. Enlarging a
+    // masked bitmap to 32× would exceed mobile GPU texture limits.
+    board.classList.toggle('charted',full);
+    board.classList.toggle('projecting',mix>0);
+    board.style.width=(full?frameW:w)+'px';board.style.height=(full?frameH:hh)+'px';
+    board.style.transform=full?'none':'translate3d('+left+'px,'+top+'px,0)';
+    if(chartContext){
+      if(mix){chartCanvas.style.left=(full?0:-left)+'px';chartCanvas.style.top=(full?0:-top)+'px';}
+      drawChart(cx,cy,hh/6.2,z,mix);
+    }
+    const blocked=chartHud?.slice()||[];
+    for(const {b,key,art,sea} of chartStops){
+      const here=sea?sea.ids.includes(spotlight):key===spotlight;
+      const [u,v]=chartPoint(byId.get(here?spotlight:key),w,hh,mix,art);
+      const sx=left+u,sy=top+v;
+      const posX=full?sx+'px':u/w*100+'%',posY=full?sy+'px':v/hh*100+'%';
+      b.style.left=posX;b.style.top=posY;
+      if(here){
+        const actor=$('#playerFigure');
+        actor.style.left=posX;actor.style.top=posY;
+        const halfWidth=portrait?32:47;
+        blocked.push([sx-halfWidth,sy-Math.min(165,Math.max(80,frameH*.14)),sx+halfWidth,sy+(portrait?35:48)]);
+      }else{
+        const wide=worldNames||sea||key==='kidi-479401001';
+        const size=portrait?17:21;
+        blocked.push([sx-(wide?72:size),sy-size,sx+(wide?72:size),sy+(wide?43:size)]);
+      }
+    }
+    placeChartLabels(z,w,hh,mix,left,top,blocked);
+    $('#journey').classList.toggle('show-chart',z>1.16);
+    $('#uqEast').hidden=z>1.001||!portrait||left+w*1452/1672<frameW-43;
   }
   function shiftPicture(follow=false,animate=false){
     const board=$('#tourBoard'),frame=$('#journey');
     if(!board||!frame||frame.hidden)return;
     frameW=frame.clientWidth;frameH=frame.clientHeight;
+    if(!frameW||!frameH)return;
     const portrait=frameW/frameH<.87,wide=frameW/frameH>2.03;
-    baseH=portrait?Math.max(Math.min(frameW*1.53,frameH*.78),frameH*.70):wide?frameW/2.03:frameH;
-    baseW=portrait?baseH*1.52:Math.max(frameW,baseH*1.44);
-    if(wide){baseH=frameH;baseW=frameW;}
+    baseH=portrait?Math.max(Math.min(frameW*1.53,frameH*.78),frameH*.70):frameH;
+    baseW=portrait?baseH*1.52:wide?frameW:Math.max(frameW,baseH*1.44);
     const w=baseW*scale,hh=baseH*scale,[fx,fy]=mapPosition();
-    const yCenter=portrait?frameH*.44:frameH/2;
     if(follow){
-      tripX=(.5-fx)*w;tripY=(.5-fy)*hh;
+      freePan=false;tripX=(.5-fx)*w;tripY=(.5-fy)*hh;
       if(scale===1&&!portrait&&fx>.25&&fx<.74)tripX=0;
     }
-    const xRange=Math.max(0,(w-frameW)/2),yRange=Math.max(0,(hh-frameH)/2);
+    const xRange=Math.max(0,(w-frameW)/2),yRange=Math.max(0,(hh-frameH*(portrait?.76:1))/2);
     tripX=Math.min(xRange,Math.max(-xRange,tripX));tripY=Math.min(yRange,Math.max(-yRange,tripY));
-    if(portrait&&hh>frameH*.76){const boundsY=Math.max(0,(hh-frameH*.76)/2);tripY=Math.min(boundsY,Math.max(-boundsY,tripY));}
-    board.style.transition=animate&&!worldReduced()?'transform .5s cubic-bezier(.22,.78,.25,1), width .5s, height .5s':'none';
-    board.style.width=w+'px';board.style.height=hh+'px';
-    board.style.transform='translate3d('+Math.round((frameW-w)/2+tripX)+'px,'+Math.round(yCenter-hh/2+tripY)+'px,0)';
-    $('#uqEast').hidden=scale>1.001||!portrait||((frameW-w)/2+tripX+w*1452/1672)<frameW-43;
-    $('#tourZoomOut').disabled=scale<=1;$('#tourZoomIn').disabled=scale>=2.8;
+    if(chartContext&&scale>=2.42){
+      const unit=hh/6.2;
+      tripX=Math.min(-chartX(124.4)*unit,Math.max(-chartX(132.05)*unit,tripX));
+      tripY=Math.min(-chartY(38.72)*unit,Math.max(-chartY(33)*unit,tripY));
+    }
+    if(!chartHud||!paintedView||follow){
+      chartHud=$$('.tour-brand,.tour-nav,.tour-zoom,#uqHandbook,.tour-tools,.tour-scene,.tour-finder',frame)
+        .map(el=>{const b=el.getBoundingClientRect();return [b.left-6,b.top-6,b.right+6,b.bottom+6];});
+      chartHud.push([0,frameH-28,frameW,frameH]);
+    }
+    $('#tourZoomOut').disabled=scale<=1;$('#tourZoomIn').disabled=scale>=(chartContext?chartScaleMax:2.8);
+    if(viewFrame)cancelAnimationFrame(viewFrame);
+    viewFrame=0;
+    const start=paintedView,end={x:tripX,y:tripY,z:scale};
+    if(!start||!animate||worldReduced()){paintJourney(end);return;}
+    // Wheel events can arrive more often than display frames. Always sample
+    // the most recent target in the pending frame instead of starving it.
+    const then=performance.now(),duration=380;
+    const tick=now=>{
+      if(!worldMode)return;
+      const t=Math.min(1,Math.max(0,(now-then)/duration)),ease=1-(1-t)**3;
+      const lerp=k=>start[k]+(end[k]-start[k])*ease;
+      paintJourney(t===1?end:{x:lerp('x'),y:lerp('y'),z:lerp('z')});
+      viewFrame=t<1?requestAnimationFrame(tick):0;
+    };
+    viewFrame=requestAnimationFrame(tick);
   }
-  function artZoom(factor,x,y){
-    let prev=scale;scale=Math.min(2.8,Math.max(1,scale*factor));
+  function artZoom(factor,x,y,wheel=false){
+    const prev=scale;scale=Math.min(chartContext?chartScaleMax:2.8,Math.max(1,scale*factor));
     if(scale===prev)return;
     const zoom=scale/prev;
-    if(x!=null){
-      tripX=tripX*zoom+(x-frameW/2)*(1-zoom);
-      tripY=tripY*zoom+(y-frameH*(frameW/frameH<.87?.44:.5))*(1-zoom);
+    if(x!=null||freePan){
+      freePan=true;
+      tripX=tripX*zoom+(x==null?0:x-frameW/2)*(1-zoom);
+      tripY=tripY*zoom+(y==null?0:y-frameH*(frameW/frameH<.87?.44:.5))*(1-zoom);
     }
-    shiftPicture(x==null||scale===1,x==null);
+    if(wheel&&!worldReduced()){
+      if(!wheelFrame)wheelFrame=requestAnimationFrame(()=>{
+        wheelFrame=0;
+        if(worldMode)shiftPicture(!freePan||scale===1);
+      });
+    }else shiftPicture(!freePan||scale===1,x==null);
+  }
+  function openChartPlace(id){
+    const p=byId.get(id);if(!p)return;
+    freePan=true;
+    if(p.isAdministrative){spotlight=hereId(id);focusDistrict(id);}
+    else selectIsland(id,true,true,true);
+    if(!worldReduced())$('#appMain').animate?.([{opacity:.12,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
   }
   function bindTravelDrag(){
+    chartCanvas=$('#tourTerrain');chartLabels=$('#tourPlaces');
+    chartContext=typeof Path2D!=='undefined'&&window.TRAVEL_REGIONS&&window.ADMIN_BOUNDARIES&&window.BASEMAP_DATA?chartCanvas.getContext('2d'):null;
+    chartStops=$$('#tourStops button').map(b=>{
+      const sea=uqSeas.find(s=>s.art===b.dataset.sea),key=sea?.ids[0]||b.dataset.stop;
+      const art=sea?[sea.x,sea.y]:artStops.find(s=>s[0]===key).slice(1,3);
+      return {b,key,art,sea};
+    });
     const layer=$('#journeyField'),fingers=new Map();let lastPinch=0,moved=false;
     layer.addEventListener('pointerdown',e=>{
       if(e.button!==0)return;
+      if(viewFrame&&paintedView){
+        cancelAnimationFrame(viewFrame);viewFrame=0;scale=paintedView.z;tripX=paintedView.x;tripY=paintedView.y;
+      }
       fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
       if(fingers.size===1)moved=false;
       if(fingers.size===2){const [a,b]=fingers.values();lastPinch=Math.hypot(a.x-b.x,a.y-b.y);moved=true;}
@@ -143,30 +409,46 @@
         const [a,b]=fingers.values(),dist=Math.hypot(a.x-b.x,a.y-b.y);
         if(lastPinch>0)artZoom(dist/lastPinch,(a.x+b.x)/2,(a.y+b.y)/2);
         lastPinch=dist;
-      }else{tripX+=dx;tripY+=dy;shiftPicture();}
+      }else{freePan=true;tripX+=dx;tripY+=dy;shiftPicture();}
       layer.classList.add('moving');
     });
     const release=e=>{if(!fingers.has(e.pointerId))return;fingers.delete(e.pointerId);if(!fingers.size){layer.classList.remove('moving');if(moved)mapMotionUntil=performance.now()+180;}};
     window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
     window.addEventListener('blur',()=>{fingers.clear();layer.classList.remove('moving');});
-    layer.addEventListener('wheel',e=>{e.preventDefault();artZoom(Math.exp(-Math.min(180,Math.max(-180,e.deltaY))*.0025),e.clientX,e.clientY);},{passive:false});
+    layer.addEventListener('wheel',e=>{e.preventDefault();artZoom(Math.exp(-Math.min(180,Math.max(-180,e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?frameH:1)))*.0025),e.clientX,e.clientY,true);},{passive:false});
     layer.addEventListener('click',e=>{
       if(performance.now()<mapMotionUntil)return;
+      const place=e.target.closest('[data-chart-place]');
+      if(place){openChartPlace(place.dataset.chartPlace);return;}
       const coast=e.target.closest('[data-sea]');if(coast){showIslets(uqSeas.find(a=>a.art===coast.dataset.sea));return;}
       const target=e.target.closest('[data-stop]');
       if(target){const id=target.dataset.stop;if(id===spotlight)enterAtlas('area');else chooseSpot(id);return;}
+      if(chartContext&&paintedView?.z>1.5)return;
       const b=$('#tourBoard').getBoundingClientRect(),x=(e.clientX-b.left)*1672/b.width,y=(e.clientY-b.top)*941/b.height;
       let nearest,dist=Infinity;for(const p of artStops){const d=Math.hypot(p[1]-x,p[2]-y);if(d<dist){nearest=p;dist=d;}}
       const sea=uqSeas.find(a=>a.ids.includes(nearest?.[0]));if(sea){if(dist<40)showIslets(sea);return;}
       if(nearest&&dist<115){if(nearest[0]===spotlight)enterAtlas('area');else chooseSpot(nearest[0]);}
     });
-    layer.addEventListener('focusin',e=>{if(e.target.matches('[data-stop]:focus-visible')){const b=e.target.getBoundingClientRect();if(b.x<36||b.x>frameW-50||b.y<82||b.y>frameH-130){const s=artStops.find(p=>p[0]===e.target.dataset.stop);if(s){tripX=(.5-s[1]/1672)*baseW*scale;tripY=(.5-s[2]/941)*baseH*scale;shiftPicture(false,true);}}}});
-    window.addEventListener('resize',()=>{if(worldMode)shiftPicture(true);});
+    layer.addEventListener('focusin',e=>{
+      if(!e.target.matches('[data-stop]:focus-visible,[data-sea]:focus-visible'))return;
+      const b=e.target.getBoundingClientRect();
+      if(b.x<36||b.x>frameW-50||b.y<82||b.y>frameH-130){
+        const item=chartStops.find(s=>s.b===e.target);
+        if(item){const [x,y]=mapPosition(item.key);freePan=true;tripX=(.5-x)*baseW*scale;tripY=(.5-y)*baseH*scale;shiftPicture(false,true);}
+      }
+    });
+    window.addEventListener('resize',()=>{
+      if(!worldMode)return;
+      chartHud=null;paintedView=null;
+      for(const b of visiblePlaces.values())b.remove();
+      visiblePlaces.clear();shiftPicture(true);
+    });
   }
-  function syncJourney(){
+  function syncJourney(refreshChart=true){
     if(!$('#journey'))return;
+    chartPlaces=null;chartHud=null;
     const s=stats(),counts=new Map(),regionVisits=new Map();
-    for(const i of s.islands){counts.set(i.region,(counts.get(i.region)||0)+1);const v=lastVisit(i.id),prev=regionVisits.get(i.region);if(!prev||(v.date||'')>(prev.date||'')||v.date===prev.date&&v.createdAt>prev.createdAt)regionVisits.set(i.region,v);}
+    for(const i of s.islands){if(navyPlan(lastVisit(i.id)))continue;counts.set(i.region,(counts.get(i.region)||0)+1);const v=lastVisit(i.id),prev=regionVisits.get(i.region);if(!prev||(v.date||'')>(prev.date||'')||v.date===prev.date&&v.createdAt>prev.createdAt)regionVisits.set(i.region,v);}
     $('#worldStamps').textContent=fmt(s.count);
     const current=byId.get(spotlight);
     for(const sea of uqSeas){
@@ -184,24 +466,23 @@
     const stop=artStops.find(s=>s[0]===spotlight),name=current.name;
     $('#spotName').textContent=name;$('#spotTitle').textContent=stop[3];
     const localCount=counts.get(current.region)||0;
-    $('#spotRecord').textContent=visited(spotlight)?'방문 완료':(current.kind==='region'&&localCount?localCount+'곳 방문':'');
+    $('#spotRecord').textContent=navyPlan(lastVisit(spotlight))?'해군 일정':visited(spotlight)?'방문 완료':(current.kind==='region'&&localCount?localCount+'곳 방문':'');
     $('#areaButton').innerHTML=wicon('map')+(current.kind==='region'?'지역 탐험':'섬 둘러보기');
 
     $('#playButton').innerHTML=wicon('stamp')+(visited(spotlight)?'도장 더 찍기':'도장 찍기');
-    const [x,y]=mapPosition(),traveller=$('#playerFigure');
-    traveller.style.left=x*100+'%';traveller.style.top=y*100+'%';
-    traveller.classList.toggle('flipped',x>.59);
+    $('#playerFigure').classList.toggle('flipped',stop[1]/1672>.59);
     const prev=artStops.find(s=>s[0]===travelFrom);
     if(prev&&prev!==stop){
       const controlX=(stop[1]+prev[1])*.5,controlY=Math.min(stop[2],prev[2])-Math.min(Math.abs(stop[1]-prev[1])*.28,85);
       $('#tourRoute').setAttribute('d','M'+prev[1]+','+prev[2]+' Q'+controlX+','+controlY+' '+stop[1]+','+stop[2]);
     }else $('#tourRoute').setAttribute('d','');
+    if(refreshChart&&worldMode&&scale>1.16&&!viewFrame)shiftPicture();
   }
   function chooseSpot(id,withSound=true){
     if(!artStops.some(s=>s[0]===id))return;
     const prior=spotlight;if(prior!==id)travelFrom=prior;spotlight=id;
     if(withSound){const n=artStops.findIndex(s=>s[0]===id);[0,7,12].forEach((note,j)=>tourPiano(60+[0,2,4,7,9][n%5]+note,j*.09,.62,.036));}
-    syncJourney();shiftPicture(true,true);
+    syncJourney(false);shiftPicture(true,true);
     const actor=$('#playerFigure');actor.classList.remove('arrive');void actor.offsetWidth;actor.classList.add('arrive');
     const route=$('#tourLine');route.classList.remove('sailing');void route.offsetWidth;route.classList.add('sailing');
     const panel=$('.tour-scene');panel.classList.remove('pick');void panel.offsetWidth;panel.classList.add('pick');
@@ -212,7 +493,7 @@
     document.body.classList.toggle('on-tour',worldMode);
     $('#journey').hidden=!worldMode;
     for(const el of [$('.app-header'),$('#appMain')])el.inert=worldMode;
-    if(worldMode){syncJourney();shiftPicture(true);}
+    if(worldMode){syncJourney(false);shiftPicture(!freePan);}
     else requestAnimationFrame(()=>{map?.invalidateSize({pan:false});if(currentView==='map')renderMarkers();});
   }
   function backToWorld(){
@@ -235,12 +516,13 @@
   function setJourney(){
     const uiButton=(action,icon,label,att='')=>`<button type="button" data-tour="${action}" ${att} aria-label="${label}" title="${label}">${wicon(icon)}</button>`;
 
-    const latest=stats().islands.sort((a,b)=>lastVisit(b.id).createdAt.localeCompare(lastVisit(a.id).createdAt))[0];
+    const latest=stats().islands.filter(i=>!navyPlan(lastVisit(i.id))).sort((a,b)=>lastVisit(b.id).createdAt.localeCompare(lastVisit(a.id).createdAt))[0];
     spotlight=hereId(latest?.id||'region-seoul');
     const world=document.createElement('section');world.id='journey';world.setAttribute('aria-label','유니크노트 음악 여행 월드맵');world.hidden=true;
     world.innerHTML=`<div id="journeyField"><div id="tourBoard">
       <!-- @geography -->
       <div id="tourOcean" aria-hidden="true"></div>
+      <canvas id="tourTerrain" hidden aria-hidden="true"></canvas>
       <svg viewBox="0 0 1672 941" id="tourLine" aria-hidden="true" preserveAspectRatio="none"><path id="tourRoute" fill="none" stroke-width="3.4" stroke="#fff7ce" stroke-linecap="round" stroke-dasharray="2 10"/></svg>
       <div id="tourStops">${artStops.filter(p=>!uqSeas.some(sea=>sea.ids.includes(p[0]))).map(([id,x,y,,align],n)=>{
         const i=byId.get(id);
@@ -248,12 +530,13 @@
           <i aria-hidden="true" class="beacon"><b></b></i><span class="seal-mini" aria-hidden="true"></span><span class="stop-label">${h(i.name)}</span></button>`;
       }).join('')}${uqSeas.map(sea=>`<button type="button" class="uqSea" data-sea="${sea.art}" style="left:${sea.x/1672*100}%;top:${sea.y/941*100}%" aria-label="${sea.name} 섬 선택"><span>${sea.name}</span></button>`).join('')}</div>
       <div id="playerFigure" aria-hidden="true"><i></i><div class="figureArt"><img alt=""><span class="play-spark">♪</span><span class="play-spark second">♫</span></div></div>
-    </div></div>
+    </div><div id="tourPlaces" role="group" aria-label="지도에서 찾은 여행지"></div></div>
+    <small class="chart-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> · Natural Earth</small>
     <button type="button" id="uqEast" data-tour="dokdo" aria-label="독도 서도와 동도로 이동" hidden><img alt="">독도 ${wicon('next')}</button>
     <div class="sea-shade" aria-hidden="true"></div>
     <div class="tour-brand"><div class="tour-word"><div class="tour-monogram" aria-hidden="true"><svg viewBox="0 0 84 136" fill="currentColor"><path d="M11 33a31 31 0 0 1 62 0H11M2 32h80v4H2Z"/><path d="M13 35a29 29 0 0 0 58 0" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="30" cy="46" r="3.7"/><circle cx="54" cy="46" r="3.7"/><path d="M13 72h23v57h35v5H13ZM39 72h4v57h-4z"/><circle cx="52" cy="85" r="4"/><circle cx="52" cy="114" r="4"/></svg></div><h1><b>UNIQNOTE</b><span>WORLD TOUR</span></h1></div>
       <div class="tour-stats">
-        <button type="button" data-tour="passport" aria-label="방문 도장" title="방문 도장">${wicon('stamp')}<span>방문한 곳</span> <b id="worldStamps">0</b><span>곳</span></button>
+        <button type="button" data-tour="passport" aria-label="방문 도장" title="방문 도장">${wicon('stamp')}<span>여권 기록</span> <b id="worldStamps">0</b><span>곳</span></button>
       </div>
     </div>
     <nav class="tour-nav" aria-label="투어 메뉴">
@@ -298,7 +581,7 @@
       if(key==='visit'){selected=spotlight;visitForm(spotlight);return;}
       if(key==='menu'){manageDialog();return;}
       if(key==='sound'){soundMode(!window.tourSound);tourPiano(76);return;}
-      if(key==='names'){worldNames=!worldNames;$('#journey').classList.toggle('all-names',worldNames);btn.setAttribute('aria-pressed',String(worldNames));btn.setAttribute('aria-label',worldNames?'지역 이름 숨기기':'지역 이름 표시');return;}
+      if(key==='names'){worldNames=!worldNames;$('#journey').classList.toggle('all-names',worldNames);btn.setAttribute('aria-pressed',String(worldNames));btn.setAttribute('aria-label',worldNames?'지역 이름 숨기기':'지역 이름 표시');shiftPicture();return;}
       if(key==='prev'||key==='next'){const n=artStops.findIndex(p=>p[0]===spotlight);chooseSpot(artStops[(n+(key==='next'?1:-1)+artStops.length)%artStops.length][0]);return;}
       if(key==='zoom-in'||key==='zoom-out'){artZoom(key==='zoom-in'?1.35:1/1.35);return;}
       if(key==='reset'){scale=1;shiftPicture(true,true);return;}
@@ -308,6 +591,7 @@
       if(e.defaultPrevented||$('#fieldGuide')?.open||$('#appDialog').open||stageOpen||e.altKey||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
       if(worldMode){
         if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();$('[data-tour="'+(e.key==='ArrowLeft'?'prev':'next')+'"]').click();}
+        if(e.key==='+'||e.key==='='||e.key==='-'){e.preventDefault();artZoom(e.key==='-'?1/1.35:1.35);}
         if(e.key==='/'){e.preventDefault();enterAtlas('search');}
         if(e.key==='Escape'){scale=1;shiftPicture(true,true);}
       }else if(e.key==='Escape'&&!pickLocation&&$('#detailPanel').hidden&&!document.body.classList.contains('mobile-list'))backToWorld();

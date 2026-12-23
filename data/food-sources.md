@@ -1,0 +1,11 @@
+# 식당 검색 자료
+
+2026년 12월 23일 빌드에서 사용하는 고정 자료입니다. 원자료의 작성 시점은 서로 다릅니다. 개업과 폐업, 가격이나 메뉴의 변경은 자동으로 반영되지 않습니다.
+
+* [한국관광공사 국문 관광정보 서비스](https://www.data.go.kr/data/15101578/openapi.do)에서 제공하는 식당의 콘텐츠 ID, 상호, 주소, 좌표, 음식 분류, 대표 메뉴와 사진 경로를 사용했습니다. [식당 목록과 대표 메뉴 사본](https://github.com/ingmaster83-code/wooamenu/tree/main/data) 및 [관광지 정보 사본](https://github.com/Jkim1647/SSAFY-16th-Semester-1-Comprehensive-Project/blob/HEAD/projects/06-enjoytrip-ev-db/src/main/resources/data/attractions-ssafy.csv.gz)에서 필요한 항목을 추렸습니다.
+* 대표 사진은 콘텐츠 ID와 정규화한 상호가 일치하고 두 좌표 사이 거리가 220m 이내일 때만 연결했습니다. 한국관광공사가 제공하는 사진 주소에서 원래 비율로 표시하며 이미지 파일은 배포본에 포함하지 않습니다. 사진의 권리와 공공누리 이용 조건은 각 원자료를 따릅니다.
+* [부산광역시 맛집 정보](https://www.data.go.kr/data/15084242/fileData.do)의 상호, 주소, 좌표와 메뉴를 함께 수록했습니다. 같은 상호와 주소 또는 같은 상호와 좌표가 반복되면 사진과 메뉴가 있는 항목을 우선했습니다.
+* [서울관광재단 식당 운영 정보](https://www.data.go.kr/data/15098046/fileData.do)의 메뉴는 별도 압축 파일로 보관합니다. 지도 검색 결과에서 서울 자치구와 정규화한 상호가 일치하는 단일 항목에만 보충합니다. 이 자료로 새 핀 위치를 추정하지 않습니다.
+* 지도 검색을 직접 실행하면 [Photon](https://photon.komoot.io/)을 통해 [© OpenStreetMap contributors · ODbL](https://www.openstreetmap.org/copyright)의 위치 정보를 조회합니다. 입력 중에는 기기에서 수록 자료만 검색합니다.
+
+`food-stops.json`의 행은 출처 코드, 식당 이름, 주소, 위도, 경도, 분류, 대표 메뉴, 한국관광공사 사진의 상대 경로 순서입니다. 한국관광공사 항목은 숫자 문자열이고 부산광역시 항목은 `busan`입니다. `seoul-menus.json.gz`는 자치구와 상호를 합친 키별 메뉴입니다. 대표 메뉴와 방문할 때 주문한 메뉴는 따로 보관합니다.

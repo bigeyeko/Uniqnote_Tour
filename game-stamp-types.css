@@ -1,6 +1,5 @@
 /* Two eras of travel, one saved passport. */
 .stamp-wordmark { display:block; font-size:22px; line-height:1.15; font-weight:750; letter-spacing:.12em; text-align:center; margin:6px 0 10px; }
-.stamp-navy img { filter:none; mix-blend-mode:multiply; }
 .stamp-navy .stamp-caption { font-size:7px; letter-spacing:.09em; }
 .map-stamp .stamp-wordmark { font-size:12px; letter-spacing:.07em; margin:3px 0 5px; }
 .stamp-card .stamp-wordmark { font-size:19px; margin:4px 0 8px; }
@@ -53,3 +52,86 @@
   .stamp-logo-grid { grid-template-columns:1fr; }
   .stamp-logo-grid>section+section { border-left:0; border-top:1px solid #dedede; }
 }
+
+/* Dining uses the supplied fork-and-spoon emblem and a clay-red ink ring. */
+#visitForm .meal-pick .travel-stamps { grid-template-columns:minmax(0,1fr); }
+#visitForm .meal-pick .travel-stamps>button,
+#visitForm .meal-pick .meal-preview {
+  display:flex; flex-direction:row; align-items:center; justify-content:center;
+  gap:clamp(.65rem,4vw,1.55rem); padding:13px 8px;
+  background:linear-gradient(110deg,#fffdf7,#f9eddb); color:#893b23;
+  border:1px solid #cfa17b; border-radius:12px;
+}
+#visitForm .meal-pick .travel-stamps>button:is(:hover,:focus-visible) {
+  background:#fff0da; border-color:#a74b30; outline-color:#c47958;
+}
+#visitForm .meal-pick strong { font:600 clamp(.97rem,4vw,1.2rem)/1.4 var(--tour-serif); word-break:keep-all; }
+#visitForm .meal-pick .seal-slot .stamp-meal,
+#passportView .stamp-card .stamp-round.stamp-meal,
+#map .tour-pin .tour-visit-seal.stamp-meal,
+#appDialog .stamp-round.stamp-meal,
+#detailPanel .stamp-round.stamp-meal {
+  color:#9e4629; border-color:currentColor; outline-color:currentColor;
+}
+#visitForm .meal-pick .seal-slot .stamp-date { color:inherit; }
+.stamp-meal .stamp-caption { font-size:8px; letter-spacing:.16em; }
+.stamp-logo-grid:has(.stamp-meal) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.stamp-logo-grid:has(.stamp-meal)>section { padding:20px 5px; }
+.stamp-logo-grid:has(.stamp-meal) .stamp-round { width:102px; height:102px; }
+.stamp-logo-grid:has(.stamp-meal) .stamp-round img { width:60px; height:60px; object-fit:contain; }
+.stamp-logo-grid:has(.stamp-meal) .stamp-caption { display:none; }
+@media(max-width:480px) {
+  .stamp-logo-grid:has(.stamp-meal) { grid-template-columns:1fr; }
+}
+
+/* The printed seal has its own white paper, including at the smallest zoom.
+   Inset rings follow its circle even in browsers with square CSS outlines. */
+.stamp-round,
+#journey .tour-stop .seal-mini,
+#sidebar .island-row.visited .island-icon,
+.uq-stage-overlay .uq-stage-ground-stamp,
+.uq-stage-overlay .uq-reward-seal {
+  box-sizing:border-box;
+  aspect-ratio:1;
+  border-radius:50% !important;
+  background:#fff !important;
+  overflow:hidden;
+  isolation:isolate;
+  mix-blend-mode:normal !important;
+  outline:none !important;
+  box-shadow:inset 0 0 0 3px white,inset 0 0 0 4px currentColor !important;
+}
+.stamp-round img,
+#journey .tour-stop .seal-mini img,
+#sidebar .island-row.visited .island-icon img,
+.uq-stage-overlay .uq-stage-logo:not([hidden]) {
+  display:block;
+  object-fit:contain;
+  object-position:center;
+  filter:none !important;
+  clip-path:none !important;
+  mix-blend-mode:normal !important;
+}
+#journey .tour-stop .seal-mini,
+#sidebar .island-row.visited .island-icon,
+#map .tour-pin .tour-visit-seal,
+.stamp-round.visit-mini-stamp {
+  box-shadow:inset 0 0 0 2px white,inset 0 0 0 3px currentColor !important;
+}
+#journey .tour-stop .seal-mini,
+#sidebar .island-row.visited .island-icon {
+  width:36px; height:36px; place-items:center;
+  border:1px solid #173649;
+  color:#173649;
+}
+#journey .tour-stop .seal-mini { filter:drop-shadow(0 2px 3px #071d3c80); }
+#journey .tour-stop .seal-mini img,
+#sidebar .island-row.visited .island-icon img { width:28px; height:28px; }
+#detailPanel .detail-stamp .stamp-round .stamp-caption { display:none; }
+#detailPanel .detail-stamp .stamp-round img { width:78px; height:78px; }
+.uq-stage-overlay .uq-stage-scene .uq-stage-ground-stamp {
+  width:96px; height:96px; color:#1e3040; border:2px solid currentColor;
+}
+.uq-stage-overlay .uq-stage-scene .uq-stage-ground-stamp img { width:60px; height:60px; }
+.uq-stage-overlay.uq-is-stamping .uq-stage-scene .uq-stage-ground-stamp { opacity:1; }
+.uq-stage-overlay .uq-stage-scene .uq-stage-flag>span { background:white; }

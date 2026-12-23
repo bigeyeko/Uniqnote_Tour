@@ -1,10 +1,16 @@
 # UNIQNOTE World Tour · Codex에서 이어서 만들기
 
-버전 4.2.0　·　2026년 12월 22일
+버전 4.3.0　·　2026년 12월 23일
 
 ## 현재 프로젝트
 
 [GitHub Pages](https://bigeyeko.github.io/Uniqnote_Tour/)에서 Wix 공동 여권을 기본으로 열어요. 로그인 없이 같은 여권에 기록합니다. 다른 사람의 변경은 지도에서 약 15초마다 확인하고, 입력 중인 창은 편집을 마칠 때까지 유지해요. 예전 기기 기록은 자동으로 올리지 않아요. [공동 저장 안내](WIX_GITHUB_SETUP.md)를 참고하세요.
+
+지도를 확대하면 주요 도시, 시·군·구 경계, 명소와 섬이 차례로 나타납니다. 나침반을 누르면 처음 배율로 돌아갑니다.
+
+여행 도감에서 공연과 식당 도장을 따로 볼 수 있습니다. 해군 일정이 있으면 날짜순으로 펼쳐 보는 탭도 나타납니다. 식당과 해군 일정은 공연 횟수나 전리품에 영향을 주지 않습니다.
+
+상호, 지역, 대표 메뉴를 두 글자 이상 입력하면 수록된 식당을 바로 찾습니다. [식당 자료](data/food-sources.md)에 있는 음식 분류와 대표 메뉴, 사진을 표시합니다. 분류가 없으면 상호와 메뉴로 추정합니다.
 
 ## 식당 기록
 
@@ -32,6 +38,9 @@ node build.mjs
 node verify-food.mjs
 node verify_national_runtime.js
 node verify-search.mjs
+node verify-dining.mjs
+node verify-meal.mjs
+node verify-zoom.mjs
 node verify-lists.mjs
 node verify-music-source.mjs
 node verify-music.mjs

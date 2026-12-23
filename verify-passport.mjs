@@ -87,6 +87,22 @@ const afterLegacy=(await readV()).state;
 assert.deepEqual(afterLegacy.foodLists,emptyList);
 assert.equal((await write(48,{...afterLegacy,foodLists:[]})).key,'saved');
 assert.equal('foodLists' in (await readV()).state,false);
+// A food stamp must round-trip through the currently deployed v1 Wix contract.
+// Even a legacy page editing other stamps must preserve all meal fields.
+const dining=structuredClone(state);
+const orders=dining.records[food.id].visits;
+orders.push({...orders[0],id:'meal-v1-test',stampType:'meal',performed:false,lootId:'',eatenMenu:'칼국수'});
+const encoded=encodeShared(dining);
+assert.equal(encoded.records[food.id].visits[1].stampType,'uniqnote');
+assert.equal(orders[1].stampType,'meal');
+assert.equal((await write(49,encoded)).key,'saved');
+const older=(await readV(false)).state;
+older.records.p2=wish();
+assert.equal((await write(50,older,false)).key,'saved');
+const savedDining=decodeShared((await readV()).state);
+assert.deepEqual(savedDining.records[food.id].visits,orders);
+assert.equal(savedDining.records[food.id].visits[0].stampType,'navy');
+assert.equal(savedDining.records[food.id].visits[1].stampType,'meal');
 const built=read('dist/index.html');
 const deployed=JSON.parse(read('sync-config.json'));
 assert.equal(deployed.apiBase,'https://www.onyourear.com/_functions');

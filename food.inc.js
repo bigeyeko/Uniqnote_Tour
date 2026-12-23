@@ -70,7 +70,7 @@
     return `<a ${extra} href="${h(url)}" rel="noopener noreferrer" target="_blank">${h(title)}<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4H4v12h12v-4m-8 0 8-8m-6 0h6v6"/></svg></a>`;
   }
   function foodDetails(p){
-    return `<div class="dine-info">${p.cuisine?`<p><b>음식 종류</b> ${h(p.cuisine)}</p>`:''}${p.menu?`<p><b>대표 메뉴</b> ${h(p.menu)}</p>`:''}
+    return `<div class="dine-info">${foodSavedPhoto(p,true)}${p.cuisine?`<p><b>음식 종류</b> ${h(p.cuisine)}</p>`:''}${p.menu?`<p><b>대표 메뉴</b> ${h(p.menu)}</p>`:''}
       ${p.mapUrl?'<div class="dine-links">'+foodExternal(p.mapUrl,foodUrlLabel(p.mapUrl)+'에서 열기')+'</div>':''}
       <button class="secondary" data-action="food-lists" data-id="${h(p.id)}">목록에 담기</button>
       <button class="secondary" data-action="food-edit" data-id="${h(p.id)}">식당 정보 수정</button>
@@ -106,12 +106,13 @@
           ${message?`<p role="status" class="dn-banner">${h(message)}</p>`:''}
           ${restaurantSearchBox()}
           ${foodListBar()}
+          ${diningPicks()}
           <div class="dn-row">${foodButton('import','목록 가져오기','dn-text')}${openMapCredit()}</div>
         </div>`);
       bindRestaurantSearch();bindFoodListBar();
       return;
     }
-    const count=list.filter(p=>visited(p.id)).length;
+    const count=list.filter(p=>mealVisits(p.id).length).length;
     foodPage(foodHeader('나의 식당',foodButton('new','＋ 직접 추가','dn-light'))+`
       <div class="dn-main">
         ${message?`<p role="status" class="dn-banner">${h(message)}</p>`:''}
@@ -129,22 +130,22 @@
     let max=18;
     function draw(){
       const q=normal($('#dnSearch').value),filter=$('#dnFilter').value;
-      const picks=list.filter(p=>foodInActiveList(p)&&(!q||normal([p.name,p.address,p.cuisine,p.menu,p.region,p.province,p.city,...record(p.id).visits.map(v=>v.eatenMenu)].join(' ')).includes(q))&&(filter==='all'||visited(p.id)===(filter==='seen')));
+      const picks=list.filter(p=>foodInActiveList(p)&&(!q||normal([p.name,p.address,p.cuisine,p.menu,p.region,p.province,p.city,...record(p.id).visits.map(v=>v.eatenMenu)].join(' ')).includes(q))&&(filter==='all'||!!mealVisits(p.id).length===(filter==='seen')));
       $('#dnCount').textContent=fmt(picks.length)+'곳';
       $('#dnCards').innerHTML=picks.slice(0,max).map(p=>{
-        const v=lastVisit(p.id),location=foodAreaLabel(p);
+        const v=newestVisit(mealVisits(p.id)),location=foodAreaLabel(p);
         return `<article class="dn-card"><div class="dn-copy">
           <small>${h(location)}${v?'　·　'+h(dateLabel(v)):'　·　도장 전'}</small>
           <h3>${h(p.name)}</h3>
           ${p.cuisine||p.menu?`<p class="dn-menu">${h([p.cuisine,p.menu].filter(Boolean).join(' · '))}</p>`:''}${v?.eatenMenu?`<p>먹은 메뉴　${h(v.eatenMenu)}</p>`:''}
           ${foodListsFor(p.id).length?`<p class="dn-memberships">${h(foodListsFor(p.id).join(' · '))}</p>`:''}${p.address?`<p>${h(p.address)}</p>`:''}
-          </div>${v?stamp(v,'visit-mini-stamp'):wicon('food')}
+          </div>${v?stamp(v,'visit-mini-stamp'):foodSavedPhoto(p)||wicon('food')}
           <div class="dn-controls">
             ${p.mapUrl?foodExternal(p.mapUrl,foodUrlLabel(p.mapUrl)):''}
             ${foodButton('lists','목록에 담기','dn-text',p.id)}
             ${foodButton('show',foodPin(p.lat,p.lon)?'핀 보기':'상세 기록','dn-text',p.id)}
             ${foodButton('edit','수정','dn-text',p.id)}
-            ${foodButton('visit',v?'다시 찍기':'도장 찍기','dn-dark',p.id)}
+            ${foodButton('visit',v?'식당 도장 더 찍기':'식당 도장 찍기','dn-dark',p.id)}
           </div></article>`;
       }).join('')||'<div class="dn-blank">조건에 맞는 식당이 없어요.</div>';
       $('#dnMore').hidden=picks.length<=max;
@@ -179,7 +180,7 @@
       <div id="dnHint" role="status" class="dn-hint"></div>
       <div id="dnError" role="alert"></div>
       <div class="dn-buttons"><button type="submit" class="dn-btn dn-outline" value="save">${p.id?'수정 저장':'식당만 저장'}</button>
-      <button type="submit" class="dn-btn dn-dark" value="stamp">${wicon('stamp')} 저장 후 도장 찍기</button></div>
+      <button type="submit" class="dn-btn dn-dark" value="stamp">${wicon('stamp')} 저장 후 식당 도장 찍기</button></div>
       ${p.id?foodButton('delete','이 식당 삭제','dn-delete',p.id):''}
     </form>`);
     const form=$('#dnForm'),share=$('#dnShare'),name=$('#dnName'),addr=$('#dnAddr'),region=$('#dnRegion'),district=$('#dnDistrict'),point=$('#dnPoint'),hint=$('#dnHint'),error=$('#dnError');
@@ -187,7 +188,7 @@
     const pointValue=()=>{const m=point.value.trim().match(/^(\d{1,2}(?:\.\d+)?)\s*[,，\s]\s*(\d{3}(?:\.\d+)?)$/);return m&&foodPin(+m[1],+m[2])?[+m[1],+m[2]]:null;};
     function refreshPin(center=false){
       const pin=pointValue(),area=byId.get(district.value)||REGIONS.find(d=>d.region===region.value);
-      $('#dnPointLabel').textContent=pin?'게임 지도에 핀 지정됨 · 위치 수정':'게임 지도에 핀 찍기 · 선택';
+      $('#dnPointLabel').textContent=pin?'지도에 핀 지정됨 · 위치 수정':'지도에 핀 찍기 · 선택';
       if(!foodMap)return;
       if(marker){marker.remove();marker=null;}
       if(pin)marker=L.circleMarker(pin,{radius:8,weight:3,color:'#fff',fillColor:'#c44124',fillOpacity:1,interactive:false}).addTo(foodMap);
@@ -232,11 +233,14 @@
       }else foodMap.attributionControl.addAttribution('© OpenStreetMap · 거리 지도는 웹에서 제공');
       foodMap.on('click',e=>{const {lat,lng}=e.latlng;if(!foodPin(lat,lng))return;point.value=lat.toFixed(6)+', '+lng.toFixed(6);autoArea();refreshPin();});
     };
+    let autoCuisine='',autoMenu='';
     bindRestaurantSearch({
       fallback:()=>[region.value,byId.get(district.value)?.displayName,name.value.trim()].filter(Boolean).join(' '),
       fill(it){
         name.value=it.name;addr.value=it.address;
-        if(!$('#dnCuisine').value)$('#dnCuisine').value=it.cuisine||'';
+        const category=$('#dnCuisine'),menu=$('#dnMenu');
+        if(!category.value||category.value===autoCuisine)category.value=autoCuisine=it.cuisine||'';
+        if(!menu.value||menu.value===autoMenu)menu.value=autoMenu=it.menu||'';
         point.value=foodPin(it.lat,it.lon)?it.lat+', '+it.lon:'';
         shareError=false;hint.textContent='';error.textContent='';
         last={name:it.name,address:it.address,url:it.mapUrl};
@@ -322,6 +326,9 @@
     const b=e.target.closest('[data-dine]');if(!b)return;
     const id=b.dataset.id,p=byId.get(id),batch=foodBatch;
     switch(b.dataset.dine){
+      case 'suggest':{
+        const query=$('#dnNaverQuery');query.value=b.dataset.id;query.oninput();$('#dnNaverSearchBtn').click();break;
+      }
       case 'new':foodEdit();break;
       case 'list':foodHome();break;
       case 'edit':foodEdit(id);break;

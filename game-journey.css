@@ -6,6 +6,55 @@ body.on-tour .app-header,body.on-tour #appMain{visibility:hidden;opacity:0;point
 #journeyField{touch-action:none;overflow:hidden;cursor:grab;-webkit-tap-highlight-color:transparent}
 #journeyField.moving{cursor:grabbing}
 #tourBoard{background:var(--world-art) center/100% 100% no-repeat;isolation:isolate;transform-origin:0 0}
+#tourTerrain{position:absolute;max-width:none;pointer-events:none}
+#tourTerrain[hidden]{display:none}
+#journey #tourBoard.charted{background:none;mask-image:none;overflow:hidden}
+#tourBoard.charted :is(.tour-geography,[data-uq-map-hd],#tourOcean,#tourLine){display:none!important}
+#tourBoard.projecting #playerFigure{transition:none}
+#tourBoard.projecting #tourLine{visibility:hidden}
+#tourBoard.charted .uqSea:not(.here)::before,
+#journey #tourBoard.charted .tour-stop[data-stop="kidi-479401001"]:not(.here,.stamped) .beacon{
+  content:'';display:block;width:9px;height:9px;border:1.5px solid #fff8da;
+  background:#ffce69;box-shadow:0 0 0 3px #11365480,0 1px 6px #123948;transform:rotate(45deg)
+}
+#tourPlaces{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#journey #tourPlaces .chart-place{
+  --dot:#ffeeaa;position:absolute;pointer-events:auto;white-space:nowrap;line-height:1.2;
+  height:32px;padding:0 6px;gap:5px;translate:-10px -50%;font-weight:600;letter-spacing:.01em;
+  color:#fffdf4;text-shadow:0 1px 3px #062e36,0 0 4px #062e36;
+  transition:opacity .16s ease-out,color .15s ease-out
+}
+#journey #tourPlaces .chart-place::before{
+  content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot);
+  border:1.5px solid #fef8de;box-shadow:0 0 0 1px #163e4c,0 1px 5px #062436
+}
+#journey #tourPlaces .chart-place::after{
+  content:'';position:absolute;inset:4px -2px;border-radius:14px;
+  background:linear-gradient(90deg,#103444cb,#10394fc4);z-index:-1;
+  box-shadow:0 2px 6px #042c432b;transition:background-color .16s
+}
+#journey #tourPlaces [data-side=west]{translate:calc(-100% + 10px) -50%;flex-direction:row-reverse}
+#journey #tourPlaces [data-side=north]{translate:-50% -40px}
+#journey #tourPlaces [data-side=south]{translate:-50% 8px}
+#journey #tourPlaces [data-side=north]::before,#journey #tourPlaces [data-side=south]::before{
+  position:absolute;left:calc(50% - 4px);top:calc(100% + 4px)
+}
+#journey #tourPlaces [data-side=south]::before{top:-12px}
+#journey #tourPlaces .chart-city{font-family:var(--tour-serif);--dot:#ffbd54;color:#fff2cd}
+#journey #tourPlaces .chart-city::after{inset:2px -2px;background:#123b4ee6;border:1px solid #ffe8a871}
+#journey #tourPlaces :is(.chart-isle,.chart-district){--dot:#a1f9ee}
+#journey #tourPlaces .chart-food{--dot:#ff9a80}
+#journey #tourPlaces .chart-food::before{border-radius:2px;rotate:45deg}
+#journey #tourPlaces .chart-place:is(:hover,:focus-visible){color:#153445;text-shadow:none}
+#journey #tourPlaces .chart-place:is(:hover,:focus-visible)::after{background:#ffedb6}
+#journey #tourPlaces .chart-place:is(:hover,:focus-visible)::before{background:#163649}
+#journey .chart-credit{
+  position:absolute;z-index:3;bottom:max(4px,env(safe-area-inset-bottom));right:7px;
+  color:#fff6da;background:#092c40bd;font:11px/1.5 system-ui,sans-serif;padding:2px 7px;
+  opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s
+}
+#journey .chart-credit a{color:inherit;text-underline-offset:2px}
+#journey.show-chart .chart-credit{visibility:visible;opacity:1}
 #tourLine{width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #532b12);opacity:0}
 #tourLine.sailing{animation:sailRoute 2s ease-out both}
 @keyframes sailRoute{0%{opacity:0;stroke-dashoffset:42}20%,65%{opacity:.9}100%{opacity:0;stroke-dashoffset:0}}
@@ -338,11 +387,3 @@ body.opening-tour::after{content:'지도를 펼치는 중';position:fixed;top:56
   #visitForm .seal-slot .stamp-round img{width:60px;height:60px}
   #visitForm .seal-slot .stamp-date{font-size:9px}
 }
-
-/* Let the white paper of both supplied marks blend into the ticket and album. */
-#visitForm .seal-slot .stamp-round,
-#passportView .stamp-card .stamp-round,
-.stamp-logo-grid .stamp-round,
-.visit-stamp-line .stamp-round,
-.detail-stamp .stamp-round,
-.uq-stage-overlay .uq-reward-seal{background-color:#fff;mix-blend-mode:multiply}

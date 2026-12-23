@@ -19,7 +19,7 @@ function actualFunction(name){
 function actualDeclaration(name){const line=src.split('\n').find(line=>line.startsWith('  const '+name+' '));if(!line)throw Error('Missing actual declaration '+name);return line;}
 const sandbox={DATA:data,LOOT:loot,crypto:crypto.webcrypto,state:{schemaVersion:1,records:{},customIslands:[]},all:[],byId:new Map(),childIds:new Map(),descendantsCache:new Map(),lootById:new Map(loot.map(l=>[l.id,l]))};
 vm.createContext(sandbox);
-const functions=['today','validDate','cleanVisit','cleanStampImage','isRestaurant','cleanFoodLists','sanitizeState','rebuild','descendants','ancestry','record','lootOptions','lootFor'];
+const functions=['today','validDate','cleanVisit','cleanStampImage','isRestaurant','cleanFoodLists','sanitizeState','rebuild','descendants','ancestry','record','navyPlan','showVisit','lootOptions','lootFor'];
 vm.runInContext(['plain','uid','PROVINCES','EMPTY'].map(actualDeclaration).concat(functions.map(actualFunction),'rebuild();').join('\n'),sandbox,{filename:'actual-app-functions.js'});
 const checks=[];
 function check(name,pass,detail){checks.push({name,pass:!!pass,detail});}

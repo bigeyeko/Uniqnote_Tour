@@ -2,11 +2,17 @@
 
 A self-contained Korean travel game. Explore a travel region, open its cities/counties/districts, choose a real attraction or village, then perform on a red stage keyboard to collect a dated logo stamp and a local souvenir.
 
-## 4.2.0 · 식당 핀과 저장 목록
+## 4.3.0 · 지도 확대와 식당 도장
 
 [게임 열기](https://bigeyeko.github.io/Uniqnote_Tour/) · [식당 바로가기](https://bigeyeko.github.io/Uniqnote_Tour/#food) · [개발 안내](START_HERE.md) · [배포와 선택 기능](WIX_GITHUB_SETUP.md)
 
 **기본 저장소는 Wix 공동 여권입니다.** 링크를 아는 누구나 로그인 없이 방문 기록과 찜, 식당, 저장 목록을 함께 편집할 수 있어요. 음악 선택과 직접 올린 도장 이미지는 기기별로 유지해요. 예전 기기 기록은 자동으로 공유하지 않아요.
+
+지도를 확대하면 주요 도시, 시·군·구 경계, 명소와 섬이 차례로 나타납니다. 나침반을 누르면 처음 배율로 돌아갑니다.
+
+여행 도감에서 공연과 식당 도장을 따로 볼 수 있습니다. 해군 일정이 있으면 날짜순으로 펼쳐 보는 탭도 나타납니다. 식당과 해군 일정은 공연 횟수나 전리품에 영향을 주지 않습니다.
+
+상호, 지역, 대표 메뉴를 두 글자 이상 입력하면 수록된 식당을 바로 찾습니다. [식당 자료](data/food-sources.md)에 있는 음식 분류와 대표 메뉴, 사진을 표시합니다. 분류가 없으면 상호와 메뉴로 추정합니다.
 
 - **식당 → 지도 검색 → 핀 꽂기**로 식당 이름, 위치와 검색 결과에 있는 주소를 저장합니다. 외부 계정이나 지도 링크 없이 사용할 수 있습니다. 결과가 없으면 **지도에 직접 찍기**를 선택하세요.
 - **식당 정보 수정**에 음식 종류와 대표 메뉴를 적습니다. **도장 찍기**에서는 방문할 때마다 **우리가 먹은 메뉴**를 별도로 기록합니다.

@@ -6,7 +6,7 @@ const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 const data=JSON.parse(read('data/places.json'));
 const town=data.find(p=>p.id==='poi-highlight-jeonju-hanok-village');
 const requestLog=[],saves=[],pins=[];
-const elems=Object.fromEntries(['dnNaverQuery','dnNaverStatus','dnNaverResults','dnNaverLive','dnNaverSearchBtn'].map(id=>['#'+id,
+const elems=Object.fromEntries(['dnNaverQuery','dnMapShortcuts','dnNaverStatus','dnNaverResults','dnNaverLive','dnNaverSearchBtn'].map(id=>['#'+id,
   {value:'',querySelector(){return this.manual={}},isConnected:true,disabled:false,replaceChildren(){this.innerHTML='';}}]));
 const controls=new Function('$','fetch','crypto','window','DATA','saves','pins',`
   const PROVINCES=['전북'],byId=new Map(DATA.map(p=>[p.id,p])),state={customIslands:[]};
@@ -40,6 +40,10 @@ const box=elems['#dnNaverResults'], q=elems['#dnNaverQuery'],go=elems['#dnNaverS
 assert.doesNotMatch(controls.restaurantSearchBox(),/dnNaverLive|네이버|카카오맵|구글 지도/);
 controls.bindRestaurantSearch();
 q.value='전주 수제비';q.oninput();assert.equal(requestLog.length,0);
+const shortcuts=elems['#dnMapShortcuts'];
+for (const domain of ['map.naver.com','map.kakao.com','www.google.com'])assert.ok(shortcuts.innerHTML.includes(domain));
+assert.ok(shortcuts.innerHTML.includes(encodeURIComponent(q.value)));
+assert.equal(saves.length,0);
 await live.onclick();
 assert.match(box.innerHTML,/네이버 결과/);
 assert.match(box.innerHTML,/Powered by NAVER Open API/);
@@ -64,4 +68,5 @@ assert.deepEqual(pins.at(-1),{name:'결과 없음',pickPin:true});
 assert.equal(saves.length,1);
 q.value='전주 수제비';q.oninput();
 const old=go.onclick();q.value='새 검색';q.oninput();await old;assert.equal(box.innerHTML,'');
-console.log('PASS · In-page pin, list assignment, duplicate, no map links, no-result fallback and stale response');
+q.value='';q.oninput();assert.equal(shortcuts.innerHTML,'');
+console.log('PASS · Search shortcuts, in-page pin, list assignment, duplicate, no stored map links, no-result fallback and stale response');

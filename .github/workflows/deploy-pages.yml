@@ -34,6 +34,9 @@ jobs:
           node verify-food.mjs
           node verify_national_runtime.js
           node verify-search.mjs
+          node verify-dining.mjs
+          node verify-meal.mjs
+          node verify-zoom.mjs
           node verify-lists.mjs
           node verify-music-source.mjs
           node verify-music.mjs

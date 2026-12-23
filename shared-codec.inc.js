@@ -1,13 +1,37 @@
 // Run in the same closure as DATA. Preserve raw IDs in backups, encode only for the shared API.
 const sharedPlaceCodes = new Map(DATA.map((place,n) => [place.id,'p'+n]));
+// Wix v1 understands two concert stamp names. A dining visit is a restaurant
+// record with its own ID namespace, no performance and no souvenir. Keep the
+// same visit ID on both sides and adapt the legacy enum only at this boundary.
+function mealWireRecords(state) {
+  if (!state.records || typeof state.records!=='object' || Array.isArray(state.records)) return state.records;
+  const records = {...state.records};
+  for (const place of state.customIslands) {
+    if (place.kind!=='custom' || place.category!=='restaurant') continue;
+    const row=records[place.id];
+    if (!row?.visits.some(v=>v.stampType==='meal')) continue;
+    records[place.id]={...row,visits:row.visits.map(v=>{
+      if (v.stampType!=='meal') return v;
+      if (!v.id.startsWith('meal-') || v.performed!==false || v.lootId!=='') throw Error('식당 도장 정보가 올바르지 않아요.');
+      return {...v,stampType:'uniqnote'};
+    })};
+  }
+  return records;
+}
 function encodeShared(state) {
-  const raw = validateShared(state,sharedPlaceCodes);
+  const raw = validateShared({...state,records:mealWireRecords(state)},sharedPlaceCodes);
   const records = {};
   for (const [id,r] of Object.entries(raw.records)) records[sharedPlaceCodes.get(id) || id] = r;
   return {...raw,records};
 }
 function decodeShared(wire) {
   const raw = validateShared(wire);
+  for (const place of raw.customIslands) {
+    if (place.category!=='restaurant') continue;
+    for (const v of raw.records[place.id]?.visits||[]) {
+      if (v.stampType==='uniqnote' && v.id.startsWith('meal-') && !v.performed && !v.lootId) v.stampType='meal';
+    }
+  }
   const records = {};
   for (const [key,r] of Object.entries(raw.records)) records[key.startsWith('custom-') ? key : DATA[Number(key.slice(1))].id] = r;
   return {...raw,records};
@@ -61,7 +85,7 @@ function safe3wayMerge(base,local,latest) {
     const placeIds = [...new Set([...R,...L])].filter(id=>pick(B.has(id),L.has(id),R.has(id)));
     return {id:b.id,name,placeIds};
   }
-  const [b,l,r] = [base,local,latest].map(s=>validateShared(s,sharedPlaceCodes));
+  const [b,l,r] = [base,local,latest].map(encodeShared);
   const owner = pick(b.owner,l.owner,r.owner);
   const customIslands = byId(b.customIslands,l.customIslands,r.customIslands,place);
   const custom = new Set(customIslands.map(i=>i.id));
@@ -78,5 +102,5 @@ function safe3wayMerge(base,local,latest) {
       records[key] = {wishlist,visits};
     }
   }
-  return validateShared({owner,customIslands,records,foodLists},sharedPlaceCodes);
+  return decodeShared({owner,customIslands,records,foodLists});
 }

@@ -1,7 +1,7 @@
 {
   "passed": true,
   "scope": "Final focused Node VM execution of unchanged application functions; no browser and no app mutation.",
-  "applicationSHA256": "d658c59819fbe074096b85da787a7efcdf3acc93849fa365395e44574fd66a05",
+  "applicationSHA256": "e8d459e5911108cb8944cbfa8d2215b5752fd3cda43508ad3f2741a4d1dd2227",
   "dataCount": 6791,
   "administrativeCount": 269,
   "lootCount": 276,
@@ -17,6 +17,8 @@
     "descendants",
     "ancestry",
     "record",
+    "navyPlan",
+    "showVisit",
     "lootOptions",
     "lootFor"
   ],
