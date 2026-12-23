@@ -225,5 +225,10 @@ test('public directory only requests static tiles, resolves the branch, and reje
   const row=['성심당','대전역점',item.address,item.lat,item.lon,item.cuisine];
   assert.equal(api.shopMatch({...hit,address:'대전 동구 중앙로 215-1'},[[row]]),null);
   assert.equal(api.shopMatch(hit,[[row],[row]]),null);
+  const concourse={...hit,lat:item.lat-.003,lon:item.lon+.002};
+  assert.equal(api.shopMatch(concourse,[[row]]).name,hit.name);
+  assert.equal(api.shopMatch({...concourse,name:row[0]},[[row]]),null);
+  assert.equal(api.shopMatch({...concourse,address:'대전 동구 중앙로 216'},[[row]]),null);
+  assert.equal(api.shopMatch({...concourse,address:''},[[row]]),null);
   assert.equal(api.shopMatch({...hit,lat:36.4},[[row]]),null);
 });

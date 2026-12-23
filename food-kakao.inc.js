@@ -139,6 +139,9 @@
       return rows;
     }finally{clearTimeout(timer);}
   }
+  // A station or terminal may share one civic address across several buildings.
+  // Only a full branch name AND exact road/house number justify a wider check.
+  const shopRadius=750,shopDx=shopRadius/85000,shopDy=shopRadius/111000;
   function shopMatch(hit,tiles){
     const clean=s=>foodToken(normal(s).replace(/^(?:\(주\)|주식회사)/,''));
     const want=clean(hit.name);
@@ -148,14 +151,15 @@
     const street=road(hit.address);
     const candidates=[];
     for(const rows of tiles)for(const [base,branch,address,lat,lon,cuisine] of rows){
-      if(Math.abs(lat-hit.lat)>.0019||Math.abs(lon-hit.lon)>.0025)continue;
+      if(Math.abs(lat-hit.lat)>shopDy||Math.abs(lon-hit.lon)>shopDx)continue;
       const dist=Math.hypot((lat-hit.lat)*111195,(lon-hit.lon)*89000);
-      if(dist>200)continue;
+      if(dist>shopRadius)continue;
       const name=branch&&!clean(base).endsWith(clean(branch))?base+' '+branch:base;
       const full=clean(name),other=road(address),same=street&&street===other;
       if(!same&&(dist>65||(street&&other)))continue;
       // Omitted branch qualifiers require a unique match at the exact street number.
       const exact=full===want;
+      if(dist>200&&(!exact||!same))continue;
       if(!exact&&!(same&&clean(base).length>=2&&(
         clean(base)===want||(!branch&&want.startsWith(full)&&/^[가-힣0-9]{1,10}점$/.test(want.slice(full.length))))))continue;
       candidates.push({rank:(same?2:0)+(exact?1:0),item:{name,address,lat,lon,cuisine}});
@@ -165,7 +169,7 @@
   }
   async function lookupShop(hit,directory){
     if(typeof DecompressionStream==='undefined'||window.location?.protocol==='file:')return null;
-    const near=directory.tiles.filter(([w,s,e,n])=>hit.lon>=w-.0025&&hit.lon<=e+.0025&&hit.lat>=s-.0019&&hit.lat<=n+.0019);
+    const near=directory.tiles.filter(([w,s,e,n])=>hit.lon>=w-shopDx&&hit.lon<=e+shopDx&&hit.lat>=s-shopDy&&hit.lat<=n+shopDy);
     const tiles=await Promise.all(near.map(t=>readShops(directory.version,t[4])));
     const match=shopMatch(hit,tiles);
     if(match&&match.address.startsWith('서울'))match.menu=seoulMenu(match,await seoulMenuBook());
